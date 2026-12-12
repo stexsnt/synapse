@@ -74,6 +74,9 @@ const LEXIQUE = [
   { t: "Fiabilité d'une source", c: 7, d: "Elle s'évalue par quatre questions : qui est l'auteur ? Quand l'information a-t-elle été publiée ? Pourquoi ? L'auteur cite-t-il ses propres sources ?" },
   { t: "Ordre de grandeur", c: 7, d: "Calcul rapide et approché qui permet de détecter un chiffre absurde." },
   { t: "Source inventée", c: 7, d: "Livre, article, étude ou citation qui n'existe pas, mais qu'une IA présente avec un titre et une date crédibles." },
+  { t: "Assistant de preuve", c: 7, d: "Logiciel, comme Lean, qui contrôle chaque étape d'une démonstration écrite dans son langage et refuse toute étape injustifiée. Ce n'est pas une IA : il applique des règles fixes." },
+  { t: "Agent (IA)", c: 7, d: "Programme d'IA qui agit en utilisant des outils (fichiers, programmes, bases de données) et enchaîne des étapes vers un but, au lieu de seulement répondre." },
+  { t: "Système multi-agents", c: 7, d: "Plusieurs agents d'IA qui se répartissent un travail et se coordonnent, par exemple grâce à une base de données partagée." },
   // Chapitre 8
   { t: "Biais algorithmique", c: 8, d: "Déformation systématique des résultats d'un système automatisé, qui favorise ou défavorise certaines situations ou certains groupes sans justification légitime." },
   { t: "Discrimination", c: 8, d: "Traitement défavorable d'une personne en raison d'un critère interdit par la loi : origine, sexe, âge, handicap, état de santé… Elle est illégale, qu'elle vienne d'un humain ou d'un algorithme." },

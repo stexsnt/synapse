@@ -1004,6 +1004,44 @@ const PARCOURS = [
           { q: "Pourquoi cette déformation est-elle trompeuse, alors qu'un lien est fourni ?", choix: ["Le lien donne une impression de sérieux, et peu de lecteurs l'ouvrent pour vérifier.", "Le lien est trop long.", "Le journal est inconnu."], bon: 0, expl: "L'information déformée paraît sourcée." },
           { q: "Quelle phrase rapporte fidèlement l'article ?", choix: ["« 80 % des jeunes trichent avec l'IA. »", "« Selon un sondage cité par le journal, 80 % des 1 000 jeunes de 18 à 25 ans interrogés déclarent avoir déjà utilisé un outil d'IA générative. »", "« La plupart des lycéens utilisent l'IA. »"], bon: 1, expl: "Elle garde la population, l'usage et la nature de l'information." },
         ] },
+      { t: "lecon", numero: 16, titre: "Quand c'est un programme qui vérifie l'IA",
+        texte: `<p>On ne vérifie pas une IA avec une autre IA. Mais on peut la faire vérifier par un programme d'un autre genre : un programme qui ne devine rien.</p>
+<p>En mathématiques, il existe des <strong>assistants de preuve</strong>, comme le logiciel <strong>Lean</strong>. On y écrit une démonstration dans un langage très strict, et le logiciel contrôle chaque étape : elle doit découler des précédentes par une règle précise. Une seule étape injustifiée, et la démonstration est refusée. Ce n'est pas une IA : c'est un programme classique, qui applique des règles fixées à l'avance.</p>
+<p>Exemple récent. Le théorème de Fermat, énoncé vers 1637, a été démontré par Andrew Wiles en 1995, dans un article de 129 pages que peu de spécialistes peuvent relire en entier. En septembre 2026, l'entreprise Anthropic annonce que des dizaines d'agents de son IA Claude ont traduit cette démonstration pour Lean, en 11 jours. En novembre 2026, au lancement de son modèle Claude Fable 5.2, elle annonce que 1 000 agents ont refait ce travail en une trentaine d'heures.</p>
+<aside class="retenir">L'IA <strong>propose</strong>, elle peut se tromper. Le vérificateur <strong>contrôle</strong>, il ne laisse passer aucune étape fausse. C'est l'association des deux qui rend le résultat sûr. Et l'IA n'a rien inventé ici : elle a traduit une démonstration humaine.</aside>
+<aside class="savoir"><strong>Un agent, c'est quoi ?</strong> Un <strong>agent</strong> est un programme d'IA qui ne se contente pas de répondre : il agit, en utilisant des outils (écrire un fichier, lancer un programme, consulter une base de données), et enchaîne les étapes vers un but. Plusieurs agents qui se répartissent un travail forment un <strong>système multi-agents</strong>.</aside>` },
+      { t: "quiz", numero: 17, titre: "Mille agents pour une démonstration", intro: "Voici comment Anthropic décrit l'organisation de son expérience de novembre 2026.",
+        doc: `<table class="donnees large"><tbody>
+<tr><th>Équipe</th><td>1 agent chef et 999 agents assistants, tous des versions de Claude Fable 5.2</td></tr>
+<tr><th>Point de départ</th><td>un plan de la démonstration en une phrase, les définitions, et 47 résultats déjà démontrés lors de la première tentative</td></tr>
+<tr><th>Outils</th><td>le logiciel Lean, un dépôt Git pour le code, une base de données partagée</td></tr>
+<tr><th>Organisation</th><td>dès les premières minutes, l'agent chef crée des tables partagées : annonces, qui fait quoi, notes, sous-tâches, travaux terminés</td></tr>
+<tr><th>Sécurité</th><td>chaque agent travaille isolé, sans accès à Internet ; ses actions sont contrôlées automatiquement</td></tr>
+<tr><th>Durée</th><td>environ 29 heures</td></tr>
+<tr><th>Comparaison</th><td>dans le même dispositif, le modèle précédent, Claude Opus 5.5, n'avait fait qu'environ un quart du travail en 18 heures</td></tr></tbody></table>`,
+        questions: [
+          { q: "À quoi sert l'agent chef ?", choix: ["À faire tout le travail mathématique.", "À découper le travail, le répartir et suivre l'avancement.", "À vérifier que la démonstration est juste."], bon: 1, expl: "Comme dans un projet de groupe : quelqu'un doit savoir ce qui reste à faire et qui s'en occupe." },
+          { q: "Pourquoi les agents écrivent-ils dans des tables partagées ?", choix: ["Pour que chacun sache qui fait quoi et ne refasse pas le travail d'un autre.", "Pour garder une trace publicitaire.", "Parce que Lean l'exige."], bon: 0, expl: "Mille agents sans coordination se marcheraient sur les pieds." },
+          { q: "Qu'est-ce qui garantit que le résultat final est juste ?", choix: ["Le grand nombre d'agents.", "La puissance du modèle.", "Le contrôle de chaque étape par Lean."], bon: 2, expl: "Mille agents peuvent se tromper ensemble. Le vérificateur, lui, refuse toute étape injustifiée." },
+          { q: "Les agents partaient-ils de zéro ?", choix: ["Oui, ils ont tout inventé.", "Non : la démonstration de Wiles existait, et ils disposaient d'un plan et de résultats déjà démontrés.", "Non : un humain leur dictait chaque étape."], bon: 1, expl: "C'est une traduction d'un travail humain existant, avec un point de départ préparé. Anthropic parle elle-même d'une expérience simplifiée." },
+        ] },
+      { t: "tri", numero: 18, titre: "Fidèle ou exagéré ?", q: "Voici des phrases qu'on pourrait lire sur les réseaux sociaux après l'annonce. Classe-les en t'appuyant sur ce que tu viens de lire.",
+        categories: ["Fidèle à l'annonce", "Exagéré ou faux"],
+        items: [
+          { txt: "L'IA a démontré le théorème de Fermat.", cat: 1, expl: "La démonstration est celle de Wiles et Taylor. L'IA l'a traduite pour qu'un logiciel la vérifie." },
+          { txt: "Des agents d'IA ont traduit la démonstration de Wiles dans un langage qu'un logiciel peut vérifier.", cat: 0, expl: "C'est exactement ce qui est annoncé." },
+          { txt: "La première traduction, en septembre 2026, avait pris 11 jours.", cat: 0, expl: "Exact, selon Anthropic." },
+          { txt: "Cette expérience prouve que 1 000 agents font toujours mieux qu'un seul.", cat: 1, expl: "Une seule expérience, sur une seule tâche : on ne peut pas en tirer une règle générale." },
+          { txt: "Les machines ont tout fait seules, sans aucun travail humain.", cat: 1, expl: "Elles s'appuient sur la démonstration de Wiles, sur Lean et ses bibliothèques écrites par des humains, et sur un point de départ préparé." },
+          { txt: "Avec le même dispositif, le modèle précédent n'avait fait qu'environ un quart du travail.", cat: 0, expl: "C'est la comparaison donnée par Anthropic, sur un seul essai par modèle." },
+        ],
+        expl: "Les exagérations viennent souvent d'un mot changé : « traduire » devient « démontrer », « une fois » devient « toujours »." },
+      { t: "quiz", numero: 19, titre: "Qui parle, et pourquoi ?",
+        questions: [
+          { q: "Qui a publié les chiffres de l'expérience de novembre ?", choix: ["Un laboratoire public indépendant.", "L'entreprise elle-même, le jour du lancement de son nouveau modèle.", "Une revue scientifique, après relecture."], bon: 1, expl: "C'est une annonce d'entreprise, au moment où elle lance un produit. Cela ne la rend pas fausse, mais elle a intérêt à présenter son modèle sous son meilleur jour." },
+          { q: "L'expérience a été faite une fois avec chaque modèle. Que peut-on en conclure ?", choix: ["Que le nouveau modèle est toujours quatre fois meilleur.", "Que le nouveau modèle a réussi cette tâche-là, cette fois-là ; il faudrait d'autres essais pour généraliser.", "Rien du tout."], bon: 1, expl: "Un essai unique est un indice, pas une mesure fiable : le hasard joue aussi chez les IA." },
+          { q: "Pour la traduction de septembre, qu'est-ce qui permet de vérifier sans croire l'entreprise sur parole ?", choix: ["Son communiqué de presse.", "Le nombre de lignes annoncé.", "La démonstration a été rendue publique : n'importe qui peut la faire contrôler par Lean, et un mathématicien extérieur, Kevin Buzzard, l'a fait lui-même."], bon: 2, expl: "C'est la force d'un résultat vérifiable : on n'a pas besoin de faire confiance à celui qui l'annonce." },
+        ] },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
           { q: "Une hallucination d'IA est…", choix: ["un bug qui fait planter l'ordinateur.", "une image floue.", "une réponse trop longue.", "une réponse fausse ou inventée présentée avec assurance."], bon: 3, expl: "Avec la même assurance qu'une réponse exacte." },
@@ -1022,7 +1060,8 @@ const PARCOURS = [
 <p><strong>La méthode.</strong> <strong>Repérer</strong> les affirmations vérifiables, <strong>remonter à la source</strong>, <strong>recouper</strong> avec au moins deux sources indépendantes, <strong>évaluer</strong> leur fiabilité (qui ? quand ? pourquoi ? comment ?).</p>
 <p><strong>Ordre de grandeur.</strong> Un calcul rapide détecte un chiffre absurde.</p>
 <p><strong>Prudence.</strong> On ouvre les sources citées par l'IA ; on ne vérifie pas une IA avec une autre IA ; une information invérifiable ne s'utilise pas, ou se signale comme non vérifiée.</p>
-<p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer ce qu'est une hallucination et d'où elle vient</li><li>distinguer une affirmation vérifiable d'une opinion</li><li>appliquer la méthode en quatre étapes</li><li>évaluer la fiabilité d'une source</li><li>contrôler un chiffre par un ordre de grandeur</li></ul>` },
+<p><strong>Vérification par programme.</strong> Un assistant de preuve comme Lean contrôle chaque étape d'une démonstration : l'IA propose, le vérificateur juge. Une annonce d'entreprise se lit comme toute source : qui parle, dans quel but, sur combien d'essais ?</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer ce qu'est une hallucination et d'où elle vient</li><li>distinguer une affirmation vérifiable d'une opinion</li><li>appliquer la méthode en quatre étapes</li><li>évaluer la fiabilité d'une source</li><li>contrôler un chiffre par un ordre de grandeur</li><li>expliquer la différence entre une IA qui propose et un programme qui vérifie</li></ul>` },
     ] },
   ]
 },

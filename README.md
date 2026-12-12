@@ -15,7 +15,7 @@ d'un chapitre s'ouvrent dès qu'une étape y est validée. Ajouter une ligne au 
 
 ## État
 
-Les quatre parties sont complètes : 14 chapitres, 237 étapes. Les évaluations du livret
+Les quatre parties sont complètes : 14 chapitres, 241 étapes. Les évaluations du livret
 et leurs corrigés ne sont pas publiés.
 
 ## Mise en ligne sur GitHub Pages
