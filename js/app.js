@@ -53,7 +53,7 @@ const BADGES = [
   { id: "serie3", nom: "Trois jours de suite", desc: "Travailler 3 jours d'affilée", si: () => S.serie.n >= 3 },
   { id: "serie7", nom: "Semaine complète", desc: "Travailler 7 jours d'affilée", si: () => S.serie.n >= 7 },
   { id: "bac", nom: "Explorateur", desc: "Lancer 10 programmes dans le bac à sable", si: () => S.bac.runs >= 10 },
-  ...PARCOURS.map((p, k) => ({ id: p.id, nom: `Partie ${k + 1} terminée`, desc: p.titre, si: () => parcoursFini(p.id) })),
+  ...PARCOURS.map((p, k) => ({ id: p.id, nom: `${CONF.partie} ${k + 1} terminée`, desc: p.titre, si: () => parcoursFini(p.id) })),
 ];
 
 /* Enregistre une réussite, renvoie les points gagnés. */

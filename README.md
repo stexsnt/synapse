@@ -30,6 +30,8 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
   double authentification, hameçonnage) ; empreinte du numérique (chiffres ADEME-Arcep 2022, obsolescence, effet rebond,
   efficacité et sobriété).
 - Les cinq questions sont rédigées.
+- `2027/documents/livret-eleve.pdf` : livret de l'élève de cette version (sans réponses), lié depuis l'accueil 2027.
+  Le guide de l'enseignant, avec toutes les réponses, et les évaluations ne sont pas publiés.
 - À faire avant la rentrée 2027 : un espace professeur propre à cette version (les codes élèves actuels sont
   lus par rapport aux chapitres du site principal).
 - `2027/js/contenu.js` et `2027/js/lexique.js` contiennent le contenu ; le moteur (`js/app.js`, `js/moteur.js`,

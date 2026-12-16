@@ -16,6 +16,7 @@
 const SYNAPSE_CONF = {
   cle: "synapse.2027",
   partie: "Question",
+  niveaux: [[0, "Données brutes"], [150, "Premier neurone"], [450, "Réseau en formation"], [900, "Modèle entraîné"], [1500, "Modèle testé"], [2200, "Esprit critique"]],
   carte: "Carte des cinq questions du programme",
   accroche: "Comprendre l'IA pour ne pas la subir.",
   presentation: "Le nouveau programme de SNT suit le parcours des données en cinq questions : comment le monde devient données, comment une machine les traite, comment un système d'IA est construit à partir de données, comment une IA générative produit du texte, et ce que coûtent le stockage et le calcul.",
