@@ -211,11 +211,11 @@ nav button { white-space: nowrap; }
   </div>
 </section>
 
-<section data-note="Ce qui change concrètement. Les chiffres viennent de la lettre du ministre au Conseil supérieur des programmes (juillet 2026) : SNT passe à deux heures par semaine, dont une heure consacrée à l'IA, pour tous les élèves de seconde. Préciser que le programme est encore un projet et que le nom même de l'enseignement pourrait changer.">
+<section data-note="Ce qui change concrètement. L'horaire reste d'une heure et demie par semaine, pour tous les élèves de seconde ; c'est le contenu qui change : un programme entièrement repensé autour des données et de l'intelligence artificielle, en cinq questions. Préciser que le programme est encore un projet et que le nom même de l'enseignement pourrait changer.">
   <h2>Ce qui change à la rentrée 2027</h2>
   <div class="chiffres" style="margin-top: 80px">
-    <div class="chiffre"><div class="n">2 h</div><p>de SNT par semaine, au lieu d'une heure et demie</p></div>
-    <div class="chiffre"><div class="n">1 h</div><p>consacrée à l'intelligence artificielle, au sein de ces deux heures</p></div>
+    <div class="chiffre"><div class="n">1 h 30</div><p>de SNT par semaine, comme aujourd'hui</p></div>
+    <div class="chiffre"><div class="n">5</div><p>questions, qui suivent le parcours des données jusqu'à l'intelligence artificielle</p></div>
     <div class="chiffre"><div class="n">100<small> %</small></div><p>des élèves de seconde générale et technologique</p></div>
   </div>
   <p class="petit bas" style="margin-top: 110px">Le programme a été publié en projet le 11 décembre 2026. Le texte définitif, et peut-être le nom de l'enseignement, peuvent encore évoluer d'ici la rentrée.</p>
@@ -530,6 +530,8 @@ nav button { white-space: nowrap; }
   }
   function show(i, depuisAdresse) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
+    // Les bandes autour du canevas prennent la couleur de fond de la diapositive affichée.
+    scene.style.background = getComputedStyle(slides[cur]).backgroundColor;
     slides.forEach(function (s, k) { s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
     count.textContent = (cur + 1) + " / " + slides.length; prog.value = cur + 1;
     notes.innerHTML = ""; var b = document.createElement("b"); b.textContent = "À dire. ";
