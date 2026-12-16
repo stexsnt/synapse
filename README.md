@@ -9,7 +9,8 @@ Les évaluations du livret et leurs corrigés ne sont volontairement pas publié
 
 ## Version pilote du programme 2027 (dossier `2027/`)
 
-Le Conseil supérieur des programmes a publié le 11 décembre 2026 un projet de programme de SNT organisé en cinq
+Le Conseil supérieur des programmes a publié le 11 décembre 2026 un projet de programme pour l'enseignement d'intelligence artificielle et informatique,
+qui succède à SNT en seconde, organisé en cinq
 questions autour du parcours des données. Le dossier `2027/` en est une version pilote, en ligne à l'adresse
 https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
 
@@ -42,7 +43,12 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
 - Termes du programme (16 décembre 2026) : « descripteur » pour une colonne de table (Q1), « caractéristiques »
   pour les exemples d'un système d'IA (Q3), traces « déduites », « tableau croisé des erreurs », « taux de réussite »,
   « date de coupure », « modèle de langue », « instructions cachées », « contexte ». La conversion binaire-décimal
-  reste une activité, non exigible. `2027/documents/livret-eleve.pdf` date d'avant cette mise à jour : à régénérer.
+  reste une activité, non exigible. Le site, le livret et le guide nomment l'enseignement « intelligence artificielle
+  et informatique », qui succède à SNT.
+- Livret et guide 2027 : produits hors du dépôt par `gen27.js` à partir de deux modèles (`livret-src.tex`,
+  `guide-src.tex`, marqueurs `@@NOM@@`) et de `synapse-preambule.tex`. Le guide contient les réponses : ni lui ni
+  les modèles ne sont publiés. Après une modification du contenu, relancer `node gen27.js /chemin/vers/synapse`,
+  compiler `livret-eleve-2027.tex` (LuaLaTeX) et remplacer `2027/documents/livret-eleve.pdf`.
 - Nouveaux outils, disponibles pour les deux versions : widget `arbre` (arbre de décision à un ou deux niveaux, avec
   données de test), widget `seuil` (seuil de décision et tableau d'erreurs), étape `neurone` (deux poids et un seuil
   pour classer des exemples à deux caractéristiques), widget `bigramme` (modèle bigramme sur un ou plusieurs corpus,
