@@ -13,7 +13,7 @@
   --fond: #F5F4FB; --carte: #FFFFFF; --encre: #1E2140; --encre2: #565B80; --trait: #D8D7EA;
   --ecaille: #0E7C86; --sur-ecaille: #FFFFFF; --ecaille-pale: #DCF2F3;
   --soleil: #F25F5C; --corail: #9F1239; --corail-pale: #FBE3EA; --ciel: #4338CA;
-  --p1: #4338CA; --p2: #0E7C86; --p3: #9D2E6B; --p4: #4D7C2A;
+  --p1: #4338CA; --p2: #0E7C86; --p3: #9D2E6B; --p4: #4D7C2A; --p5: #C2410C;
   --ed-fond: #1E2140; --ed-texte: #E6ECFA; --ed-num: #8A90BD; --ed-com: #9AA0CC; --ed-bord: transparent;
   --titre: "Sora", "Trebuchet MS", system-ui, sans-serif;
   --texte: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
@@ -23,7 +23,7 @@
   --fond: #12142B; --carte: #1C1F42; --encre: #ECEBFA; --encre2: #B1B4D6; --trait: #33376A;
   --ecaille: #4FD1C5; --sur-ecaille: #062A2A; --ecaille-pale: #123B40;
   --soleil: #FF8482; --corail: #FF8FA8; --corail-pale: #40182A; --ciel: #A9A5FF;
-  --p1: #948DFF; --p2: #4FD1C5; --p3: #E78BBF; --p4: #9BCB6C;
+  --p1: #948DFF; --p2: #4FD1C5; --p3: #E78BBF; --p4: #9BCB6C; --p5: #FB923C;
   --ed-fond: #262A58; --ed-num: #A3A8D6; --ed-com: #B3B8E0; --ed-bord: #474C8A;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -285,8 +285,8 @@ svg.reseau { width: 100%; max-width: 440px; height: auto; }
 .reseau line { stroke: var(--trait); stroke-width: 1.4; }
 .reseau line.allume { stroke: var(--soleil); stroke-width: 2.6; }
 .reseau circle { fill: var(--carte); stroke-width: 3.5; }
-.reseau circle.p1 { stroke: var(--p1); } .reseau circle.p2 { stroke: var(--p2); } .reseau circle.p3 { stroke: var(--p3); } .reseau circle.p4 { stroke: var(--p4); }
-.reseau circle.fait.p1 { fill: var(--p1); } .reseau circle.fait.p2 { fill: var(--p2); } .reseau circle.fait.p3 { fill: var(--p3); } .reseau circle.fait.p4 { fill: var(--p4); }
+.reseau circle.p1 { stroke: var(--p1); } .reseau circle.p2 { stroke: var(--p2); } .reseau circle.p3 { stroke: var(--p3); } .reseau circle.p4 { stroke: var(--p4); } .reseau circle.p5 { stroke: var(--p5); }
+.reseau circle.fait.p1 { fill: var(--p1); } .reseau circle.fait.p2 { fill: var(--p2); } .reseau circle.fait.p3 { fill: var(--p3); } .reseau circle.fait.p4 { fill: var(--p4); } .reseau circle.fait.p5 { fill: var(--p5); }
 .reseau circle.encours { stroke-width: 6; }
 .reseau circle.avenir { stroke-dasharray: 4 5; stroke-width: 2; }
 .reseau text { font: 800 15px var(--titre); fill: var(--encre); text-anchor: middle; pointer-events: none; }
@@ -295,7 +295,7 @@ svg.reseau { width: 100%; max-width: 440px; height: auto; }
 .reseau a:hover circle, .reseau a:focus-visible circle { stroke-width: 7; }
 .reseau a:focus-visible { outline: none; }
 .partie { --pc: var(--p1); padding: 2rem 0 2.2rem; border-top: 2px solid var(--trait); display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1rem 3rem; }
-.partie.p2 { --pc: var(--p2); } .partie.p3 { --pc: var(--p3); } .partie.p4 { --pc: var(--p4); }
+.partie.p2 { --pc: var(--p2); } .partie.p3 { --pc: var(--p3); } .partie.p4 { --pc: var(--p4); } .partie.p5 { --pc: var(--p5); }
 .partie-num { margin: 0 0 .2rem; font-weight: 700; color: var(--pc); }
 .partie > header h2 { font-size: 1.7rem; margin-bottom: .4rem; }
 .partie > header p:last-child { color: var(--encre2); }
