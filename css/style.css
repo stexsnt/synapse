@@ -524,7 +524,8 @@ dialog.projection form { margin-top: 1.2rem; }
 .knn-legende .l-pos::before { background: var(--soleil); border-radius: 50%; } .knn-legende .l-neg::before { background: var(--p1); }
 .knn-legende .l-test::before { border: 2px solid var(--encre2); border-radius: 50%; }
 .arbre select, .arbre-res select { font: 1rem var(--texte); padding: .3rem .4rem; border: 2px solid var(--encre2); border-radius: 8px; background: var(--carte); color: var(--encre); }
-.arbre .sous { padding-left: .4rem; border-left: 3px solid var(--trait); }
+.arbre .sous { padding-left: .4rem; border-left: 3px solid var(--trait); flex-wrap: wrap; }
+.arbre .sous .knn-coche { flex: 1 1 12rem; }
 .arbre .sous-test { display: inline-flex; gap: .4rem; align-items: center; }
 .arbre .sous-test[hidden] { display: none; }
 .arbre-res p { margin: .5rem 0 0; }
@@ -558,3 +559,21 @@ dialog.projection form { margin-top: 1.2rem; }
 .big-suivants li { display: inline-flex; gap: .35rem; align-items: baseline; }
 .gen .btn:disabled { opacity: .45; cursor: default; }
 .hero-liens { margin-top: 1rem; }
+.codage input { font: 1.2rem var(--mono); padding: .45rem .6rem; border: 2px solid var(--encre2); border-radius: 10px; background: var(--carte); color: var(--encre); max-width: 14rem; }
+.codage .cod-t, .table-w .tw-table { margin-top: .6rem; }
+.cod-res { margin: .6rem 0 0; }
+.numerisation svg { width: 100%; height: auto; background: var(--carte); border-radius: 12px; }
+.numerisation .axe { stroke: var(--encre2); stroke-width: 1.2; } .numerisation .niveau { stroke: var(--trait); stroke-width: 1; stroke-dasharray: 3 4; }
+.numerisation .original { fill: none; stroke: var(--encre2); stroke-width: 2; opacity: .55; }
+.numerisation .numerique { fill: none; stroke: var(--soleil); stroke-width: 3; } .numerisation .ech { fill: var(--soleil); }
+.numerisation .knn-ligne { margin-top: .6rem; }
+.table-w select, .table-w input { font: 1rem var(--texte); padding: .35rem .5rem; border: 2px solid var(--encre2); border-radius: 8px; background: var(--carte); color: var(--encre); }
+.table-w input { width: 8rem; }
+.table-w button { min-height: 2.4rem; padding: .3rem .8rem; border: 2px solid var(--encre2); border-radius: 10px; background: transparent; color: var(--encre); font: 700 .95rem var(--texte); cursor: pointer; }
+.tw-cmd { display: grid; gap: .5rem; }
+.tw-filtres { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.tw-filtres li { padding: .15rem .3rem .15rem .7rem; border-radius: 99px; background: var(--ecaille-pale); font-size: .95rem; }
+.tw-filtres button { min-height: 1.6rem; padding: 0 .45rem; border: 0; }
+.tw-table td, .tw-table th { font-size: .92rem; padding: .3rem .5rem; }
+.knn-cmd { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.arbre .sous-test { flex-wrap: wrap; }

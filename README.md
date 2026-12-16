@@ -19,7 +19,10 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
   neurone (somme pondérée et seuil), tableau d'erreurs et biais.
 - Question 4 rédigée (chapitres 4.1 à 4.3) : génération jeton par jeton et modèle bigramme, fournisseur,
   déployeur et instructions cachées, fiabilité et crédibilité, usage réfléchi et déclaration d'usage.
-- Questions 1, 2 et 5 : annoncées, pas encore rédigées.
+- Question 1 rédigée (chapitres 1.1 à 1.4) : bits, octets, codage exact ou approché d'un texte, d'une image et d'un son,
+  compression ; fichiers, formats et métadonnées ; tables, filtres et tris ; traces numériques, cookies, RGPD et droits.
+  Pas de Python dans cette question : la programmation commence à la question 2.
+- Questions 2 et 5 : annoncées, pas encore rédigées.
 - À faire avant la rentrée 2027 : un espace professeur propre à cette version (les codes élèves actuels sont
   lus par rapport aux chapitres du site principal).
 - `2027/js/contenu.js` et `2027/js/lexique.js` contiennent le contenu ; le moteur (`js/app.js`, `js/moteur.js`,
@@ -30,7 +33,9 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
 - Nouveaux outils, disponibles pour les deux versions : widget `arbre` (arbre de décision à un ou deux niveaux, avec
   données de test), widget `seuil` (seuil de décision et tableau d'erreurs), étape `neurone` (deux poids et un seuil
   pour classer des exemples à deux descripteurs), widget `bigramme` (modèle bigramme sur un ou plusieurs corpus,
-  avec les fréquences des mots suivants), seuil réglable dans les ateliers (`seuilVar`).
+  avec les fréquences des mots suivants), widget `codage` (codes ASCII et octets d'un texte saisi), widget
+  `numerisation` (échantillonnage et quantification d'un son), widget `table` (filtres et tris sur une table),
+  seuil réglable dans les ateliers (`seuilVar`).
 - Vérification : `cd tests && node verifier.js ../2027` (lancée aussi par la publication automatique).
 
 ## Lexique et fiches de révision

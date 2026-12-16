@@ -48,3 +48,31 @@ LEXIQUE.push(
   { t: "Déclaration d'usage", c: "4.3", d: "Indication, dans un travail, de ce qu'on a fait avec une IA : outil, date, demandes, ce qu'on a gardé, modifié et vérifié." },
   { t: "Agent d'IA", c: "4.3", d: "Système qui ne se contente pas de répondre mais agit dans son environnement : recherche, formulaires, messages, réservations." }
 );
+LEXIQUE.push(
+  { t: "Codage", c: "1.1", d: "Transformation d'une information (texte, image, son) en données : des nombres, écrits en binaire." },
+  { t: "Bit", c: "1.1", d: "Chiffre binaire, qui vaut 0 ou 1. Avec n bits, on code 2ⁿ valeurs différentes." },
+  { t: "Octet", c: "1.1", d: "Groupe de 8 bits, qui peut prendre 256 valeurs, de 0 à 255." },
+  { t: "Kilooctet, mégaoctet, gigaoctet, téraoctet", c: "1.1", d: "Unités de taille : 1 ko = 10³ octets, 1 Mo = 10⁶, 1 Go = 10⁹, 1 To = 10¹² octets." },
+  { t: "Table ASCII", c: "1.1", d: "Table qui numérote de 0 à 127 les lettres non accentuées, les chiffres et les signes courants ; chaque caractère tient dans un octet." },
+  { t: "Pixel", c: "1.1", d: "Plus petit élément d'une image numérique, dont la couleur est codée par trois octets (rouge, vert, bleu)." },
+  { t: "Définition d'une image", c: "1.1", d: "Nombre de pixels d'une image, par exemple 1 920 × 1 080." },
+  { t: "Capteur", c: "1.1", d: "Dispositif qui mesure une grandeur physique (lumière, son) pour la transformer en données : capteur d'appareil photo, microphone." },
+  { t: "Échantillonnage", c: "1.1", d: "Mesure d'un signal à intervalles réguliers : 44 100 fois par seconde pour un son de qualité CD." },
+  { t: "Quantification", c: "1.1", d: "Arrondi de chaque mesure à l'une des valeurs permises par le nombre de bits utilisés." },
+  { t: "Compression", c: "1.1", d: "Réduction de la taille des données. Sans perte (ZIP, PNG), on retrouve l'original ; avec perte (JPEG, MP3), on supprime des détails peu perceptibles." },
+  { t: "Fichier", c: "1.2", d: "Ensemble de données enregistrées sous un nom sur un support de stockage, décrit par son format, sa taille et ses métadonnées." },
+  { t: "Format et extension", c: "1.2", d: "Le format est la façon dont les données sont rangées dans un fichier ; l'extension (.png, .csv) l'indique." },
+  { t: "Format ouvert", c: "1.2", d: "Format décrit publiquement, que n'importe quel logiciel peut lire (CSV, PNG, HTML, ODT, PDF)." },
+  { t: "Format propriétaire", c: "1.2", d: "Format qui appartient à une entreprise, ce qui rend dépendant de ses logiciels." },
+  { t: "Métadonnées", c: "1.2", d: "Données qui décrivent d'autres données : date, appareil, lieu GPS d'une photo. Elles peuvent révéler plus que le contenu." },
+  { t: "Enregistrement et champ", c: "1.3", d: "Dans une table, un enregistrement est une ligne (un objet décrit) et un champ une colonne (une caractéristique)." },
+  { t: "Filtrer et trier", c: "1.3", d: "Filtrer : ne garder que les enregistrements qui vérifient une condition. Trier : les ranger selon un champ." },
+  { t: "Trace numérique", c: "1.4", d: "Donnée laissée par un usage du numérique : déclarée (saisie), enregistrée (par l'application) ou inférée (déduite)." },
+  { t: "Cookie", c: "1.4", d: "Petit fichier déposé par un site dans le navigateur pour reconnaître le visiteur ; les cookies non indispensables exigent son consentement." },
+  { t: "Géolocalisation", c: "1.4", d: "Détermination de la position d'un appareil, enregistrée par certaines applications." },
+  { t: "Donnée personnelle", c: "1.4", d: "Information qui se rapporte à une personne identifiée ou identifiable, directement ou indirectement." },
+  { t: "RGPD", c: "1.4", d: "Règlement général sur la protection des données (2018) : il protège les données personnelles dans toute l'Union européenne." },
+  { t: "Responsable du traitement", c: "1.4", d: "Organisation qui collecte et utilise des données personnelles, et à qui l'on adresse ses demandes." },
+  { t: "Droits d'accès, de rectification, d'opposition et d'effacement", c: "1.4", d: "Droits garantis par le RGPD : obtenir une copie de ses données, les faire corriger, refuser certains usages, les faire supprimer." },
+  { t: "CNIL", c: "1.4", d: "Commission nationale de l'informatique et des libertés, autorité française auprès de laquelle on peut porter plainte." }
+);

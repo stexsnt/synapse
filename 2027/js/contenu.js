@@ -63,10 +63,300 @@ const ARBRE_HTML = `<ul class="arbre-txt"><li><span class="test">liens ≥ 4 ?</
   <li><span class="br">non</span> <span class="test">majuscules ≥ 5 ?</span><ul><li><span class="br">oui</span> <span class="feuille pos">indésirable</span></li><li><span class="br">non</span> <span class="feuille neg">légitime</span></li></ul></li>
 </ul></li></ul>`;
 
+const APPLIS = {
+  champs: ["Application", "Catégorie", "Minutes par jour", "Âge minimal", "Types de données collectées", "Publicité"],
+  lignes: [
+    ["Lumo", "réseau social", 95, 13, 14, "oui"], ["Kibo", "jeu", 40, 12, 9, "oui"], ["Parlo", "messagerie", 55, 13, 6, "non"],
+    ["Vidéa", "vidéo", 120, 13, 16, "oui"], ["Notes+", "outil scolaire", 15, 3, 3, "non"], ["Rythmo", "musique", 60, 13, 8, "oui"],
+    ["Snapix", "réseau social", 70, 13, 18, "oui"], ["Quizz'up", "jeu", 25, 7, 5, "oui"], ["Fluxa", "vidéo", 45, 13, 11, "oui"],
+    ["Agenda Lycée", "outil scolaire", 10, 11, 4, "non"], ["Bulle", "messagerie", 35, 16, 7, "non"], ["Kartel", "jeu", 75, 16, 12, "oui"],
+    ["Mozza", "réseau social", 30, 15, 9, "non"], ["Dico Pro", "outil scolaire", 8, 3, 2, "non"]]
+};
 const PARCOURS = [
 {
   id: "p1", titre: "Comment le monde devient-il données, et que révèlent-elles de nous ?", sous: "Coder textes, images et sons ; fichiers et métadonnées ; tables ; traces numériques ; RGPD",
-  chapitres: [{ id: "c1", num: "1", titre: "Coder, ranger, tracer", resume: "", etapes: [] }]
+  chapitres: [
+  {
+    id: "c1.1", num: "1.1", titre: "Coder en bits", resume: "Bits et octets, coder un texte, une image, un son ; exact ou approché ; compression",
+    etapes: [
+      { t: "qcm", titre: "Trois interrupteurs", q: "Trois interrupteurs, chacun allumé ou éteint, servent à transmettre un message convenu à l'avance. Combien de messages différents peut-on transmettre ?",
+        choix: ["3", "6", "8", "9"], bon: 2,
+        retours: ["Chaque interrupteur double le nombre de possibilités : ce n'est pas une addition.", "Ce serait une addition de 3 + 3.", "", "Ce serait 3 × 3."],
+        expl: "Chaque interrupteur a 2 positions : 2 × 2 × 2 = 8 combinaisons (éteint-éteint-éteint, éteint-éteint-allumé…). C'est exactement ce que fait un ordinateur avec des bits." },
+      { t: "lecon", titre: "Bits et octets",
+        texte: `<p>Une <strong>information</strong> (un mot, une couleur, une note de musique) ne peut être traitée par un ordinateur qu'une fois transformée en <strong>données</strong> : des nombres. Cette transformation s'appelle le <strong>codage</strong>.</p>
+<p>Un ordinateur ne manipule que deux états : 0 ou 1. Un chiffre binaire s'appelle un <strong>bit</strong>. Avec n bits, on obtient 2 × 2 × … × 2 = 2<sup>n</sup> combinaisons différentes.</p>
+<p>Un <strong>octet</strong> est un groupe de 8 bits : il peut prendre 2<sup>8</sup> = 256 valeurs, de 0 à 255.</p>
+<table class="donnees"><thead><tr><th>Unité</th><th>Valeur</th></tr></thead><tbody><tr><td>1 kilooctet (ko)</td><td>1 000 octets = 10<sup>3</sup></td></tr><tr><td>1 mégaoctet (Mo)</td><td>1 000 000 octets = 10<sup>6</sup></td></tr><tr><td>1 gigaoctet (Go)</td><td>10<sup>9</sup> octets</td></tr><tr><td>1 téraoctet (To)</td><td>10<sup>12</sup> octets</td></tr></tbody></table>
+<aside class="savoir">Certains logiciels comptent en puissances de 2 : 1 kibioctet (Kio) = 1 024 octets. C'est pourquoi un disque vendu « 1 To » s'affiche parfois comme faisant environ 931 « Go ».</aside>` },
+      { t: "quiz", titre: "Compter en bits",
+        questions: [
+          { q: "Combien de valeurs différentes peut-on coder avec 4 bits ?", choix: ["4", "8", "16", "32"], bon: 2, expl: "2 × 2 × 2 × 2 = 16." },
+          { q: "Combien de bits contient un fichier de 3 octets ?", choix: ["3", "11", "24"], bon: 2, expl: "3 × 8 = 24 bits." },
+          { q: "Une clé USB de 32 Go contient combien d'octets ?", choix: ["32 000", "32 000 000", "32 000 000 000"], bon: 2, expl: "1 Go = 10⁹ octets : 32 × 10⁹ octets." },
+          { q: "Combien de fichiers de 4 Mo tiennent dans 2 Go ?", choix: ["50", "500", "5 000"], bon: 1, expl: "2 Go = 2 000 Mo ; 2 000 ÷ 4 = 500." },
+        ] },
+      { t: "lecon", titre: "Coder un texte",
+        texte: `<p>Pour coder un texte, on donne un numéro à chaque caractère. La <strong>table ASCII</strong> (1963) numérote de 0 à 127 les lettres non accentuées, les chiffres et les signes courants : chaque caractère tient dans un octet.</p>
+<table class="donnees"><thead><tr><th>Caractère</th><th>espace</th><th>A</th><th>B</th><th>…</th><th>K</th><th>…</th><th>O</th><th>…</th><th>Z</th><th>a</th></tr></thead><tbody><tr><td>Code</td><td>32</td><td>65</td><td>66</td><td>…</td><td>75</td><td>…</td><td>79</td><td>…</td><td>90</td><td>97</td></tr></tbody></table>
+<p>Pour écrire un code en binaire sur un octet, on le décompose avec les <strong>poids</strong> des 8 bits :</p>
+<table class="donnees"><thead><tr><th>Poids</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead><tbody><tr><th>A = 65 = 64 + 1</th><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>
+<p>Le codage d'un texte est <strong>exact</strong> : en décodant, on retrouve exactement le texte de départ. Les caractères accentués (é, à, ç…) n'existent pas dans la table ASCII : le codage <strong>UTF-8</strong>, utilisé partout sur le Web, les code sur deux octets ou plus.</p>` },
+      { t: "quiz", titre: "Le texte en octets", widget: "codage", codage: { depart: "SNT" },
+        intro: "Écris un mot dans le champ et observe le code de chaque caractère.",
+        questions: [
+          { q: "Combien d'octets faut-il pour coder le mot « SNT » ?", choix: ["1", "3", "24"], bon: 1, expl: "Un octet par caractère de la table ASCII : 3 octets, soit 24 bits." },
+          { q: "Les codes de « A » et de « a » sont-ils les mêmes ?", choix: ["Oui", "Non : 65 et 97"], bon: 1, expl: "Une majuscule et une minuscule sont deux caractères différents ; leurs codes diffèrent de 32." },
+          { q: "Une espace compte-t-elle comme un caractère ?", choix: ["Non, elle est ignorée.", "Oui : elle a le code 32 et occupe un octet."], bon: 1, expl: "Tout ce qui est tapé, même invisible, est codé." },
+          { q: "Que se passe-t-il pour la lettre « é » ?", choix: ["Elle est codée comme « e ».", "Elle n'est pas dans la table ASCII : le codage UTF-8 lui consacre plusieurs octets.", "Elle ne peut pas être codée."], bon: 1, expl: "UTF-8 étend ASCII à tous les caractères du monde." },
+        ] },
+      { t: "quiz", titre: "Coder et décoder à la main",
+        doc: `<table class="donnees"><thead><tr><th>Poids</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead></table><p>Codes ASCII : A = 65, B = 66, …, K = 75, …, O = 79, …, Z = 90.</p>`,
+        questions: [
+          { q: "Quel nombre code l'octet 01001111 ?", choix: ["75", "79", "95"], bon: 1, expl: "64 + 8 + 4 + 2 + 1 = 79." },
+          { q: "Quel mot code la suite 01001111 01001011 ?", choix: ["OK", "KO", "OL"], bon: 0, expl: "79 donne O ; 01001011 = 64 + 8 + 2 + 1 = 75 donne K." },
+          { q: "Quel octet code la lettre B (66) ?", choix: ["01000010", "01000001", "01100110"], bon: 0, expl: "66 = 64 + 2 : bits de poids 64 et 2 à 1." },
+          { q: "Ce codage est-il exact ou approché ?", choix: ["Exact : on retrouve exactement le texte.", "Approché : on perd un peu d'information."], bon: 0, expl: "Le codage d'un texte ne perd rien." },
+        ] },
+      { t: "lecon", titre: "Coder une image",
+        texte: `<p>Un appareil photo possède un <strong>capteur</strong> fait de millions de cellules qui mesurent la lumière. L'image obtenue est un quadrillage de <strong>pixels</strong>. Le nombre de pixels s'appelle la <strong>définition</strong> : 1 920 × 1 080 pour un écran « Full HD ».</p>
+<p>La couleur d'un pixel est codée par trois nombres de 0 à 255, un octet chacun : l'intensité du <strong>rouge</strong>, du <strong>vert</strong> et du <strong>bleu</strong> (codage RVB). (0, 0, 0) est le noir, (255, 255, 255) le blanc, (255, 0, 0) le rouge vif.</p>
+<p class="formule">taille = nombre de pixels × 3 octets</p>
+<p>Une image numérique est une <strong>approximation</strong> de la scène photographiée : entre deux pixels, rien n'est enregistré, et chaque couleur est arrondie à l'une des 256 × 256 × 256 ≈ 16,8 millions de couleurs possibles.</p>` },
+      { t: "quiz", titre: "Calculer la taille d'une image",
+        questions: [
+          { q: "Quelle est la taille, sans compression, d'une image de 1 920 × 1 080 pixels en couleurs ?", choix: ["Environ 2 Mo", "Environ 6,2 Mo", "Environ 62 Mo"], bon: 1, expl: "1 920 × 1 080 = 2 073 600 pixels ; × 3 = 6 220 800 octets ≈ 6,2 Mo." },
+          { q: "Quelle couleur code le triplet (0, 0, 255) ?", choix: ["Rouge", "Vert", "Bleu"], bon: 2, expl: "Seule la composante bleue est au maximum." },
+          { q: "Un téléphone prend des photos de 4 000 × 3 000 pixels. Taille sans compression ?", choix: ["12 Mo", "36 Mo", "360 Mo"], bon: 1, expl: "12 000 000 pixels × 3 octets = 36 000 000 octets. Le fichier JPEG obtenu ne pèse pourtant que 3 ou 4 Mo : il est compressé." },
+          { q: "Si l'on double la largeur et la hauteur d'une image, sa taille est multipliée par…", choix: ["2", "4", "8"], bon: 1, expl: "Le nombre de pixels est multiplié par 2 × 2 = 4." },
+        ] },
+      { t: "lecon", titre: "Coder un son",
+        texte: `<p>Un son est une vibration de l'air. Un <strong>capteur</strong>, le microphone, la transforme en un signal électrique qui varie continûment. Pour le coder, on fait deux opérations :</p>
+<ol class="phases"><li><strong>Échantillonner</strong> mesurer le signal à intervalles réguliers : 44 100 fois par seconde pour un CD</li><li><strong>Quantifier</strong> arrondir chaque mesure à l'une des valeurs permises par le nombre de bits : 16 bits, soit 65 536 niveaux, pour un CD</li></ol>
+<p>Le résultat est une <strong>approximation</strong> du son : plus on prend d'échantillons et de bits, plus elle est fidèle, mais plus il y a de données. Le codage d'un texte est exact ; celui d'une image ou d'un son, obtenu par un capteur, est approché.</p>` },
+      { t: "quiz", titre: "Numériser un son", widget: "numerisation", numerisation: { n: 8, b: 2 },
+        intro: "La courbe grise est le signal du microphone pendant une seconde. Les points rouges sont les mesures arrondies. Change le nombre d'échantillons et de bits.",
+        questions: [
+          { q: "Avec 8 échantillons par seconde et 2 bits par échantillon, combien de bits faut-il pour cette seconde de son ?", choix: ["10", "16", "64"], bon: 1, expl: "8 × 2 = 16 bits." },
+          { q: "Avec 1 bit par échantillon, combien de niveaux sont possibles ?", choix: ["1", "2", "8"], bon: 1, expl: "2¹ = 2 niveaux : le son devient un signal en créneaux, très éloigné de l'original." },
+          { q: "Avec 64 échantillons et 8 bits, combien de bits ?", choix: ["72", "256", "512"], bon: 2, expl: "64 × 8 = 512 bits, 32 fois plus qu'avec 8 échantillons de 2 bits : la fidélité se paie en données." },
+          { q: "Pourquoi la courbe rouge n'est-elle jamais exactement la courbe grise ?", choix: ["À cause d'une erreur du programme.", "Parce qu'on ne mesure qu'à certains instants, et qu'on arrondit chaque mesure.", "Parce que le microphone est en panne."], bon: 1, expl: "Échantillonnage et quantification font du codage d'un son une approximation." },
+        ] },
+      { t: "lecon", titre: "Compresser",
+        texte: `<p>Une chanson de 3 minutes au format CD occupe 44 100 échantillons × 2 octets × 2 canaux (stéréo) × 180 secondes ≈ 31,8 Mo. Pour stocker et transmettre moins de données, on <strong>compresse</strong>.</p>
+<ul><li><strong>Compression sans perte</strong> : on retrouve exactement les données de départ, par exemple en remplaçant « 1 000 pixels blancs de suite » par une instruction courte. Formats ZIP, PNG.</li><li><strong>Compression avec perte</strong> : on supprime les détails que l'œil ou l'oreille remarquent peu. Le fichier est bien plus petit, mais on ne peut plus retrouver l'original. Formats JPEG, MP3, et la plupart des formats vidéo.</li></ul>
+<p>Les méthodes de compression elles-mêmes ne sont pas au programme.</p>` },
+      { t: "tri", titre: "Exact ou approché ? Avec ou sans perte ?", q: "Classe chaque situation.",
+        categories: ["Codage exact ou compression sans perte", "Approximation ou compression avec perte"],
+        items: [
+          { txt: "Coder un message en ASCII.", cat: 0, expl: "On retrouve exactement le texte." },
+          { txt: "Prendre une photo avec un téléphone.", cat: 1, expl: "Le capteur échantillonne la scène en pixels et arrondit les couleurs." },
+          { txt: "Mettre des documents dans un fichier ZIP.", cat: 0, expl: "Le ZIP restitue exactement les fichiers." },
+          { txt: "Enregistrer une chanson en MP3.", cat: 1, expl: "Le MP3 supprime des détails peu audibles." },
+          { txt: "Enregistrer sa voix avec un microphone.", cat: 1, expl: "Échantillonnage et quantification." },
+          { txt: "Enregistrer une capture d'écran au format PNG.", cat: 0, expl: "Le PNG est une compression sans perte." },
+        ] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Un octet est…", choix: ["un groupe de 8 bits.", "un groupe de 10 bits.", "un million de bits.", "un caractère accentué."], bon: 0, expl: "Il prend 256 valeurs." },
+          { q: "1 Mo vaut…", choix: ["1 000 octets.", "1 000 000 octets.", "1 000 000 000 octets.", "8 octets."], bon: 1, expl: "10⁶ octets." },
+          { q: "Le codage d'un texte en ASCII est…", choix: ["approché.", "exact.", "toujours compressé.", "impossible pour les chiffres."], bon: 1, expl: "On retrouve exactement le texte." },
+          { q: "Échantillonner un son, c'est…", choix: ["le mesurer à intervalles réguliers.", "l'enregistrer en MP3.", "le passer en stéréo.", "le couper en morceaux de 1 seconde."], bon: 0, expl: "44 100 fois par seconde pour un CD." },
+          { q: "Une image de 1 000 × 1 000 pixels en couleurs occupe, sans compression…", choix: ["1 Mo.", "3 Mo.", "8 Mo."], bon: 1, expl: "1 000 000 pixels × 3 octets." },
+          { q: "Une compression avec perte…", choix: ["permet de retrouver exactement l'original.", "supprime des détails pour gagner de la place.", "augmente la taille du fichier.", "ne s'applique qu'aux textes."], bon: 1, expl: "JPEG, MP3." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Codage.</strong> Transformer une information en données : des nombres, écrits en binaire. Un <strong>bit</strong> vaut 0 ou 1 ; n bits donnent 2<sup>n</sup> valeurs. Un <strong>octet</strong> = 8 bits = 256 valeurs.</p>
+<p><strong>Unités.</strong> 1 ko = 10<sup>3</sup> octets, 1 Mo = 10<sup>6</sup>, 1 Go = 10<sup>9</sup>, 1 To = 10<sup>12</sup>.</p>
+<p><strong>Texte.</strong> Un numéro par caractère (table ASCII, UTF-8 pour les accents) : codage <strong>exact</strong>.</p>
+<p><strong>Image.</strong> Des <strong>pixels</strong> ; la <strong>définition</strong> est leur nombre ; chaque couleur, trois octets (RVB). Taille = pixels × 3 octets.</p>
+<p><strong>Son.</strong> <strong>Échantillonnage</strong> (mesures par seconde) et <strong>quantification</strong> (bits par mesure). Image et son, captés par un capteur, sont des <strong>approximations</strong> : plus de précision, plus de données.</p>
+<p><strong>Compression.</strong> Sans perte (ZIP, PNG) ou avec perte (JPEG, MP3).</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>convertir un octet en nombre, et un nombre en octet</li><li>coder et décoder un mot avec la table ASCII</li><li>calculer la taille d'une image ou d'un son</li><li>dire si un codage est exact ou approché</li><li>distinguer compression avec et sans perte</li></ul>` },
+    ]
+  },
+  {
+    id: "c1.2", num: "1.2", titre: "Fichiers et métadonnées", resume: "Format, extension, taille, stockage ; formats ouverts ; ce que révèlent les métadonnées",
+    etapes: [
+      { t: "qcm", titre: "Le fichier qui ne s'ouvre pas", q: "Inès reçoit de sa correspondante un fichier « expose.pages ». Sur l'ordinateur du lycée, aucun logiciel ne parvient à l'ouvrir. Pourquoi ?",
+        choix: ["Le fichier est forcément abîmé.", "Son format est celui d'un logiciel qui n'est pas installé sur cet ordinateur.", "Il est trop gros.", "Il contient un virus."], bon: 1,
+        expl: "L'extension « .pages » est celle du traitement de texte d'Apple. Le contenu est intact, mais il faut une application qui comprenne ce format. Un format ouvert, comme le PDF ou l'ODT, aurait évité le problème." },
+      { t: "lecon", titre: "Qu'est-ce qu'un fichier ?",
+        texte: `<p>Un <strong>fichier</strong> est un ensemble de données enregistrées sous un nom, sur un support de <strong>stockage</strong> : disque de l'ordinateur, clé USB, carte mémoire, serveur distant (le « nuage »).</p>
+<p>Il est décrit par :</p>
+<ul><li>son <strong>nom</strong> et son <strong>extension</strong> (« .png », « .csv », « .mp3 »), qui indique son format ;</li><li>son <strong>format</strong> : la façon dont les données sont rangées à l'intérieur. Seules les <strong>applications</strong> qui connaissent ce format peuvent l'ouvrir ;</li><li>sa <strong>taille</strong>, en octets ;</li><li>son <strong>emplacement</strong> et ses <strong>métadonnées</strong> : date de création, auteur…</li></ul>
+<p>Un <strong>format ouvert</strong> est décrit publiquement : n'importe qui peut écrire un logiciel qui le lit, aujourd'hui comme dans trente ans (TXT, CSV, PNG, HTML, ODT, PDF). Un <strong>format propriétaire</strong> appartient à une entreprise, qui seule en connaît tous les détails : on dépend alors de ses logiciels.</p>` },
+      { t: "tri", titre: "Quel type de contenu ?", q: "D'après son extension, que contient chaque fichier ?",
+        categories: ["Texte ou tableau", "Image", "Son", "Vidéo"],
+        items: [
+          { txt: "notes_2de4.csv", cat: 0, expl: "CSV : un tableau, valeurs séparées par des virgules ou des points-virgules." },
+          { txt: "vacances.jpg", cat: 1, expl: "JPEG : une photo compressée avec perte." },
+          { txt: "capture.png", cat: 1, expl: "PNG : une image compressée sans perte." },
+          { txt: "podcast.mp3", cat: 2, expl: "MP3 : un son compressé avec perte." },
+          { txt: "lettre.odt", cat: 0, expl: "ODT : un texte, format ouvert des suites bureautiques libres." },
+          { txt: "match.mp4", cat: 3, expl: "MP4 : une vidéo." },
+        ] },
+      { t: "quiz", titre: "Décrire un fichier",
+        doc: `<table class="donnees"><thead><tr><th colspan="2">Propriétés du fichier</th></tr></thead><tbody><tr><th>Nom</th><td>releve_meteo.csv</td></tr><tr><th>Taille</th><td>24 ko</td></tr><tr><th>Emplacement</th><td>Clé USB / SNT / données</td></tr><tr><th>Modifié le</th><td>12/03/2027 à 18 h 05</td></tr></tbody></table>`,
+        questions: [
+          { q: "Que contient probablement ce fichier ?", choix: ["Une photo du ciel.", "Un tableau de mesures météorologiques.", "Un enregistrement sonore."], bon: 1, expl: "L'extension .csv désigne un tableau de valeurs, lisible comme du texte." },
+          { q: "Avec quelles applications peut-on l'ouvrir ?", choix: ["Seulement avec le logiciel qui l'a créé.", "Avec un tableur, un éditeur de texte ou un programme Python : le format CSV est ouvert.", "Avec un lecteur de musique."], bon: 1, expl: "C'est l'avantage d'un format ouvert." },
+          { q: "Combien d'octets environ occupe-t-il ?", choix: ["24", "24 000", "24 000 000"], bon: 1, expl: "1 ko = 1 000 octets." },
+          { q: "Où est-il stocké ?", choix: ["Sur un serveur distant.", "Sur une clé USB.", "Dans la mémoire du processeur."], bon: 1, expl: "L'emplacement l'indique." },
+        ] },
+      { t: "tri", titre: "Ouvert ou propriétaire ?", q: "Classe ces formats.", categories: ["Format ouvert", "Format propriétaire"],
+        items: [
+          { txt: "CSV, pour les tableaux de données", cat: 0, expl: "Un format texte simple, décrit publiquement." },
+          { txt: "PSD, le format du logiciel Photoshop", cat: 1, expl: "Défini par l'entreprise Adobe pour son logiciel." },
+          { txt: "PNG, pour les images", cat: 0, expl: "Une norme publique." },
+          { txt: "HTML, pour les pages web", cat: 0, expl: "Une norme publique du Web." },
+          { txt: "Pages, le format du traitement de texte d'Apple", cat: 1, expl: "Défini par Apple pour son logiciel." },
+        ] },
+      { t: "lecon", titre: "Les métadonnées",
+        texte: `<p>Les <strong>métadonnées</strong> sont des données qui décrivent d'autres données. Un fichier contient son contenu, mais aussi, souvent, des informations sur ce contenu.</p>
+<p>Une photo prise avec un téléphone contient en général :</p>
+<ul><li>la date et l'heure de la prise de vue ;</li><li>le modèle de l'appareil et ses réglages ;</li><li>les <strong>coordonnées GPS</strong> du lieu, si la localisation est activée.</li></ul>
+<aside class="retenir">Les métadonnées peuvent révéler <strong>plus que le contenu</strong> : une photo anodine de son chat, prise dans sa chambre, peut indiquer l'adresse de son domicile. Certains réseaux sociaux retirent ces métadonnées à la publication, mais pas un envoi par messagerie de fichiers ou par courriel. On peut les voir et les supprimer dans les propriétés du fichier, ou désactiver la localisation de l'appareil photo.</aside>` },
+      { t: "quiz", titre: "Ce que dit une photo",
+        intro: "Léo envoie à un inconnu rencontré en ligne la photo de son nouveau vélo, posé devant chez lui. Voici les métadonnées du fichier.",
+        doc: `<table class="donnees"><tbody><tr><th>Date de prise de vue</th><td>samedi 6 mars 2027, 9 h 12</td></tr><tr><th>Appareil</th><td>téléphone, objectif arrière</td></tr><tr><th>Latitude</th><td>46,5802° N</td></tr><tr><th>Longitude</th><td>0,3404° E</td></tr><tr><th>Taille</th><td>4 000 × 3 000 pixels, 3,4 Mo</td></tr></tbody></table>`,
+        questions: [
+          { q: "Que peut apprendre l'inconnu, sans même regarder la photo ?", choix: ["Rien de plus que ce qu'on voit.", "L'endroit précis où se trouve le domicile de Léo, et l'heure où il y était.", "Le prix du vélo."], bon: 1, expl: "Les coordonnées GPS situent le lieu à quelques mètres près." },
+          { q: "La photo fait 4 000 × 3 000 pixels mais seulement 3,4 Mo. Pourquoi ?", choix: ["Elle est compressée avec perte (JPEG).", "Elle est en noir et blanc.", "Les métadonnées sont mal écrites."], bon: 0, expl: "Sans compression, elle occuperait 36 Mo." },
+          { q: "Quel réflexe Léo aurait-il dû avoir ?", choix: ["Envoyer la photo en plus haute définition.", "Supprimer les métadonnées de localisation avant l'envoi, ou désactiver la localisation de l'appareil photo, et se méfier d'un inconnu.", "Renommer le fichier."], bon: 1, expl: "Renommer ne change pas les métadonnées." },
+        ] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "L'extension d'un fichier indique…", choix: ["son auteur.", "son format.", "sa date.", "son emplacement."], bon: 1, expl: ".png, .csv, .mp3…" },
+          { q: "Un format ouvert…", choix: ["est gratuit à télécharger.", "est décrit publiquement, ce qui permet à tout logiciel de le lire.", "n'est pas compressé.", "ne contient pas de métadonnées."], bon: 1, expl: "On ne dépend pas d'une seule entreprise." },
+          { q: "Les métadonnées d'une photo peuvent contenir…", choix: ["le lieu de la prise de vue.", "les pensées du photographe.", "le mot de passe du téléphone.", "le nombre d'amis de l'auteur."], bon: 0, expl: "Si la localisation est activée." },
+          { q: "Renommer « maison.jpg » en « chat.jpg »…", choix: ["supprime ses métadonnées.", "ne change ni son contenu ni ses métadonnées.", "change son format.", "le compresse."], bon: 1, expl: "Seul le nom change." },
+          { q: "Un fichier .csv contient…", choix: ["une vidéo.", "un tableau de valeurs.", "un son.", "une image."], bon: 1, expl: "Lisible par un tableur ou un éditeur de texte." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Fichier.</strong> Des données enregistrées sous un nom, sur un support de stockage. On le décrit par son <strong>format</strong> (indiqué par l'<strong>extension</strong>), sa <strong>taille</strong>, son <strong>emplacement</strong> et ses <strong>métadonnées</strong>.</p>
+<p><strong>Applications.</strong> Seules celles qui connaissent le format peuvent ouvrir un fichier. Un <strong>format ouvert</strong> (CSV, PNG, HTML, ODT, PDF) est décrit publiquement ; un <strong>format propriétaire</strong> rend dépendant d'une entreprise.</p>
+<p><strong>Métadonnées.</strong> Des données sur les données : date, appareil, lieu GPS. Elles peuvent révéler plus que le contenu.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>décrire un fichier : format, extension, taille, métadonnées, stockage</li><li>dire quelles applications peuvent l'ouvrir</li><li>distinguer format ouvert et format propriétaire</li><li>repérer ce que révèlent les métadonnées d'une photo</li></ul>` },
+    ]
+  },
+  {
+    id: "c1.3", num: "1.3", titre: "Des données en tables", resume: "Enregistrements et champs, filtrer et trier pour répondre à une question",
+    etapes: [
+      { t: "lecon", titre: "Organiser des données en table",
+        texte: `<p>Pour exploiter des données nombreuses, on les range dans une <strong>table</strong> :</p>
+<ul><li>chaque <strong>ligne</strong> est un <strong>enregistrement</strong> : un objet décrit (une application, un élève, une ville) ;</li><li>chaque <strong>colonne</strong> est un <strong>champ</strong> : une caractéristique de cet objet (catégorie, âge minimal…) ;</li><li>chaque case contient une <strong>valeur</strong>.</li></ul>
+<p>Deux opérations permettent d'en tirer des informations qu'on ne voyait pas :</p>
+<ul><li><strong>filtrer</strong> : ne garder que les enregistrements qui vérifient une condition (« catégorie = jeu », « minutes par jour &gt; 60 ») ;</li><li><strong>trier</strong> : ranger les enregistrements dans l'ordre croissant ou décroissant d'un champ.</li></ul>
+<p>Le format CSV, ouvert, est le plus utilisé pour échanger des tables, par exemple les données publiques ouvertes de l'État et des collectivités.</p>` },
+      { t: "quiz", titre: "Explorer une table", widget: "table", table: APPLIS,
+        intro: "Une classe de seconde a relevé quatorze applications qu'elle utilise (noms inventés). Filtre et trie la table pour répondre.",
+        questions: [
+          { q: "Combien d'enregistrements la table contient-elle, et combien de champs ?", choix: ["6 enregistrements, 14 champs", "14 enregistrements, 6 champs", "14 enregistrements, 14 champs"], bon: 1, expl: "Une ligne par application, une colonne par caractéristique." },
+          { q: "Combien d'applications sont de catégorie « jeu » ?", choix: ["2", "3", "4"], bon: 1, expl: "Filtre : Catégorie = jeu." },
+          { q: "Parmi les réseaux sociaux, lequel est utilisé le plus longtemps par jour ?", choix: ["Lumo", "Snapix", "Mozza"], bon: 0, expl: "Filtre Catégorie = réseau social, puis tri décroissant sur Minutes par jour : Lumo, 95 minutes." },
+          { q: "Combien d'applications sont accessibles à un élève de 12 ans (âge minimal inférieur ou égal à 12) ?", choix: ["3", "5", "7"], bon: 1, expl: "Filtre : Âge minimal ≤ 12." },
+        ] },
+      { t: "quiz", titre: "Croiser deux conditions", widget: "table", table: APPLIS,
+        intro: "Combine deux filtres : ils s'appliquent ensemble.",
+        questions: [
+          { q: "Combien d'applications avec publicité collectent au moins 10 types de données ?", choix: ["3", "5", "8"], bon: 1, expl: "Filtres : Publicité = oui, et Types de données ≥ 10." },
+          { q: "Parmi les applications sans publicité, quel est le plus grand nombre de types de données collectées ?", choix: ["9", "14", "18"], bon: 0, expl: "Filtre Publicité = non, puis tri décroissant : 9 (Mozza)." },
+          { q: "Que suggère cette comparaison ?", choix: ["Que les applications financées par la publicité tendent à collecter davantage de données.", "Qu'il n'y a aucun lien.", "Que les applications sans publicité sont plus chères."], bon: 0, expl: "Sur ces quatorze applications, c'est le cas. Pour l'affirmer en général, il faudrait bien plus de données : la question 2 revient sur les modèles économiques." },
+        ] },
+      { t: "lecon", titre: "Construire sa propre table",
+        texte: `<p>Avant de recueillir des données, par exemple par un sondage de la classe, on choisit ses champs avec soin :</p>
+<ul><li>un champ par information, avec un nom clair ;</li><li>des valeurs <strong>de même type</strong> dans une colonne : des nombres, ou des catégories prises dans une liste fixée à l'avance (« oui » ou « non », plutôt que « ouais », « Oui », « o ») ;</li><li>une unité précisée (minutes, euros) ;</li><li>aucune donnée personnelle inutile : un sondage anonyme n'a pas besoin des noms.</li></ul>
+<p><strong>À faire en classe.</strong> Construis avec ta classe une table à partir d'un petit sondage (temps d'écran, moyen de transport, nombre d'applications…) ou d'un jeu de données ouvert, puis pose et résous trois questions par filtrage et tri.</p>` },
+      { t: "tri", titre: "Une bonne table ?", q: "Une classe prépare un sondage sur les trajets domicile-lycée. Chaque choix est-il bon, ou à revoir ?", categories: ["Bon choix", "À revoir"],
+        items: [
+          { txt: "Un champ « Durée du trajet (minutes) », avec des nombres.", cat: 0, expl: "Type et unité clairs : on pourra trier et calculer." },
+          { txt: "Un champ « Trajet », où chacun décrit son trajet en une phrase.", cat: 1, expl: "Du texte libre ne se filtre ni ne se trie bien." },
+          { txt: "Un champ « Moyen de transport », à choisir dans la liste : à pied, vélo, bus, voiture.", cat: 0, expl: "Des catégories fixées à l'avance." },
+          { txt: "Un champ « Adresse du domicile ».", cat: 1, expl: "Une donnée personnelle inutile pour répondre à la question." },
+          { txt: "Un champ « Distance », où certains écrivent des kilomètres et d'autres des mètres.", cat: 1, expl: "Il faut une seule unité, précisée dans le nom du champ." },
+        ] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Dans une table, un enregistrement correspond à…", choix: ["une colonne.", "une ligne.", "une case.", "le nom de la table."], bon: 1, expl: "Un objet décrit." },
+          { q: "Un champ correspond à…", choix: ["une colonne.", "une ligne.", "un fichier.", "un filtre."], bon: 0, expl: "Une caractéristique." },
+          { q: "Filtrer une table, c'est…", choix: ["la ranger dans l'ordre.", "ne garder que les enregistrements qui vérifient une condition.", "supprimer un champ.", "la compresser."], bon: 1, expl: "« catégorie = jeu »." },
+          { q: "Pour trouver l'application la plus utilisée, on…", choix: ["filtre sur le nom.", "trie par minutes par jour, dans l'ordre décroissant.", "trie par nom.", "compte les champs."], bon: 1, expl: "Elle apparaît alors en premier." },
+          { q: "Le format le plus courant pour échanger des tables est…", choix: ["MP3.", "CSV.", "PNG.", "PSD."], bon: 1, expl: "Un format ouvert." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Table.</strong> Chaque ligne est un <strong>enregistrement</strong>, chaque colonne un <strong>champ</strong>, chaque case une <strong>valeur</strong>. Format d'échange courant : CSV.</p>
+<p><strong>Filtrer.</strong> Garder les enregistrements qui vérifient une ou plusieurs conditions.</p>
+<p><strong>Trier.</strong> Ranger les enregistrements selon un champ, dans l'ordre croissant ou décroissant.</p>
+<p><strong>Bien construire.</strong> Un champ par information, des valeurs de même type, une unité, pas de donnée personnelle inutile.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>nommer enregistrements et champs</li><li>filtrer et trier une table pour répondre à une question</li><li>choisir les champs d'une table</li></ul>` },
+    ]
+  },
+  {
+    id: "c1.4", num: "1.4", titre: "Traces numériques et droits", resume: "Traces déclarées, enregistrées, inférées ; cookies ; RGPD et droits",
+    etapes: [
+      { t: "tri", titre: "Ce que sait une application", q: "Maëlys utilise une application de musique. D'où vient chacune de ces informations ?",
+        categories: ["Déclarée par Maëlys", "Enregistrée par l'application", "Déduite par l'application"],
+        items: [
+          { txt: "Sa date de naissance, saisie à l'inscription.", cat: 0, expl: "Elle l'a donnée elle-même." },
+          { txt: "Les morceaux écoutés et l'heure de chaque écoute.", cat: 1, expl: "L'application l'enregistre en arrière-plan." },
+          { txt: "« Écoute surtout de la musique triste le soir. »", cat: 2, expl: "Une conclusion tirée de ses écoutes, qu'elle n'a jamais formulée." },
+          { txt: "Sa position, quand la localisation est autorisée.", cat: 1, expl: "Le téléphone la transmet." },
+          { txt: "« Habite probablement à Poitiers. »", cat: 2, expl: "Déduit des positions récurrentes la nuit." },
+          { txt: "Son pseudo.", cat: 0, expl: "Choisi par elle." },
+        ] },
+      { t: "lecon", titre: "Les traces numériques",
+        texte: `<p>Chaque usage du numérique laisse des <strong>traces</strong> : des données qui se rapportent à nous. On en distingue trois sortes :</p>
+<ul><li>les traces <strong>déclarées</strong> : ce que l'on saisit soi-même (profil, messages, publications) ;</li><li>les traces <strong>enregistrées</strong> par l'application, souvent à notre insu : heures de connexion, pages vues, temps passé, adresse IP, <strong>géolocalisation</strong> ;</li><li>les traces <strong>inférées</strong> : des informations <strong>déduites</strong> des précédentes (centres d'intérêt, domicile, humeur), que l'on n'a jamais données.</li></ul>
+<p>Un <strong>cookie</strong> est un petit fichier déposé par un site dans le navigateur, qui permet de nous reconnaître d'une visite à l'autre (panier d'achat, connexion). Les cookies dits « tiers », déposés par des régies publicitaires, permettent de nous suivre d'un site à l'autre. En Europe, ceux qui ne sont pas indispensables exigent notre <strong>consentement</strong> : c'est le rôle des bandeaux « Accepter » ou « Refuser ».</p>` },
+      { t: "quiz", titre: "L'export de données de Tom",
+        intro: "La loi permet à chacun de demander une copie de ses données. Voici un extrait de l'export reçu par Tom, d'une application de vidéos fictive.",
+        doc: `<table class="donnees large"><tbody><tr><th>Profil</th><td>pseudo : tom_bmx ; date de naissance : 14/05/2012 ; langue : français</td></tr><tr><th>Connexions</th><td>412 connexions ; plage la plus fréquente : 22 h – 1 h ; adresse IP du domicile</td></tr><tr><th>Positions</th><td>3 840 positions enregistrées ; lieu le plus fréquent la nuit : 46,58° N, 0,34° E</td></tr><tr><th>Vidéos</th><td>9 230 vidéos vues ; durée moyenne de visionnage : 21 s</td></tr><tr><th>Centres d'intérêt estimés</th><td>BMX, jeux de tir, mode masculine, « anxiété scolaire »</td></tr><tr><th>Publicité</th><td>segment : « 13-15 ans, sensible aux promotions de nuit »</td></tr></tbody></table>`,
+        questions: [
+          { q: "Quelle donnée Tom a-t-il déclarée lui-même ?", choix: ["Sa date de naissance.", "Ses positions.", "Ses centres d'intérêt."], bon: 0, expl: "Comme son pseudo et sa langue." },
+          { q: "Quelles données ont été déduites par l'application ?", choix: ["Le nombre de connexions.", "Les centres d'intérêt estimés et le segment publicitaire.", "La langue."], bon: 1, expl: "Tom n'a jamais dit qu'il était anxieux : l'application l'a inféré." },
+          { q: "Que révèle la ligne « Connexions » sur ses habitudes ?", choix: ["Rien.", "Qu'il utilise souvent l'application tard dans la nuit.", "Qu'il ne l'utilise que le week-end."], bon: 1, expl: "De 22 h à 1 h : une information sur son sommeil." },
+          { q: "Que peut faire Tom s'il ne veut plus que l'application garde ces données ?", choix: ["Rien : elles lui appartiennent désormais.", "Demander leur effacement au responsable du traitement, et retirer l'autorisation de localisation.", "Changer de pseudo."], bon: 1, expl: "C'est son droit, garanti par le RGPD." },
+        ] },
+      { t: "lecon", titre: "Le RGPD et nos droits",
+        texte: `<p>Une <strong>donnée personnelle</strong> est une information qui se rapporte à une personne identifiée ou identifiable, directement (nom, photo) ou indirectement (adresse IP, combinaison d'informations).</p>
+<p>Elles sont protégées en France par la loi Informatique et libertés (1978) et, dans toute l'Union européenne, par le <strong>Règlement général sur la protection des données</strong> (<strong>RGPD</strong>, 2018). L'organisation qui collecte des données, le <strong>responsable du traitement</strong>, doit dire lesquelles et pourquoi, et n'en collecter que ce qui est nécessaire.</p>
+<table class="donnees large"><thead><tr><th>Droit</th><th>Ce qu'il permet</th></tr></thead><tbody>
+<tr><th>Accès</th><td>savoir quelles données une organisation détient sur soi, et en obtenir une copie</td></tr>
+<tr><th>Rectification</th><td>faire corriger des données inexactes</td></tr>
+<tr><th>Opposition</th><td>refuser certaines utilisations, comme la publicité ciblée</td></tr>
+<tr><th>Effacement</th><td>obtenir la suppression de ses données, dans certains cas</td></tr></tbody></table>
+<p>Ces droits s'exercent par les <strong>réglages</strong> de l'application, ou par une <strong>demande écrite</strong> au responsable du traitement, qui doit répondre dans un délai d'un mois. Sans réponse, on peut saisir la <strong>CNIL</strong>.</p>` },
+      { t: "tri", titre: "Quel droit ?", q: "Quel droit chaque personne exerce-t-elle ?", categories: ["Accès", "Rectification", "Opposition", "Effacement"],
+        items: [
+          { txt: "Nina veut savoir ce que son ancien club de sport conserve sur elle.", cat: 0, expl: "Obtenir une copie de ses données." },
+          { txt: "Sami constate que sa date de naissance est fausse dans le fichier d'un site.", cat: 1, expl: "Faire corriger une donnée inexacte." },
+          { txt: "Léa ne veut plus recevoir de publicités ciblées.", cat: 2, expl: "Refuser une utilisation de ses données." },
+          { txt: "Hugo ferme son compte et veut que tout soit supprimé.", cat: 3, expl: "Obtenir la suppression." },
+        ] },
+      { t: "lecon", titre: "Ta production : une demande d'effacement",
+        texte: `<p>Rédige une demande d'effacement adressée au responsable du traitement d'une application fictive (par exemple celle de Tom). Elle doit contenir :</p>
+<ol><li>l'objet : « Demande d'effacement de mes données personnelles » ;</li><li>de quoi identifier le compte, et rien de plus : l'adresse électronique du compte, le pseudo ;</li><li>la référence au droit : « En application de l'article 17 du RGPD » ;</li><li>ce qui est demandé : l'effacement de toutes les données, y compris celles qui ont été déduites ;</li><li>le délai : une réponse dans un délai d'un mois ;</li><li>la suite prévue en l'absence de réponse : une plainte auprès de la CNIL.</li></ol>
+<p>Avant d'envoyer une vraie demande, on vérifie d'abord si un réglage de l'application permet de supprimer son compte et ses données. Un élève de moins de 15 ans fait cette démarche avec ses parents.</p>` },
+      { t: "ordre", texte: true, titre: "Exercer ses droits", q: "Range dans l'ordre les étapes pour faire supprimer ses données d'une application.",
+        lignes: ["Chercher dans les réglages de l'application une option de suppression du compte et des données.", "À défaut, trouver le contact du responsable du traitement dans la politique de confidentialité.", "Envoyer une demande écrite d'effacement, en citant le RGPD.", "Attendre la réponse, dans un délai d'un mois.", "Sans réponse satisfaisante, déposer une plainte auprès de la CNIL."],
+        expl: "Le réglage est le plus rapide ; la demande écrite, le recours ; la CNIL, le dernier recours." },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Une trace inférée est…", choix: ["une information saisie par l'utilisateur.", "une information enregistrée par l'application.", "une information déduite d'autres données.", "un cookie."], bon: 2, expl: "Comme un centre d'intérêt estimé." },
+          { q: "Un cookie est…", choix: ["un virus.", "un petit fichier déposé par un site dans le navigateur.", "une adresse IP.", "une photo."], bon: 1, expl: "Il permet de reconnaître le visiteur." },
+          { q: "Le RGPD s'applique…", choix: ["seulement en France.", "dans toute l'Union européenne.", "seulement aux entreprises françaises.", "seulement aux adultes."], bon: 1, expl: "Depuis 2018." },
+          { q: "Pour savoir quelles données un site détient sur soi, on exerce le droit…", choix: ["d'accès.", "d'opposition.", "de rectification.", "d'auteur."], bon: 0, expl: "On obtient une copie." },
+          { q: "Le responsable du traitement doit répondre à une demande dans un délai…", choix: ["d'une semaine.", "d'un mois.", "d'un an.", "qu'il choisit."], bon: 1, expl: "Sinon, on peut saisir la CNIL." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Traces numériques.</strong> <strong>Déclarées</strong> (ce que l'on saisit), <strong>enregistrées</strong> par l'application (connexions, géolocalisation, temps passé), <strong>inférées</strong> (déduites : centres d'intérêt, domicile).</p>
+<p><strong>Cookies.</strong> Petits fichiers qui permettent à un site de nous reconnaître ; les cookies non indispensables exigent notre consentement.</p>
+<p><strong>Données personnelles.</strong> Protégées par la loi Informatique et libertés et le <strong>RGPD</strong>. Droits d'<strong>accès</strong>, de <strong>rectification</strong>, d'<strong>opposition</strong> et d'<strong>effacement</strong>, exercés par les réglages ou par une demande au responsable du traitement (réponse sous un mois, puis CNIL).</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>distinguer traces déclarées, enregistrées et inférées</li><li>dire ce qu'est un cookie</li><li>choisir le droit qui correspond à une situation</li><li>rédiger une demande d'effacement</li></ul>` },
+    ]
+  },
+  ]
 },
 {
   id: "p2", titre: "Comment une machine exécute-t-elle un traitement, et qui en fixe le but ?", sous: "Algorithmes et programmes ; recommandation ; modèles économiques et économie de l'attention",

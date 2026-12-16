@@ -487,7 +487,7 @@ function etapeTri(z, c, i, e) {
 function etapeQuiz(z, c, i, e) {
   let n = 0, erreurs = 0; const N = e.questions.length;
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}${e.widget ? `<div class="widget"></div>` : ""}<div class="quiz-q"></div>`;
-  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme })[e.widget]($(".widget", z), e) : null;
+  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme, codage: widgetCodage, numerisation: widgetNumerisation, table: widgetTable })[e.widget]($(".widget", z), e) : null;
   const zq = $(".quiz-q", z);
   const poser = () => {
     const q = e.questions[n]; let rate = false, fait = false;
@@ -775,7 +775,7 @@ function widgetArbre(z, e) {
     let fautesTest = [], errT = 0, fp = 0, fn = 0;
     if (voirTest) D.test.forEach((p, k) => { const d = decider(F, p); if (d !== p[2]) { fautesTest.push(k); errT++; if (d === 0) fp++; else fn++; } });
     $("svg", z).innerHTML = zones + R.fond + traits + R.axes + R.points(D.entrainement, false) + (voirTest ? R.points(D.test, true, fautesTest) : "");
-    $(".arbre-res", z).innerHTML = `<table class="donnees arbre-t"><thead><tr><th>Branche</th><th>${h(D.etiquettes[0])}s</th><th>${h(D.etiquettes[1])}s</th><th>Décision</th><th>Erreurs</th></tr></thead><tbody>${F.map(x => `<tr><td>${h(x.chemin)}</td><td>${x.np}</td><td>${x.nn}</td><td>${h(D.etiquettes[x.dec])}</td><td>${x.dec === 0 ? x.nn : x.np}</td></tr>`).join("")}</tbody></table>
+    $(".arbre-res", z).innerHTML = `<div class="defile"><table class="donnees arbre-t"><thead><tr><th>Branche</th><th>${h(D.etiquettes[0])}s</th><th>${h(D.etiquettes[1])}s</th><th>Décision</th><th>Erreurs</th></tr></thead><tbody>${F.map(x => `<tr><td>${h(x.chemin)}</td><td>${x.np}</td><td>${x.nn}</td><td>${h(D.etiquettes[x.dec])}</td><td>${x.dec === 0 ? x.nn : x.np}</td></tr>`).join("")}</tbody></table></div>
       <p><strong>${err} erreur${err > 1 ? "s" : ""}</strong> sur les ${D.entrainement.length} exemples d'entraînement.${voirTest ? `<br><strong>${errT} erreur${errT > 1 ? "s" : ""}</strong> sur les ${D.test.length} nouveaux messages (entourés en rouge s'ils sont mal classés).` : ""}</p>`;
   };
   z.addEventListener("change", ev => {
@@ -850,6 +850,75 @@ function widgetBigramme(z, e) {
   $("#gen-raz", z).onclick = raz;
   z.addEventListener("click", ev => { const b = ev.target.closest("[data-c]"); if (!b) return; ic = +b.dataset.c; $$("[data-c]", z).forEach(x => x.setAttribute("aria-pressed", x === b)); raz(); });
   raz();
+  return { reveler() {} };
+}
+
+/* Codage d'un texte : chaque caractère, son code et ses 8 bits (table ASCII). */
+function widgetCodage(z, e) {
+  const o = e.codage || {};
+  z.innerHTML = `<div class="gen codage"><label for="cod-t">Texte à coder</label><input id="cod-t" type="text" maxlength="12" value="${h(o.depart || "SNT")}" autocomplete="off" spellcheck="false">
+    <table class="donnees cod-t"><thead><tr><th>Caractère</th><th>Code</th><th>Octet (8 bits)</th></tr></thead><tbody></tbody></table><p class="cod-res" aria-live="polite"></p></div>`;
+  const maj = () => {
+    const t = $("#cod-t", z).value, c = [...t];
+    $("tbody", z).innerHTML = c.map(x => { const n = x.codePointAt(0); return n < 128 ? `<tr><td>${x === " " ? "espace" : h(x)}</td><td>${n}</td><td class="mono">${n.toString(2).padStart(8, "0")}</td></tr>` : `<tr><td>${h(x)}</td><td colspan="2">hors de la table ASCII : plusieurs octets dans le codage UTF-8</td></tr>`; }).join("");
+    const n = c.length;
+    $(".cod-res", z).textContent = n ? `${n} caractère${n > 1 ? "s" : ""} de la table ASCII : ${n} octet${n > 1 ? "s" : ""}, soit ${8 * n} bits.` : "";
+  };
+  $("#cod-t", z).addEventListener("input", maj); maj();
+  return { reveler() {} };
+}
+
+/* Numérisation d'un son : échantillonnage (mesures par seconde) et quantification (bits par mesure). */
+function widgetNumerisation(z, e) {
+  const o = e.numerisation || {}, N = [4, 8, 16, 32, 64], B = [1, 2, 3, 4, 8];
+  let n = o.n || 8, b = o.b || 2;
+  const W = 640, H = 280, M = 26, f = t => .62 * Math.sin(2 * Math.PI * t) + .3 * Math.sin(6 * Math.PI * t + .6);
+  const X = t => M + t * (W - 2 * M), Y = v => H / 2 - v * (H / 2 - M);
+  const choix = (id, lib, liste, v) => `<div class="knn-ligne" role="group" aria-label="${lib}"><span>${lib} :</span>${liste.map(x => `<button data-${id}="${x}" aria-pressed="${x === v}">${x}</button>`).join("")}</div>`;
+  z.innerHTML = `<div class="gen numerisation"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Signal sonore d'une seconde, échantillonné et quantifié"></svg>
+    ${choix("n", "Échantillons par seconde", N, n)}${choix("b", "Bits par échantillon", B, b)}<p class="cod-res" aria-live="polite"></p></div>`;
+  const maj = () => {
+    const niv = 2 ** b, q = v => { const k = Math.min(niv - 1, Math.max(0, Math.round((v + 1) / 2 * (niv - 1)))); return k / (niv - 1) * 2 - 1; };
+    let s = `<line class="axe" x1="${M}" y1="${H / 2}" x2="${W - M}" y2="${H / 2}"/>`;
+    for (let k = 0; k < niv && niv <= 16; k++) { const v = k / (niv - 1) * 2 - 1; s += `<line class="niveau" x1="${M}" y1="${Y(v)}" x2="${W - M}" y2="${Y(v)}"/>`; }
+    let d = ""; for (let i = 0; i <= 200; i++) { const t = i / 200; d += `${i ? "L" : "M"}${X(t).toFixed(1)},${Y(f(t)).toFixed(1)}`; }
+    s += `<path class="original" d="${d}"/>`;
+    let esc = "", pts = "";
+    for (let i = 0; i < n; i++) { const t = i / n, v = q(f(t)); esc += `${i ? "L" : "M"}${X(t).toFixed(1)},${Y(v).toFixed(1)}L${X((i + 1) / n).toFixed(1)},${Y(v).toFixed(1)}`; pts += `<circle class="ech" cx="${X(t)}" cy="${Y(v)}" r="4.5"/>`; }
+    s += `<path class="numerique" d="${esc}"/>${pts}`;
+    $("svg", z).innerHTML = s;
+    $(".cod-res", z).innerHTML = `${n} échantillons × ${b} bit${b > 1 ? "s" : ""} = <strong>${n * b} bits</strong> pour une seconde de son. Chaque mesure est arrondie à l'un des ${niv} niveaux possibles.`;
+  };
+  z.addEventListener("click", ev => { const t = ev.target.closest("button"); if (!t) return; if (t.dataset.n) { n = +t.dataset.n; $$("[data-n]", z).forEach(x => x.setAttribute("aria-pressed", x === t)); } if (t.dataset.b) { b = +t.dataset.b; $$("[data-b]", z).forEach(x => x.setAttribute("aria-pressed", x === t)); } maj(); });
+  maj();
+  return { reveler() {} };
+}
+
+/* Table de données : filtrer (une ou deux conditions) et trier. e.table = { champs, lignes } ; un champ est numérique si toutes ses valeurs sont des nombres. */
+function widgetTable(z, e) {
+  const o = e.table, C = o.champs, num = C.map((_, j) => o.lignes.every(l => typeof l[j] === "number"));
+  const ops = j => num[j] ? ["=", "≠", ">", "≥", "<", "≤"] : ["=", "≠", "contient"];
+  let filtres = [], tri = null;
+  z.innerHTML = `<div class="gen table-w"><div class="tw-cmd">
+      <div class="knn-ligne"><strong>Filtrer :</strong><select id="tw-c" aria-label="Champ">${C.map((c, j) => `<option value="${j}">${h(c)}</option>`).join("")}</select><select id="tw-o" aria-label="Condition"></select><input id="tw-v" type="text" aria-label="Valeur" autocomplete="off"><button id="tw-plus">Ajouter</button></div>
+      <div class="knn-ligne"><strong>Trier par :</strong><select id="tw-t" aria-label="Champ de tri"><option value="">aucun tri</option>${C.map((c, j) => `<option value="${j}">${h(c)}</option>`).join("")}</select><select id="tw-s" aria-label="Ordre"><option value="1">croissant</option><option value="-1">décroissant</option></select></div>
+      <ul class="tw-filtres"></ul></div>
+    <p class="cod-res" aria-live="polite"></p><div class="defile"><table class="donnees large tw-table"><thead><tr>${C.map(c => `<th>${h(c)}</th>`).join("")}</tr></thead><tbody></tbody></table></div></div>`;
+  const majOps = () => { const j = +$("#tw-c", z).value; $("#tw-o", z).innerHTML = ops(j).map(x => `<option>${x}</option>`).join(""); $("#tw-v", z).inputMode = num[j] ? "decimal" : "text"; };
+  const garde = (l, f) => { const a = l[f.c], v = f.v; if (num[f.c]) { const x = parseFloat(String(v).replace(",", ".")); return { "=": a === x, "≠": a !== x, ">": a > x, "≥": a >= x, "<": a < x, "≤": a <= x }[f.o]; } const A = String(a).toLowerCase(), V = String(v).toLowerCase().trim(); return f.o === "contient" ? A.includes(V) : f.o === "=" ? A === V : A !== V; };
+  const maj = () => {
+    let L = o.lignes.filter(l => filtres.every(f => garde(l, f)));
+    if (tri) L = [...L].sort((a, b) => (a[tri.c] < b[tri.c] ? -1 : a[tri.c] > b[tri.c] ? 1 : 0) * tri.s);
+    $("tbody", z).innerHTML = L.map(l => `<tr>${l.map(v => `<td>${h(String(v).replace(".", ","))}</td>`).join("")}</tr>`).join("");
+    $(".tw-filtres", z).innerHTML = filtres.map((f, k) => `<li>${h(C[f.c])} ${h(f.o)} ${h(f.v)} <button data-suppr="${k}" aria-label="Retirer ce filtre">×</button></li>`).join("");
+    $(".cod-res", z).textContent = `${L.length} enregistrement${L.length > 1 ? "s" : ""} sur ${o.lignes.length}${filtres.length ? " correspondent aux filtres" : ""}.`;
+  };
+  $("#tw-c", z).onchange = majOps;
+  $("#tw-plus", z).onclick = () => { const v = $("#tw-v", z).value.trim(); if (!v) return $("#tw-v", z).focus(); if (filtres.length >= 3) filtres.shift(); filtres.push({ c: +$("#tw-c", z).value, o: $("#tw-o", z).value, v }); $("#tw-v", z).value = ""; maj(); };
+  $("#tw-v", z).addEventListener("keydown", ev => { if (ev.key === "Enter") $("#tw-plus", z).click(); });
+  $("#tw-t", z).onchange = $("#tw-s", z).onchange = () => { const c = $("#tw-t", z).value; tri = c === "" ? null : { c: +c, s: +$("#tw-s", z).value }; maj(); };
+  z.addEventListener("click", ev => { const b = ev.target.closest("[data-suppr]"); if (b) { filtres.splice(+b.dataset.suppr, 1); maj(); } });
+  majOps(); maj();
   return { reveler() {} };
 }
 
