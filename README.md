@@ -39,9 +39,13 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
 - La progression est enregistrée sous une clé distincte (`synapse.2027`) : elle ne se mélange pas à celle du site principal.
 - Vocabulaire imposé par le projet : un système d'IA traite des données et produit des sorties ; on ne dit pas qu'il
   « apprend » ou « comprend », mais que ses paramètres sont ajustés.
+- Termes du programme (16 décembre 2026) : « descripteur » pour une colonne de table (Q1), « caractéristiques »
+  pour les exemples d'un système d'IA (Q3), traces « déduites », « tableau croisé des erreurs », « taux de réussite »,
+  « date de coupure », « modèle de langue », « instructions cachées », « contexte ». La conversion binaire-décimal
+  reste une activité, non exigible. `2027/documents/livret-eleve.pdf` date d'avant cette mise à jour : à régénérer.
 - Nouveaux outils, disponibles pour les deux versions : widget `arbre` (arbre de décision à un ou deux niveaux, avec
   données de test), widget `seuil` (seuil de décision et tableau d'erreurs), étape `neurone` (deux poids et un seuil
-  pour classer des exemples à deux descripteurs), widget `bigramme` (modèle bigramme sur un ou plusieurs corpus,
+  pour classer des exemples à deux caractéristiques), widget `bigramme` (modèle bigramme sur un ou plusieurs corpus,
   avec les fréquences des mots suivants), widget `codage` (codes ASCII et octets d'un texte saisi), widget
   `numerisation` (échantillonnage et quantification d'un son), widget `table` (filtres et tris sur une table),
   widget `reco` (deux règles de recommandation sur des goûts que l'élève coche),

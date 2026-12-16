@@ -742,7 +742,7 @@ function widgetArbre(z, e) {
   const o = e.arbre, D = o.donnees, R = repere(D), Nd = D.descripteurs;
   const t = { d: o.depart ? o.depart[0] : 0, s: o.depart ? o.depart[1] : 5 }, sous = { non: null, oui: null };
   let voirTest = false;
-  const choixTest = (id, v) => `<select id="${id}-d" aria-label="Descripteur testé">${Nd.map((n, k) => `<option value="${k}" ${v.d === k ? "selected" : ""}>${h(n)}</option>`).join("")}</select><span>≥</span><select id="${id}-s" aria-label="Seuil">${Array.from({ length: R.M }, (_, k) => k + 1).map(k => `<option ${v.s === k ? "selected" : ""}>${k}</option>`).join("")}</select>`;
+  const choixTest = (id, v) => `<select id="${id}-d" aria-label="Caractéristique testée">${Nd.map((n, k) => `<option value="${k}" ${v.d === k ? "selected" : ""}>${h(n)}</option>`).join("")}</select><span>≥</span><select id="${id}-s" aria-label="Seuil">${Array.from({ length: R.M }, (_, k) => k + 1).map(k => `<option ${v.s === k ? "selected" : ""}>${k}</option>`).join("")}</select>`;
   z.innerHTML = `<div class="knn arbre">
     <svg viewBox="0 0 ${R.W} ${R.H}" role="img" aria-label="Repère : ${h(Nd[0])} en abscisse, ${h(Nd[1])} en ordonnée, avec les exemples et les zones de décision"></svg>
     <div class="knn-cmd">
@@ -900,8 +900,8 @@ function widgetTable(z, e) {
   const ops = j => num[j] ? ["=", "≠", ">", "≥", "<", "≤"] : ["=", "≠", "contient"];
   let filtres = [], tri = null;
   z.innerHTML = `<div class="gen table-w"><div class="tw-cmd">
-      <div class="knn-ligne"><strong>Filtrer :</strong><select id="tw-c" aria-label="Champ">${C.map((c, j) => `<option value="${j}">${h(c)}</option>`).join("")}</select><select id="tw-o" aria-label="Condition"></select><input id="tw-v" type="text" aria-label="Valeur" autocomplete="off"><button id="tw-plus">Ajouter</button></div>
-      <div class="knn-ligne"><strong>Trier par :</strong><select id="tw-t" aria-label="Champ de tri"><option value="">aucun tri</option>${C.map((c, j) => `<option value="${j}">${h(c)}</option>`).join("")}</select><select id="tw-s" aria-label="Ordre"><option value="1">croissant</option><option value="-1">décroissant</option></select></div>
+      <div class="knn-ligne"><strong>Filtrer :</strong><select id="tw-c" aria-label="Descripteur">${C.map((c, j) => `<option value="${j}">${h(c)}</option>`).join("")}</select><select id="tw-o" aria-label="Condition"></select><input id="tw-v" type="text" aria-label="Valeur" autocomplete="off"><button id="tw-plus">Ajouter</button></div>
+      <div class="knn-ligne"><strong>Trier par :</strong><select id="tw-t" aria-label="Descripteur de tri"><option value="">aucun tri</option>${C.map((c, j) => `<option value="${j}">${h(c)}</option>`).join("")}</select><select id="tw-s" aria-label="Ordre"><option value="1">croissant</option><option value="-1">décroissant</option></select></div>
       <ul class="tw-filtres"></ul></div>
     <p class="cod-res" aria-live="polite"></p><div class="defile"><table class="donnees large tw-table"><thead><tr>${C.map(c => `<th>${h(c)}</th>`).join("")}</tr></thead><tbody></tbody></table></div></div>`;
   const majOps = () => { const j = +$("#tw-c", z).value; $("#tw-o", z).innerHTML = ops(j).map(x => `<option>${x}</option>`).join(""); $("#tw-v", z).inputMode = num[j] ? "decimal" : "text"; };
