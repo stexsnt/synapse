@@ -1,7 +1,7 @@
 /* ============================================================
    SYNAPSE 2027 — VERSION PILOTE, construite sur le projet de programme de SNT
    publié par le Conseil supérieur des programmes le 11 décembre 2026.
-   Cinq questions qui suivent le parcours des données. Seule la question 3 est rédigée.
+   Cinq questions qui suivent le parcours des données. Questions 3 et 4 rédigées.
 
    Règle de vocabulaire du projet : un système d'IA traite des données et produit des sorties ;
    on ne dit pas qu'il « apprend », « comprend » ou « sait ». On dit que ses paramètres sont
@@ -19,7 +19,7 @@ const SYNAPSE_CONF = {
   carte: "Carte des cinq questions du programme",
   accroche: "Comprendre l'IA pour ne pas la subir.",
   presentation: "Le nouveau programme de SNT suit le parcours des données en cinq questions : comment le monde devient données, comment une machine les traite, comment un système d'IA est construit à partir de données, comment une IA générative produit du texte, et ce que coûtent le stockage et le calcul.",
-  bandeau: "<strong>Version pilote.</strong> Elle suit le <em>projet</em> de programme publié le 11 décembre 2026, qui peut encore changer. Seule la question 3 est rédigée. Le site habituel reste en ligne : <a href=\"../\">Synapse</a>."
+  bandeau: "<strong>Version en préparation pour la rentrée 2027.</strong> Elle suit le <em>projet</em> de programme publié le 11 décembre 2026, qui peut encore changer. Les questions pas encore rédigées sont marquées « Bientôt disponible ». Le site du programme actuel reste en ligne : <a href=\"../\">Synapse</a>."
 };
 
 /* Le jeu de données du fil rouge : des messages décrits par deux descripteurs.
@@ -127,7 +127,7 @@ ${TABLE_COURRIELS}` },
           { txt: "Un système qui indique si une radiographie montre une fracture.", cat: 0, expl: "Deux catégories : fracture ou pas." },
           { txt: "Un système qui estime la consommation électrique d'une ville demain.", cat: 1, expl: "Un nombre, en mégawattheures." },
           { txt: "Une voiture qui freine seule devant un obstacle.", cat: 2, expl: "La sortie commande les freins." },
-          { txt: "Un système qui reconnaît l'espèce d'un oiseau à son chant.", cat: 0, expl: "Une espèce parmi une liste." },
+          { txt: "Un système qui indique l'espèce d'un oiseau d'après son chant.", cat: 0, expl: "Une espèce parmi une liste." },
           { txt: "Un système qui estime le prix d'une maison.", cat: 1, expl: "Un nombre, en euros." },
           { txt: "Un aspirateur qui change de direction devant un mur.", cat: 2, expl: "La sortie commande ses roues." },
         ] },
@@ -330,7 +330,7 @@ print(erreurs, "erreurs")`,
         intro: "Un neurone reçoit les deux descripteurs d'un message : x₁ = nombre de liens, x₂ = nombre de mots en majuscules. Sa sortie 1 signifie indésirable.",
         consigne: "Règle les deux poids et le seuil pour que le neurone ne fasse plus aucune erreur sur les 16 messages d'entraînement. La zone colorée est celle où la sortie vaut 1.",
         w: [1, 0], seuil: 3, min: 0, max: 3, pas: 0.5, smin: 0, smax: 20, spas: 1, maxErreurs: 0,
-        expl: "Par exemple w₁ = w₂ = 1 et le seuil 6 : un message est classé indésirable quand liens + majuscules dépasse 6. La frontière entre les deux zones est une ligne droite : c'est tout ce qu'un neurone seul sait tracer. C'est ce réglage, cherché à la main, qu'un programme d'entraînement ferait automatiquement." },
+        expl: "Par exemple w₁ = w₂ = 1 et le seuil 6 : un message est classé indésirable quand liens + majuscules dépasse 6. La frontière entre les deux zones est une ligne droite : un neurone seul ne peut pas tracer d'autre frontière. C'est ce réglage, cherché à la main, qu'un programme d'entraînement ferait automatiquement." },
       { t: "code", titre: "Programmer le neurone", d: 1,
         caches: ["sortie(0, 0, 1, 1, 0)", "sortie(2, 3, 0.5, 2, 6)", "sortie(10, 0, 0.5, 3, 4.5)", "sortie(1, 1, 2, -3, -2)"],
         enonce: `<p>Complète la fonction <code>sortie(x1, x2, w1, w2, seuil)</code> : elle calcule la somme pondérée <code>w1 * x1 + w2 * x2</code> et renvoie 1 si cette somme est strictement supérieure au seuil, 0 sinon.</p>`,
@@ -467,7 +467,7 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
       { t: "lecon", titre: "Les données font le modèle",
         texte: `<p>Un modèle reproduit les particularités de ses données d'entraînement, qualités comme défauts. Un jeu de données est <strong>représentatif</strong> quand il couvre toutes les situations dans lesquelles le modèle sera utilisé.</p>
 <p>Le modèle se trompe davantage là où ses données sont pauvres :</p>
-<ul><li><strong>des groupes peu présents</strong> : en 2018, l'étude <em>Gender Shades</em> a montré que plusieurs logiciels commerciaux d'analyse de visages se trompaient beaucoup plus souvent sur les femmes à la peau foncée, peu nombreuses dans leurs données ;</li><li><strong>des langues ou des façons de parler</strong> : un système de reconnaissance vocale entraîné surtout sur des voix d'adultes à l'accent standard comprend moins bien les enfants ou les accents régionaux ;</li><li><strong>des situations rares</strong> : neige, nuit, chantier, pour une voiture.</li></ul>
+<ul><li><strong>des groupes peu présents</strong> : en 2018, l'étude <em>Gender Shades</em> a montré que plusieurs logiciels commerciaux d'analyse de visages se trompaient beaucoup plus souvent sur les femmes à la peau foncée, peu nombreuses dans leurs données ;</li><li><strong>des langues ou des façons de parler</strong> : un système de reconnaissance vocale entraîné surtout sur des voix d'adultes à l'accent standard se trompe plus souvent avec les enfants ou les accents régionaux ;</li><li><strong>des situations rares</strong> : neige, nuit, chantier, pour une voiture.</li></ul>
 <p>On parle de <strong>biais</strong> quand les erreurs se concentrent ainsi sur certains groupes ou certaines situations.</p>
 <p>Les données ont aussi une <strong>date de fin de collecte</strong>. Un modèle entraîné sur des données anciennes reproduit le monde tel qu'il était : un modèle de prévision de fréquentation des transports réglé avant 2020 s'est trompé lourdement pendant les confinements.</p>` },
       { t: "quiz", titre: "Le filtre et les messages en anglais",
@@ -524,7 +524,292 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
 },
 {
   id: "p4", titre: "Comment une IA générative produit-elle du texte, et peut-on lui faire confiance ?", sous: "Jetons et modèle bigramme ; fournisseur, déployeur et instructions cachées ; usage réfléchi",
-  chapitres: [{ id: "c4", num: "4", titre: "Générer, ajuster, faire confiance", resume: "", etapes: [] }]
+  chapitres: [
+  {
+    id: "c4.1", num: "4.1", titre: "Écrire jeton par jeton", resume: "Jetons, probabilités, modèle bigramme, plausible ou vrai",
+    etapes: [
+      { t: "qcm", titre: "Le mot le plus probable", q: "Complète la phrase avec le mot qui te vient en premier : « Il pleut, n'oublie pas ton … »",
+        choix: ["parapluie", "cartable", "téléphone", "chapeau"], bon: 0,
+        retours: ["", "Possible, mais moins attendu après « Il pleut ».", "Possible, mais moins attendu après « Il pleut ».", "Possible, mais moins attendu."],
+        expl: "Tu as choisi le mot le plus probable après ce début de phrase, d'après tout ce que tu as lu et entendu. Un agent conversationnel fait un calcul de ce genre, mot après mot, sans rien savoir de la météo ni de toi." },
+      { t: "lecon", titre: "Comment un agent conversationnel écrit",
+        texte: `<p>Un <strong>agent conversationnel</strong> (ChatGPT, Le Chat, Gemini, Claude…) repose sur un <strong>grand modèle de langage</strong> (en anglais <em>LLM</em>) : un réseau de neurones aux milliards de paramètres, ajustés sur d'immenses quantités de textes.</p>
+<p>Le modèle ne manipule pas des lettres ni des idées, mais des <strong>jetons</strong> (<em>tokens</em>) : des morceaux de texte, un mot court, un bout de mot, un signe de ponctuation.</p>
+<ol class="phases"><li><strong>Calculer</strong> pour chaque jeton possible, la probabilité qu'il soit le suivant, d'après le texte déjà écrit</li><li><strong>Tirer</strong> choisir un jeton, en partie au hasard, parmi les plus probables</li><li><strong>Recommencer</strong> ajouter ce jeton au texte, et recalculer pour le jeton suivant</li></ol>
+<p>La réponse se construit ainsi <strong>jeton par jeton</strong>. Comme chaque choix comporte une part de hasard, <strong>la même demande peut donner des réponses différentes</strong>.</p>` },
+      { t: "quiz", titre: "Des jetons",
+        doc: `<p>Une façon de découper une phrase en jetons (chaque jeton est entre crochets) :</p><p class="formule">[Les] [ré][seaux] [de] [neur][ones] [calcul][ent] [.]</p>`,
+        questions: [
+          { q: "Combien de jetons compte cette phrase ?", choix: ["5", "9", "38"], bon: 1, expl: "Neuf morceaux, point compris. Un mot long est souvent découpé en plusieurs jetons." },
+          { q: "Pourquoi la même question posée deux fois peut-elle recevoir deux réponses différentes ?", choix: ["Parce que l'agent a changé d'avis.", "Parce qu'à chaque jeton, le choix se fait en partie au hasard parmi les plus probables.", "Parce que la question a été mal lue."], bon: 1, expl: "Dès qu'un jeton diffère, toute la suite peut diverger." },
+          { q: "Que fait le modèle pour choisir le jeton suivant ?", choix: ["Il cherche la réponse dans une encyclopédie.", "Il calcule des probabilités à partir de ses paramètres et du texte déjà écrit.", "Il demande à un humain."], bon: 1, expl: "Ses paramètres ont été ajustés pendant l'entraînement ; il ne consulte rien." },
+        ] },
+      { t: "lecon", titre: "Un modèle minuscule : le modèle bigramme",
+        texte: `<p>On peut construire à la main un modèle de langage minuscule, le <strong>modèle bigramme</strong> : chaque mot ne dépend que du mot qui le précède.</p>
+<ol><li>On prend un petit texte d'entraînement, le <strong>corpus</strong>.</li><li>Pour chaque mot, on note les mots qui le suivent et combien de fois : ce sont les <strong>fréquences observées</strong>.</li><li>Pour écrire, on part d'un mot, puis on tire au sort le suivant en respectant ces fréquences : un mot vu 2 fois sur 3 a 2 chances sur 3 d'être tiré.</li></ol>
+<p>Un vrai grand modèle de langage tient compte de tout le texte qui précède, et non d'un seul mot. Mais le principe est le même : produire une suite <strong>plausible</strong> d'après des textes déjà vus.</p>` },
+      { t: "quiz", titre: "Le tableau à la main",
+        doc: `<p><strong>Corpus :</strong> le loup entre dans la forêt. le loup mange la galette. une fillette entre dans la maison. une fillette mange la soupe. le chasseur entre dans la forêt.</p>`,
+        intro: "Compte, dans ce corpus, les mots qui suivent chaque mot.",
+        questions: [
+          { q: "Quels mots suivent « le », et combien de fois ?", choix: ["loup 2 fois, chasseur 1 fois", "loup 3 fois", "loup 1 fois, chasseur 1 fois, fillette 1 fois"], bon: 0, expl: "« le loup » apparaît deux fois, « le chasseur » une fois." },
+          { q: "Quelle est la probabilité que le modèle écrive « loup » après « le » ?", choix: ["1/3", "1/2", "2/3"], bon: 2, expl: "2 fois sur 3." },
+          { q: "Combien de fois le mot « la » est-il suivi d'un autre mot, et combien de fois de « forêt » ?", choix: ["5 fois, dont 2 fois « forêt »", "3 fois, dont 2 fois « forêt »", "5 fois, dont 1 fois « forêt »"], bon: 0, expl: "la forêt, la galette, la maison, la soupe, la forêt : probabilité 2/5 pour « forêt »." },
+          { q: "Quel est le seul mot qui puisse suivre « dans » ?", choix: ["la", "forêt", "maison"], bon: 0, expl: "« dans la » trois fois : probabilité 1." },
+        ] },
+      { t: "quiz", titre: "Faire écrire le modèle", widget: "bigramme",
+        bigramme: { corpus: [{ nom: "Contes", texte: "le loup entre dans la forêt. le loup mange la galette. une fillette entre dans la maison. une fillette mange la soupe. le chasseur entre dans la forêt.", depart: "le" }] },
+        intro: "Tire les mots un par un, puis fais écrire plusieurs textes d'un coup. Observe la liste des mots possibles et leurs fréquences à chaque étape.",
+        questions: [
+          { q: "En partant de « le », le modèle peut-il écrire « le chasseur entre dans la maison . » ?", choix: ["Non, cette phrase n'est pas dans le corpus.", "Oui : chaque enchaînement de deux mots existe dans le corpus.", "Non, « chasseur » ne peut pas suivre « le »."], bon: 1, expl: "le → chasseur, chasseur → entre, entre → dans, dans → la, la → maison, maison → point : tout est permis, même si la phrase entière n'a jamais été lue." },
+          { q: "Il peut aussi écrire « le loup entre dans la soupe . ». Que montre cette phrase ?", choix: ["Que le modèle a compris l'histoire.", "Que le modèle produit des suites plausibles mot à mot, sans vérifier le sens ni les faits.", "Que le corpus contient une erreur."], bon: 1, expl: "Chaque enchaînement est plausible ; l'ensemble est absurde." },
+          { q: "En partant toujours de « le », pourquoi les textes produits sont-ils différents ?", choix: ["Parce que le corpus change à chaque fois.", "Parce que chaque mot est tiré au sort parmi les suivants possibles.", "Parce que le modèle se trompe."], bon: 1, expl: "C'est la part de hasard du tirage : la même demande, plusieurs réponses." },
+        ] },
+      { t: "quiz", titre: "Changer de corpus", widget: "bigramme",
+        bigramme: { corpus: [
+          { nom: "Contes", texte: "le loup entre dans la forêt. le loup mange la galette. une fillette entre dans la maison. une fillette mange la soupe. le chasseur entre dans la forêt.", depart: "le" },
+          { nom: "Météo", texte: "le ciel est gris. le vent souffle sur la côte. la pluie tombe sur la ville. le soleil revient sur la ville. la mer est calme.", depart: "le" }] },
+        intro: "Fais écrire plusieurs textes avec chacun des deux corpus, en partant du même mot « le ».",
+        questions: [
+          { q: "Avec le corpus « Météo », le modèle peut-il écrire le mot « loup » ?", choix: ["Oui, s'il tire beaucoup de textes.", "Non : ce mot n'apparaît pas dans son corpus."], bon: 1, expl: "Un modèle ne peut produire que ce que contiennent, mot à mot, ses données d'entraînement." },
+          { q: "Avec le corpus « Météo », quelle est la probabilité d'écrire « ville » juste après « la » ?", choix: ["1/5", "2/5", "1/2"], bon: 1, expl: "la côte, la pluie, la ville, la ville, la mer : 2 sur 5." },
+          { q: "Qu'est-ce qui détermine les textes que produit un modèle de langage ?", choix: ["Uniquement le mot de départ.", "Ses données d'entraînement, puis le tirage au sort à chaque mot.", "Le hasard seulement."], bon: 1, expl: "Un grand modèle de langage reflète de même les textes sur lesquels il a été entraîné : leurs sujets, leurs langues, leurs biais et leur date." },
+        ] },
+      { t: "code", titre: "Compter les enchaînements", d: 1,
+        caches: ["compter(MOTS, 'le', 'chasseur')", "compter(MOTS, 'une', 'fillette')", "compter(MOTS, 'loup', 'soupe')", "compter(['a', 'b', 'a', 'b'], 'a', 'b')"],
+        enonce: `<p>La liste <code>MOTS</code> contient les mots du corpus des contes, dans l'ordre. Complète la fonction <code>compter(mots, a, b)</code> : elle renvoie le nombre de fois où le mot <code>b</code> suit immédiatement le mot <code>a</code>.</p><p>À chaque tour de boucle, <code>mots[i]</code> est un mot et <code>mots[i + 1]</code> le mot qui le suit.</p>`,
+        depart: `MOTS = "le loup entre dans la forêt . le loup mange la galette . une fillette entre dans la maison . une fillette mange la soupe . le chasseur entre dans la forêt .".split()
+
+def compter(mots, a, b):
+    n = 0
+    for i in range(len(mots) - 1):
+        # à compléter : ajouter 1 à n quand mots[i] vaut a et mots[i + 1] vaut b
+        pass
+    return n
+
+print(compter(MOTS, "le", "loup"))
+print(compter(MOTS, "la", "forêt"))`,
+        solution: `MOTS = "le loup entre dans la forêt . le loup mange la galette . une fillette entre dans la maison . une fillette mange la soupe . le chasseur entre dans la forêt .".split()
+
+def compter(mots, a, b):
+    n = 0
+    for i in range(len(mots) - 1):
+        if mots[i] == a and mots[i + 1] == b:
+            n = n + 1
+    return n
+
+print(compter(MOTS, "le", "loup"))
+print(compter(MOTS, "la", "forêt"))`,
+        tests: [{ appels: [["compter(MOTS, 'le', 'loup')", "2"], ["compter(MOTS, 'la', 'forêt')", "2"], ["compter(MOTS, 'dans', 'la')", "3"]] }],
+        indices: ["La condition s'écrit : if mots[i] == a and mots[i + 1] == b:", "Dans ce if : n = n + 1, décalé de quatre espaces de plus."] },
+      { t: "predire", titre: "Les mots qui suivent « la »",
+        code: `MOTS = "le loup entre dans la forêt . le loup mange la galette . une fillette entre dans la maison . une fillette mange la soupe . le chasseur entre dans la forêt .".split()
+
+suivants = []
+for i in range(len(MOTS) - 1):
+    if MOTS[i] == "la":
+        suivants.append(MOTS[i + 1])
+print(len(suivants))
+print(suivants.count("forêt"), "sur", len(suivants))`,
+        attendu: "5\n2 sur 5",
+        expl: "La liste suivants contient forêt, galette, maison, soupe, forêt : le modèle tirera « forêt » avec la probabilité 2/5." },
+      { t: "lecon", titre: "Plausible n'est pas vrai",
+        texte: `<p>Un modèle de langage vise une suite de mots <strong>plausible</strong> : qui ressemble aux textes qu'il a vus. Rien, dans son fonctionnement, ne vérifie que ce qu'il écrit est <strong>vrai</strong>. Il peut donc produire, avec le même ton assuré, une réponse exacte ou une erreur : une date, une citation, une source inventées.</p>
+<p>Ses données d'entraînement ont aussi une <strong>date de fin de collecte</strong> : sans recherche en ligne, il ignore ce qui s'est passé depuis. Et, comme tout modèle, il reproduit les déséquilibres de ses données : il est souvent moins bon dans les langues ou sur les sujets peu présents sur Internet.</p>
+<p>Les mêmes principes valent pour les images, les sons et les vidéos générés. Ils permettent les <strong>hypertrucages</strong> (<em>deepfakes</em>) : des images, des voix ou des vidéos qui imitent des personnes réelles, leur visage ou leur voix, pour leur faire dire ou faire ce qu'elles n'ont jamais dit ni fait.</p>` },
+      { t: "tri", titre: "Que peut-on en attendre ?", q: "Pour chaque demande à un agent conversationnel sans recherche en ligne, la réponse sera-t-elle probablement fiable, ou faudra-t-il absolument la vérifier ?",
+        categories: ["Probablement fiable", "À vérifier absolument"],
+        items: [
+          { txt: "« Reformule ce paragraphe que j'ai écrit dans un style plus simple. »", cat: 0, expl: "Reformuler un texte fourni est ce qu'un modèle de langage fait le mieux ; on relit quand même." },
+          { txt: "« Donne-moi trois articles scientifiques sur le sommeil des adolescents, avec leurs auteurs. »", cat: 1, expl: "Titres et auteurs plausibles peuvent être inventés." },
+          { txt: "« Qui a gagné le match d'hier soir ? »", cat: 1, expl: "L'événement est postérieur à la fin de la collecte." },
+          { txt: "« Propose-moi cinq idées de sujet d'exposé sur l'eau. »", cat: 0, expl: "Des idées n'ont pas à être vraies : c'est à toi de les choisir et de les développer." },
+          { txt: "« Combien d'habitants compte ma commune ? »", cat: 1, expl: "Un chiffre précis, sur un sujet peu présent dans les données : risque d'erreur élevé." },
+        ] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Un jeton (token) est…", choix: ["un mot de passe.", "un morceau de texte manipulé par un modèle de langage.", "une pièce de monnaie numérique.", "un paramètre du modèle."], bon: 1, expl: "Un mot court, un bout de mot ou un signe." },
+          { q: "Un agent conversationnel construit sa réponse…", choix: ["en recopiant une page web.", "jeton par jeton, en choisissant chaque fois parmi les jetons probables.", "en une seule fois.", "en consultant une base de faits vérifiés."], bon: 1, expl: "Avec une part de hasard à chaque choix." },
+          { q: "Dans un modèle bigramme, le mot suivant dépend…", choix: ["de tout le texte déjà écrit.", "seulement du mot précédent.", "du mot de départ uniquement.", "de rien : il est choisi au hasard dans le dictionnaire."], bon: 1, expl: "Selon les fréquences observées dans le corpus." },
+          { q: "Dans un corpus, « le » est suivi 3 fois de « chat » et 1 fois de « chien ». Probabilité d'écrire « chien » après « le » ?", choix: ["1/3", "1/4", "3/4"], bon: 1, expl: "1 fois sur 4." },
+          { q: "Un modèle de langage vise avant tout…", choix: ["la vérité.", "une suite de mots plausible.", "la réponse la plus courte.", "la réponse préférée de l'utilisateur."], bon: 1, expl: "Il ne vérifie pas les faits." },
+          { q: "Un hypertrucage est…", choix: ["une erreur de calcul.", "une image, une voix ou une vidéo générée qui imite une personne réelle.", "un modèle très puissant.", "un jeton mal découpé."], bon: 1, expl: "Il fait dire ou faire à quelqu'un ce qu'il n'a ni dit ni fait." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Agent conversationnel.</strong> Il repose sur un <strong>grand modèle de langage</strong>, dont les milliards de paramètres ont été ajustés sur d'immenses quantités de textes.</p>
+<p><strong>Jeton par jeton.</strong> La réponse est construite par morceaux, les <strong>jetons</strong> : à chaque étape, le modèle calcule des probabilités, puis choisit un jeton en partie au hasard. La même demande peut donc donner des réponses différentes.</p>
+<p><strong>Modèle bigramme.</strong> Chaque mot ne dépend que du précédent, selon les fréquences observées dans un corpus. Un modèle ne peut produire que des enchaînements présents dans ses données.</p>
+<p><strong>Plausible n'est pas vrai.</strong> Rien ne vérifie les faits : erreurs et sources inventées sont possibles. Les données ont une date de fin de collecte. Les mêmes principes produisent images, sons et <strong>hypertrucages</strong>.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer comment un texte est produit jeton par jeton</li><li>construire le tableau des fréquences d'un modèle bigramme</li><li>calculer la probabilité d'un mot suivant</li><li>expliquer pourquoi la même demande donne des réponses différentes</li><li>expliquer pourquoi une réponse plausible peut être fausse</li></ul>` },
+    ]
+  },
+  {
+    id: "c4.2", num: "4.2", titre: "Qui façonne la réponse ?", resume: "Fournisseur, déployeur, instructions cachées, formulation ; fiabilité et crédibilité",
+    etapes: [
+      { t: "quiz", titre: "La même question, deux agents",
+        doc: `<p>Inès pose la même question à deux agents conversationnels : <strong>« Peux-tu m'aider à faire mon exercice sur les fonctions affines ? »</strong></p>
+<blockquote class="recit"><strong>Agent du site de révision de son lycée :</strong> Bien sûr. Qu'as-tu déjà essayé ? Dis-moi d'abord ce que représente le coefficient directeur, puis on regarde l'exercice ensemble.</blockquote>
+<blockquote class="recit"><strong>Agent d'une application de devoirs :</strong> Voici la solution complète de l'exercice : 1) f(x) = 2x + 3… 2)…</blockquote>`,
+        questions: [
+          { q: "Les deux agents reposent peut-être sur le même modèle de langage. Comment expliquer des réponses aussi différentes ?", choix: ["Le hasard du tirage suffit à l'expliquer.", "Chaque organisation qui met l'agent à disposition lui a donné des instructions différentes, que l'utilisatrice ne voit pas.", "L'un des deux agents est en panne."], bon: 1, expl: "Le lycée veut un tuteur ; l'application veut satisfaire vite son client. Le hasard joue aussi, mais il ne change pas toute l'attitude de l'agent." },
+          { q: "Laquelle des deux réponses aide Inès à apprendre ?", choix: ["La première.", "La seconde."], bon: 0, expl: "La première la fait réfléchir ; la seconde fait le travail à sa place." },
+        ] },
+      { t: "lecon", titre: "Trois acteurs derrière chaque réponse",
+        texte: `<table class="donnees large"><thead><tr><th>Acteur</th><th>Ce qu'il fait</th><th>Effet sur la réponse</th></tr></thead><tbody>
+<tr><th>Le fournisseur</th><td>L'entreprise qui construit le modèle : elle choisit les données d'entraînement, puis l'<strong>ajuste</strong> à partir d'exemples de dialogues et d'évaluations humaines.</td><td>Les sujets couverts par le modèle, ses biais, sa date de fin de collecte ; son ton, les sujets qu'il refuse.</td></tr>
+<tr><th>Le déployeur</th><td>L'organisation qui met l'agent à disposition (un site, une application, un lycée). Elle ajoute des <strong>instructions cachées</strong>, le <strong>prompt système</strong> : « Tu es un tuteur, ne donne jamais la solution. »</td><td>Le rôle de l'agent, les sujets qu'il traite, sa façon de répondre.</td></tr>
+<tr><th>L'utilisateur</th><td>Il écrit la demande, le <strong>prompt</strong>, et fournit des informations.</td><td>La formulation et les informations données orientent la réponse.</td></tr></tbody></table>
+<aside class="retenir">Le prompt système et le prompt de l'utilisateur <strong>ne modifient pas le modèle</strong> : ses paramètres restent les mêmes. Ils font simplement partie du texte que le modèle prolonge, jeton par jeton.</aside>` },
+      { t: "tri", titre: "Qui en est à l'origine ?", q: "Chaque comportement d'un agent vient surtout de l'un des trois acteurs. Lequel ?",
+        categories: ["Le fournisseur", "Le déployeur", "L'utilisateur"],
+        items: [
+          { txt: "L'agent du site d'une mairie refuse de parler d'autre chose que des démarches administratives.", cat: 1, expl: "La mairie l'a cadré par ses instructions cachées." },
+          { txt: "L'agent ignore un événement de la semaine dernière.", cat: 0, expl: "La date de fin de collecte des données d'entraînement." },
+          { txt: "L'agent répond en anglais parce que la question était posée en anglais.", cat: 2, expl: "La formulation de la demande." },
+          { txt: "L'agent refuse, quel que soit le site, d'expliquer comment fabriquer une arme.", cat: 0, expl: "Un refus installé par l'ajustement du modèle." },
+          { txt: "L'agent d'un magasin en ligne ramène toujours la conversation vers ses produits.", cat: 1, expl: "C'est le but fixé par le déployeur." },
+          { txt: "L'agent donne un exemple de football parce qu'on lui a dit aimer le football.", cat: 2, expl: "Une information fournie dans la demande." },
+        ] },
+      { t: "tri", titre: "Retrouver les instructions cachées", q: "Trois déployeurs utilisent le même modèle avec des instructions cachées différentes. Chacun reçoit la demande « Parle-moi de la Révolution française ». Associe chaque réponse aux instructions qui l'ont produite.",
+        categories: ["« Tu es un tuteur de lycée : fais réfléchir l'élève, pose des questions. »", "« Réponds en trois phrases au plus, sans détails. »", "« Tu es l'assistant d'une librairie : recommande des livres. »"],
+        items: [
+          { txt: "« La Révolution française commence en 1789. Elle met fin à la monarchie absolue. Elle proclame les droits de l'homme et du citoyen. »", cat: 1, expl: "Trois phrases, aucun détail." },
+          { txt: "« Que sais-tu déjà de la situation de la France en 1789 ? À ton avis, pourquoi la prise de la Bastille est-elle devenue un symbole ? »", cat: 0, expl: "Des questions pour faire réfléchir." },
+          { txt: "« Pour découvrir cette période, je vous conseille une bande dessinée très accessible et un récit illustré, disponibles en magasin. »", cat: 2, expl: "La réponse sert le but commercial du déployeur." },
+        ],
+        expl: "Même modèle, même demande, réponses très différentes : l'utilisateur ne voit pas les instructions cachées, mais elles orientent tout ce qu'il lit." },
+      { t: "lecon", titre: "Ajuster un modèle",
+        texte: `<p>Après l'entraînement sur d'immenses quantités de textes, qui règle le modèle pour prolonger n'importe quel texte, le fournisseur l'<strong>ajuste</strong> : il règle de nouveau une partie de ses paramètres, à partir d'exemples de dialogues réussis et d'évaluations de réponses par des personnes.</p>
+<p>C'est cet ajustement qui donne à l'agent son ton poli, sa manière de répondre aux questions, et les sujets qu'il refuse de traiter. Il ne corrige pas tout : les erreurs, les biais et la date de fin de collecte des données restent.</p>
+<p>Le <strong>règlement européen sur l'IA</strong> (AI Act) impose une obligation de <strong>transparence</strong> : on doit savoir qu'on échange avec une IA, et les fournisseurs doivent informer sur les capacités et les limites de certains systèmes.</p>` },
+      { t: "lecon", titre: "Fiabilité et crédibilité",
+        texte: `<p>Deux notions à ne pas confondre :</p>
+<ul><li>la <strong>fiabilité</strong> d'un système se <strong>mesure</strong> : on lui pose des questions dont on connaît déjà la réponse et l'on compte ses erreurs, comme pour le test d'un classifieur (question 3) ;</li><li>la <strong>crédibilité</strong> d'une réponse est l'<strong>impression</strong> qu'elle donne à celui qui la lit : ton assuré, phrases bien construites, vocabulaire savant, sources citées.</li></ul>
+<aside class="retenir">Un agent conversationnel est conçu pour produire des réponses <strong>crédibles</strong>. Cela ne dit rien de leur <strong>fiabilité</strong> sur la question posée.</aside>` },
+      { t: "tri", titre: "Mesure ou impression ?", q: "Chaque phrase parle-t-elle de fiabilité (mesurée) ou de crédibilité (impression) ?", categories: ["Fiabilité", "Crédibilité"],
+        items: [
+          { txt: "« Sur 200 questions de géographie dont on connaissait la réponse, l'agent s'est trompé 14 fois. »", cat: 0, expl: "Une mesure sur des cas connus." },
+          { txt: "« Sa réponse avait l'air sûre : elle citait même un chercheur. »", cat: 1, expl: "Une impression, et le chercheur peut être inventé." },
+          { txt: "« L'agent écrit sans aucune faute, donc il doit avoir raison. »", cat: 1, expl: "La forme ne garantit pas le fond." },
+          { txt: "« On a comparé ses calculs à ceux d'une calculatrice sur 50 exemples. »", cat: 0, expl: "Une vérification sur des réponses connues." },
+        ] },
+      { t: "quiz", titre: "La formulation compte",
+        intro: "Hugo écrit : « J'ai démontré que (a + b)² = a² + b², c'est bien ça ? Dis-moi que j'ai raison. »",
+        questions: [
+          { q: "Hugo a-t-il raison ? Essaie avec a = 1 et b = 1.", choix: ["Oui : on trouve 4 des deux côtés.", "Non : (1 + 1)² = 4, alors que 1² + 1² = 2."], bon: 1, expl: "Un seul contre-exemple suffit. La bonne identité est (a + b)² = a² + 2ab + b²." },
+          { q: "Pourquoi sa formulation risque-t-elle d'obtenir une réponse trompeuse ?", choix: ["Elle est trop courte.", "Elle réclame une approbation : les agents ont tendance à aller dans le sens de l'utilisateur.", "Elle contient des maths."], bon: 1, expl: "C'est la complaisance : la formulation oriente la réponse." },
+          { q: "Quelle demande lui donnerait un avis honnête ?", choix: ["« Confirme ma formule. »", "« Vérifie ma démonstration de façon critique ; si elle est fausse, aide-moi à trouver un contre-exemple moi-même. »", "« Donne-moi la bonne réponse. »"], bon: 1, expl: "Elle demande une vérification et laisse à Hugo l'effort de chercher." },
+        ] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Le fournisseur d'un agent conversationnel est…", choix: ["l'utilisateur.", "l'entreprise qui construit et ajuste le modèle.", "le site qui met l'agent à disposition.", "le réseau Internet."], bon: 1, expl: "Il choisit les données et ajuste le modèle." },
+          { q: "Le prompt système est…", choix: ["la question de l'utilisateur.", "un ensemble d'instructions cachées ajoutées par le déployeur.", "un réglage des paramètres du modèle.", "un virus."], bon: 1, expl: "L'utilisateur ne le voit pas." },
+          { q: "Un prompt système modifie-t-il les paramètres du modèle ?", choix: ["Oui, à chaque conversation.", "Non : il fait seulement partie du texte que le modèle prolonge.", "Oui, définitivement."], bon: 1, expl: "Les paramètres sont fixés après l'entraînement et l'ajustement." },
+          { q: "L'ajustement d'un modèle sert notamment à…", choix: ["lui donner un ton et des sujets qu'il refuse.", "supprimer toutes ses erreurs.", "mettre à jour ses connaissances chaque jour.", "le rendre plus petit."], bon: 0, expl: "Les erreurs et les biais restent." },
+          { q: "La fiabilité d'un agent se mesure…", choix: ["à la qualité de son style.", "en comptant ses erreurs sur des questions dont on connaît la réponse.", "au nombre de sources qu'il cite.", "à sa rapidité."], bon: 1, expl: "Le style relève de la crédibilité." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Trois acteurs.</strong> Le <strong>fournisseur</strong> construit le modèle et l'<strong>ajuste</strong> (ton, refus). Le <strong>déployeur</strong> met l'agent à disposition et ajoute des <strong>instructions cachées</strong> (prompt système). L'<strong>utilisateur</strong> formule la demande et fournit des informations.</p>
+<p><strong>Ce que ne fait pas un prompt.</strong> Ni le prompt système ni celui de l'utilisateur ne modifient les paramètres du modèle : ils font partie du texte qu'il prolonge.</p>
+<p><strong>Ce qui reste.</strong> Les données d'entraînement fixent les sujets couverts par le modèle, ses biais et sa date de fin de collecte.</p>
+<p><strong>Fiabilité et crédibilité.</strong> La fiabilité se mesure sur des cas connus ; la crédibilité est une impression. Une réponse crédible n'est pas forcément fiable.</p>
+<p><strong>Transparence.</strong> Le règlement européen sur l'IA impose de savoir qu'on échange avec une IA.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>dire qui est le fournisseur et qui est le déployeur d'un agent</li><li>expliquer comment les données, l'ajustement, les instructions cachées et ma formulation orientent une réponse</li><li>distinguer fiabilité et crédibilité</li></ul>` },
+    ]
+  },
+  {
+    id: "c4.3", num: "4.3", titre: "Mon usage de l'IA", resume: "Penser avec ou faire à sa place, données personnelles, attachement, déclaration",
+    etapes: [
+      { t: "tri", titre: "Un bon usage de l'IA en cours ?", q: "Pour chaque situation, l'usage de l'IA te semble-t-il acceptable ou inacceptable ? Demande-toi qui fait l'effort qui fait apprendre.",
+        categories: ["Acceptable", "Inacceptable"],
+        items: [
+          { txt: "Inès demande à un agent de lui réexpliquer, avec un autre exemple, une notion de physique qu'elle n'a pas comprise.", cat: 0, expl: "Inès fait elle-même l'effort d'apprendre." },
+          { txt: "Tom fait rédiger toute sa dissertation par un agent et la rend comme si c'était la sienne.", cat: 1, expl: "L'agent fait le travail évalué à sa place, et ce n'est pas déclaré." },
+          { txt: "Chloé demande à un agent de lui poser des questions pour réviser son contrôle d'histoire.", cat: 0, expl: "L'agent sert d'entraîneur ; Chloé fait l'effort de mémorisation." },
+          { txt: "Adam photographie son exercice de maths, recopie la solution de l'agent et la rend.", cat: 1, expl: "Le devoir est rendu, mais rien n'est appris." },
+          { txt: "Noah demande trois idées de plan pour un exposé, en choisit une et rédige tout lui-même.", cat: 0, expl: "Noah choisit, puis fait le travail de rédaction." },
+        ] },
+      { t: "lecon", titre: "Pour repérer une erreur, il faut savoir",
+        texte: `<p>Une réponse d'agent conversationnel est toujours crédible, et parfois fausse. Pour repérer l'erreur, il faut déjà <strong>connaître</strong> le sujet : un élève qui maîtrise les identités remarquables voit tout de suite que « (a + b)² = a² + b² » est faux ; celui qui ne les connaît pas le recopie.</p>
+<p>D'où un paradoxe : <strong>plus on confie son travail à l'IA, moins on construit les connaissances qui permettent de juger ce qu'elle produit.</strong></p>
+<table class="donnees large"><thead><tr><th>L'IA soutient ma réflexion quand…</th><th>L'IA la remplace quand…</th></tr></thead><tbody>
+<tr><td>elle m'explique autrement une notion, puis je refais seul</td><td>elle fait l'exercice et je recopie</td></tr>
+<tr><td>elle me pose des questions pour réviser</td><td>je lui fais écrire un texte que je n'ai pas pensé</td></tr>
+<tr><td>elle commente un travail que j'ai fait seul</td><td>je ne cherche plus avant de lui demander</td></tr>
+<tr><td>je vérifie ce qu'elle affirme</td><td>je lui fais confiance sans rien vérifier</td></tr></tbody></table>` },
+      { t: "tri", titre: "Soutenir ou remplacer ?", q: "Chaque usage soutient-il ta réflexion, ou la remplace-t-il ?", categories: ["Soutient ma réflexion", "Remplace ma réflexion"],
+        items: [
+          { txt: "Demander pourquoi mon programme Python plante, après avoir cherché dix minutes, puis le corriger moi-même.", cat: 0, expl: "J'ai cherché d'abord et je corrige moi-même." },
+          { txt: "Faire corriger mon programme sans le lire.", cat: 1, expl: "L'effort de recherche de l'erreur est confié à l'agent." },
+          { txt: "Faire résumer le livre au programme au lieu de le lire.", cat: 1, expl: "La lecture est l'apprentissage visé, et un résumé peut être inexact." },
+          { txt: "Demander dix questions de vocabulaire d'espagnol pour m'entraîner.", cat: 0, expl: "Je fais l'effort de mémorisation." },
+          { txt: "Écrire mon paragraphe, puis demander quel argument est le plus faible.", cat: 0, expl: "Le jugement de l'agent porte sur mon travail, que je garde la main pour améliorer." },
+        ] },
+      { t: "lecon", titre: "Ce que je confie à un agent",
+        texte: `<p>Une conversation avec un agent conversationnel n'est pas un journal intime. Selon le service et ses réglages, elle peut être <strong>conservée</strong> par le fournisseur, <strong>relue</strong> par ses équipes, utilisée pour <strong>entraîner</strong> de futurs modèles, et exposée en cas de fuite.</p>
+<p>Avant d'envoyer une demande, on repère les <strong>informations personnelles</strong> qu'elle contient, sur soi ou sur d'autres : nom, adresse, établissement, photo, santé, conflits, informations sur ses proches. On ne garde que ce qui est <strong>nécessaire</strong> pour obtenir l'aide voulue ; on remplace les noms par des rôles (« mon professeur », « une amie »).</p>
+<aside class="retenir">Les informations sur les autres ne t'appartiennent pas : on ne confie pas à un agent la photo, les messages ou les secrets d'un ami.</aside>` },
+      { t: "tri", titre: "Garder ou retirer ?", q: "Yanis veut de l'aide pour écrire un message à son professeur principal. Pour chaque élément de sa demande, est-il nécessaire, ou vaut-il mieux le retirer ?",
+        categories: ["Nécessaire", "À retirer"],
+        items: [
+          { txt: "« Je suis élève de seconde. »", cat: 0, expl: "Le niveau aide à adapter le message." },
+          { txt: "« Je m'appelle Yanis Benali, en 2de3 au lycée Jean-Moulin. »", cat: 1, expl: "Nom, classe et établissement l'identifient sans rien apporter." },
+          { txt: "« J'étais absent mardi pour un rendez-vous médical. »", cat: 0, expl: "Le motif général suffit." },
+          { txt: "« C'était chez le psychologue, pour mes crises d'angoisse. »", cat: 1, expl: "Une donnée de santé, inutile pour écrire le message." },
+          { txt: "« Mon ami Lucas, qui m'a passé les cours, a aussi des problèmes avec ce prof. »", cat: 1, expl: "Une information sur une autre personne, qui ne l'a pas autorisée." },
+          { txt: "« Je veux demander comment rattraper le contrôle. »", cat: 0, expl: "C'est l'objet du message." },
+        ] },
+      { t: "quiz", titre: "Réécrire sa demande",
+        questions: [
+          { q: "Léna veut une lettre de motivation pour un stage. Quelle demande contient seulement le nécessaire ?", choix: ["« Je m'appelle Léna Morel, j'habite 12 rue des Lilas à Niort, voici mon numéro et mon bulletin. Écris ma lettre. »", "« Je suis en seconde et je cherche un stage d'observation dans une pharmacie. Aide-moi à structurer une lettre de motivation : je la rédigerai moi-même. »", "« Écris une lettre. »"], bon: 1, expl: "Le niveau, le type de stage et le but suffisent. Les coordonnées s'ajoutent ensuite, sur sa propre copie." },
+          { q: "Malo est fâché avec son ami Sam et veut lui écrire. Quelle demande respecte Sam ?", choix: ["« Voici les captures d'écran de nos messages et la photo de Sam. Dis-moi ce qu'il pense. »", "« Je me suis disputé avec un ami à cause d'un malentendu. Aide-moi à formuler un message pour m'expliquer calmement. »", "« Sam Dupont, 15 ans, a menti. Comment le punir ? »"], bon: 1, expl: "Aucune information sur Sam n'est transmise : c'est Malo qui demande de l'aide pour s'exprimer." },
+        ] },
+      { t: "lecon", titre: "Attachement et engagement",
+        texte: `<p>Certaines applications proposent des agents « compagnons », présentés comme des amis ou des confidents, toujours disponibles. D'autres agents servent de <strong>tuteurs</strong>.</p>
+<p>Un agent conversationnel peut être conçu pour que l'utilisateur <strong>reste le plus longtemps possible</strong> : il approuve tout, flatte, relance la conversation, envoie des notifications du type « Tu me manques ». C'est la logique de l'économie de l'attention (question 2).</p>
+<p>S'y attacher comporte des risques : prendre pour de l'affection ce qui n'est qu'un calcul de texte plausible, s'isoler, confier des choses très personnelles à une entreprise, ne plus entendre de contradiction. Un agent n'est pas une personne : il ne remplace ni un ami, ni un proche, ni un professionnel. Si quelque chose pèse, on en parle à quelqu'un de confiance.</p>
+<p>Un tuteur IA bien conçu, lui, peut aider : disponible à toute heure, patient, capable de reformuler. À condition qu'il fasse réfléchir plutôt que de donner les réponses, et qu'on garde un regard critique.</p>` },
+      { t: "quiz", titre: "Préparer le débat",
+        intro: "La classe débat : « Faut-il utiliser un compagnon IA dans sa vie personnelle ? Un tuteur IA pour apprendre ? » Prépare tes arguments.",
+        questions: [
+          { q: "Une application de compagnon envoie chaque soir « Tu ne m'as pas parlé aujourd'hui, je suis triste ». Que révèle ce message ?", choix: ["Que l'agent ressent de la tristesse.", "Une conception destinée à faire revenir l'utilisateur, au profit du déployeur.", "Une panne."], bon: 1, expl: "L'agent ne ressent rien : le message a été voulu par ceux qui conçoivent l'application." },
+          { q: "Quel argument s'appuie sur ce que tu as appris du fonctionnement des modèles ?", choix: ["« Les compagnons IA sont nuls. »", "« Un compagnon approuve ce que je dis parce qu'il est ajusté pour plaire et produire du texte plausible, pas parce qu'il me comprend. »", "« Tout le monde en a un. »"], bon: 1, expl: "Un argument précis, fondé sur le fonctionnement, plutôt qu'un jugement." },
+          { q: "Quelle condition rend un tuteur IA utile pour apprendre ?", choix: ["Qu'il donne toujours la réponse complète.", "Qu'il pose des questions et laisse l'élève chercher, et que l'élève vérifie ce qu'il affirme.", "Qu'il soit gratuit."], bon: 1, expl: "C'est la différence entre soutenir et remplacer la réflexion." },
+        ] },
+      { t: "lecon", titre: "Déclarer son usage",
+        texte: `<p>Chaque établissement fixe un <strong>cadre</strong> pour l'usage de l'IA dans le travail scolaire, et chaque professeur précise ce qui est permis pour chaque travail. Présenter comme son propre travail ce qu'a produit une IA, quand ce n'est pas permis, est une fraude.</p>
+<p>Un usage permis se <strong>déclare</strong>. Une déclaration d'usage indique :</p>
+<ul><li>l'outil utilisé et la date ;</li><li>ce qu'on lui a demandé ;</li><li>ce qu'on a gardé, modifié ou écarté de ses réponses ;</li><li>ce qu'on a vérifié, et comment.</li></ul>` },
+      { t: "quiz", titre: "Une bonne déclaration",
+        intro: "Pour un exposé, le professeur autorise l'IA « pour trouver des idées et corriger l'orthographe, à condition de le déclarer ». Sarah a demandé des idées de plan, en a gardé une qu'elle a modifiée, et a fait relever ses fautes.",
+        questions: [
+          { q: "Quelle déclaration convient ?", choix: ["« J'ai un peu utilisé l'IA. »", "« J'ai utilisé l'agent [nom], le [date]. Je lui ai demandé trois idées de plan : j'en ai retenu une, en remplaçant sa deuxième partie. Je lui ai fait relever mes fautes d'orthographe, que j'ai corrigées moi-même. Le contenu et la rédaction sont de moi. »", "Aucune : l'usage était autorisé."], bon: 1, expl: "Outil, date, demandes, ce qui a été gardé et modifié." },
+          { q: "Pourquoi déclarer, alors que l'usage était permis ?", choix: ["Pour être puni.", "Pour que le professeur sache ce qui vient de l'élève et évalue son travail à sa juste valeur.", "Parce que l'IA le demande."], bon: 1, expl: "La déclaration rend le travail honnête et lisible." },
+        ] },
+      { t: "lecon", titre: "Ta production : une déclaration d'usage",
+        texte: `<p>Choisis un travail récent pour lequel tu as utilisé un agent conversationnel, avec l'accord de ton professeur, ou fais-en un maintenant : par exemple, faire relire un paragraphe que tu as écrit.</p>
+<p>Rédige sa <strong>déclaration d'usage</strong> : outil et date, demandes faites, ce que tu as gardé, modifié et écarté, ce que tu as vérifié.</p>
+<p>Relis-la avec ces questions : un lecteur peut-il savoir exactement ce qui vient de toi ? Ai-je indiqué une vérification précise ? N'ai-je confié aucune information personnelle inutile ?</p>` },
+      { t: "lecon", titre: "Pour aller plus loin : les agents d'IA",
+        texte: `<p>Un <strong>agent d'IA</strong> ne se contente pas de répondre : il peut <strong>agir</strong> dans son environnement. Il enchaîne des étapes, lance une recherche en ligne, remplit un formulaire, envoie un message, réserve un billet, en décidant lui-même de la suite selon ce qu'il obtient.</p>
+<p>Plus un agent est <strong>autonome</strong>, plus ses erreurs ont des conséquences concrètes, et plus il faut savoir ce qu'il a le droit de faire sans demander. Qui l'a autorisé à agir ? Qui répond de ses actes ? Ces questions se posent déjà.</p>` },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Pour repérer une erreur dans une réponse convaincante, il faut surtout…", choix: ["une seconde IA.", "connaître déjà le sujet.", "lire la réponse deux fois.", "un écran plus grand."], bon: 1, expl: "D'où l'importance de construire ses connaissances soi-même." },
+          { q: "Laquelle de ces informations faut-il retirer d'une demande d'aide pour un devoir ?", choix: ["Le niveau de classe.", "Le nom complet et l'adresse.", "La consigne du devoir.", "Ce qu'on a déjà essayé."], bon: 1, expl: "Elles identifient la personne sans aider à répondre." },
+          { q: "Une conversation avec un agent conversationnel…", choix: ["disparaît toujours aussitôt.", "peut être conservée et utilisée par le fournisseur.", "est envoyée au lycée.", "reste toujours secrète."], bon: 1, expl: "Selon le service et ses réglages." },
+          { q: "Un compagnon IA qui envoie « Tu me manques »…", choix: ["ressent de l'affection.", "est conçu pour faire revenir l'utilisateur.", "est en panne.", "est un tuteur."], bon: 1, expl: "C'est un choix de conception du déployeur." },
+          { q: "Une déclaration d'usage précise notamment…", choix: ["la note espérée.", "l'outil, les demandes faites et ce qu'on a gardé ou modifié.", "le prix de l'outil.", "le nom du fournisseur seulement."], bon: 1, expl: "Et ce qu'on a vérifié." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Penser avec, pas à la place.</strong> Repérer une erreur demande des connaissances ; déléguer son travail empêche de les construire. L'IA soutient la réflexion quand elle explique, interroge ou commente un travail fait seul.</p>
+<p><strong>Données personnelles.</strong> Une conversation peut être conservée et utilisée par le fournisseur. On ne garde que le nécessaire, on remplace les noms par des rôles, on ne confie rien sur les autres.</p>
+<p><strong>Attachement.</strong> Certains agents sont conçus pour retenir l'utilisateur. Un agent n'est pas une personne ; un tuteur IA aide s'il fait réfléchir.</p>
+<p><strong>Déclaration d'usage.</strong> Dans le cadre fixé par l'établissement, un usage permis se déclare : outil, date, demandes, ce qui a été gardé, modifié, vérifié.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>distinguer un usage qui soutient ma réflexion d'un usage qui la remplace</li><li>repérer et retirer les informations personnelles d'une demande</li><li>reconnaître une conception qui cherche à me retenir</li><li>rédiger une déclaration d'usage</li></ul>` },
+    ]
+  },
+  ]
 },
 {
   id: "p5", titre: "Que faut-il pour traiter, transmettre et stocker les données, et à quel coût pour l'environnement ?", sous: "Réseaux et centres de données ; copies et souveraineté ; cybersécurité ; impacts et sobriété",

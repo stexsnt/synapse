@@ -487,7 +487,7 @@ function etapeTri(z, c, i, e) {
 function etapeQuiz(z, c, i, e) {
   let n = 0, erreurs = 0; const N = e.questions.length;
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}${e.widget ? `<div class="widget"></div>` : ""}<div class="quiz-q"></div>`;
-  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil })[e.widget]($(".widget", z), e) : null;
+  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme })[e.widget]($(".widget", z), e) : null;
   const zq = $(".quiz-q", z);
   const poser = () => {
     const q = e.questions[n]; let rate = false, fait = false;
@@ -811,6 +811,46 @@ function widgetSeuil(z, e) {
   $("#sw", z).oninput = ev => { s = +ev.target.value; ev.target.nextElementSibling.textContent = s; dessiner(); };
   dessiner();
   return { reveler: () => {} };
+}
+
+/* Modèle bigramme : chaque mot est tiré au sort parmi ceux qui ont suivi le mot précédent dans le corpus,
+   avec les fréquences observées. Plusieurs corpus au choix (e.bigramme.corpus : [{ nom, texte }]). */
+function widgetBigramme(z, e) {
+  const o = e.bigramme, mots = t => t.toLowerCase().replace(/\./g, " .").split(/\s+/).filter(Boolean);
+  let ic = 0, phrase = [], histo = [];
+  const table = () => { const m = mots(o.corpus[ic].texte), T = {}; m.slice(0, -1).forEach((x, k) => { if (x === ".") return; (T[x] = T[x] || {})[m[k + 1]] = (T[x][m[k + 1]] || 0) + 1; }); return T; };
+  const debuts = () => { const m = mots(o.corpus[ic].texte); return [...new Set([m[0], ...m.filter((x, k) => k > 0 && m[k - 1] === ".")])]; };
+  z.innerHTML = `<div class="gen bigramme">
+    ${o.corpus.length > 1 ? `<div class="knn-ligne" role="group" aria-label="Corpus d'entraînement">${o.corpus.map((c, k) => `<button data-c="${k}" aria-pressed="${k === 0}">${h(c.nom)}</button>`).join("")}</div>` : ""}
+    <p class="gen-titre">Corpus d'entraînement</p><p class="gen-texte"></p>
+    <p class="gen-titre">Texte produit</p><p class="gen-phrase" aria-live="polite"></p>
+    <p class="gen-titre gen-t2"></p><ul class="gen-suivants big-suivants"></ul>
+    <div class="actions"><button class="btn petit" id="gen-tirer">Tirer au sort le mot suivant</button><button class="btn petit secondaire" id="gen-tout">Écrire jusqu'au point</button><button class="btn lien" id="gen-raz">Nouveau texte</button></div>
+    <p class="gen-titre">Textes déjà produits</p><ol class="gen-histo" aria-label="Textes déjà produits"></ol></div>`;
+  const maj = () => {
+    const T = table(), dernier = phrase[phrase.length - 1], fini = dernier === "." || !T[dernier], suiv = fini ? {} : T[dernier], n = Object.values(suiv).reduce((a, v) => a + v, 0);
+    $(".gen-texte", z).textContent = o.corpus[ic].texte;
+    $(".gen-phrase", z).innerHTML = phrase.map((m, k) => k === phrase.length - 1 ? `<strong>${h(m)}</strong>` : h(m)).join(" ");
+    $(".gen-t2", z).textContent = fini ? "Le texte est terminé." : `Mots qui suivent « ${dernier} » dans le corpus, avec leur fréquence`;
+    $(".gen-suivants", z).innerHTML = Object.entries(suiv).map(([m, v]) => `<li><strong>${h(m)}</strong> <span class="muet">${v} sur ${n}</span></li>`).join("");
+    $("#gen-tirer", z).disabled = $("#gen-tout", z).disabled = fini;
+    $(".gen-histo", z).innerHTML = histo.map(p => `<li>${h(p.t)} <span class="muet">(${h(p.c)}, ${p.dans ? "phrase présente dans le corpus" : "phrase absente du corpus"})</span></li>`).join("");
+  };
+  const tirer = () => {
+    const T = table(), suiv = T[phrase[phrase.length - 1]]; if (!suiv) return;
+    let r = Math.random() * Object.values(suiv).reduce((a, v) => a + v, 0);
+    for (const [m, v] of Object.entries(suiv)) { r -= v; if (r < 0) { phrase.push(m); break; } }
+    const fin = phrase[phrase.length - 1] === "." || phrase.length > 25;
+    if (fin) { const t = phrase.join(" "); histo.unshift({ t, c: o.corpus[ic].nom, dans: o.corpus[ic].texte.toLowerCase().includes(t.replace(/ \./g, ".")) }); histo = histo.slice(0, 6); }
+    return !fin;
+  };
+  const raz = () => { phrase = [o.corpus[ic].depart || debuts()[0]]; maj(); };
+  $("#gen-tirer", z).onclick = () => { tirer(); maj(); };
+  $("#gen-tout", z).onclick = () => { let k = 0; while (tirer() && k++ < 30); maj(); };
+  $("#gen-raz", z).onclick = raz;
+  z.addEventListener("click", ev => { const b = ev.target.closest("[data-c]"); if (!b) return; ic = +b.dataset.c; $$("[data-c]", z).forEach(x => x.setAttribute("aria-pressed", x === b)); raz(); });
+  raz();
+  return { reveler() {} };
 }
 
 /* Étape « neurone » : régler deux poids et un seuil pour classer des exemples à deux descripteurs. */

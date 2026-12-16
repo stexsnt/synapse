@@ -13,8 +13,15 @@ Le Conseil supérieur des programmes a publié le 11 décembre 2026 un projet de
 questions autour du parcours des données. Le dossier `2027/` en est une version pilote, en ligne à l'adresse
 https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
 
-- Seule la question 3 est rédigée (chapitres 3.1 à 3.4) : règles écrites et paramètres ajustés, arbre de décision,
-  neurone (somme pondérée et seuil), tableau d'erreurs et biais. Les autres questions sont annoncées.
+- Les deux sites restent en parallèle : le site principal pour le programme actuel, `2027/` pour la rentrée 2027.
+  Le site principal y renvoie discrètement (pied de page et espace professeur), sans lien sur l'accueil.
+- Question 3 rédigée (chapitres 3.1 à 3.4) : règles écrites et paramètres ajustés, arbre de décision,
+  neurone (somme pondérée et seuil), tableau d'erreurs et biais.
+- Question 4 rédigée (chapitres 4.1 à 4.3) : génération jeton par jeton et modèle bigramme, fournisseur,
+  déployeur et instructions cachées, fiabilité et crédibilité, usage réfléchi et déclaration d'usage.
+- Questions 1, 2 et 5 : annoncées, pas encore rédigées.
+- À faire avant la rentrée 2027 : un espace professeur propre à cette version (les codes élèves actuels sont
+  lus par rapport aux chapitres du site principal).
 - `2027/js/contenu.js` et `2027/js/lexique.js` contiennent le contenu ; le moteur (`js/app.js`, `js/moteur.js`,
   `js/bilan.js`, `css/style.css`) est celui du site principal, réglé par la constante `SYNAPSE_CONF`.
 - La progression est enregistrée sous une clé distincte (`synapse.2027`) : elle ne se mélange pas à celle du site principal.
@@ -22,7 +29,8 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
   « apprend » ou « comprend », mais que ses paramètres sont ajustés.
 - Nouveaux outils, disponibles pour les deux versions : widget `arbre` (arbre de décision à un ou deux niveaux, avec
   données de test), widget `seuil` (seuil de décision et tableau d'erreurs), étape `neurone` (deux poids et un seuil
-  pour classer des exemples à deux descripteurs), seuil réglable dans les ateliers (`seuilVar`).
+  pour classer des exemples à deux descripteurs), widget `bigramme` (modèle bigramme sur un ou plusieurs corpus,
+  avec les fréquences des mots suivants), seuil réglable dans les ateliers (`seuilVar`).
 - Vérification : `cd tests && node verifier.js ../2027` (lancée aussi par la publication automatique).
 
 ## Lexique et fiches de révision

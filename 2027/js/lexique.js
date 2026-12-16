@@ -29,3 +29,22 @@ const LEXIQUE = [
   { t: "Biais", c: "3.4", d: "Concentration des erreurs d'un modèle sur des groupes, des langues ou des situations mal couverts par ses données." },
   { t: "Date de fin de collecte", c: "3.4", d: "Date des données les plus récentes d'un jeu de données : le modèle reproduit le monde tel qu'il était à cette date." },
 ];
+LEXIQUE.push(
+  { t: "Agent conversationnel", c: "4.1", d: "Application qui dialogue par écrit ou à l'oral en s'appuyant sur un grand modèle de langage." },
+  { t: "Grand modèle de langage (LLM)", c: "4.1", d: "Réseau de neurones aux milliards de paramètres, ajustés sur d'immenses quantités de textes, qui calcule la probabilité du jeton suivant." },
+  { t: "Jeton (token)", c: "4.1", d: "Morceau de texte manipulé par un modèle de langage : un mot court, un bout de mot, un signe de ponctuation." },
+  { t: "Génération jeton par jeton", c: "4.1", d: "Production d'un texte par choix successifs : à chaque étape, un jeton est tiré, en partie au hasard, parmi les plus probables. La même demande peut donc donner des réponses différentes." },
+  { t: "Modèle bigramme", c: "4.1", d: "Modèle de langage minuscule où chaque mot est tiré au sort parmi ceux qui ont suivi le mot précédent dans un corpus, selon leurs fréquences observées." },
+  { t: "Corpus", c: "4.1", d: "Ensemble de textes servant de données d'entraînement à un modèle de langage." },
+  { t: "Plausibilité", c: "4.1", d: "Ressemblance d'une suite de mots avec les textes déjà vus. Un modèle de langage vise la plausibilité, pas la vérité." },
+  { t: "Hypertrucage (deepfake)", c: "4.1", d: "Image, voix ou vidéo générée qui imite une personne réelle pour lui faire dire ou faire ce qu'elle n'a ni dit ni fait." },
+  { t: "Fournisseur", c: "4.2", d: "Entreprise qui construit un modèle : elle choisit ses données d'entraînement, puis l'ajuste." },
+  { t: "Déployeur", c: "4.2", d: "Organisation qui met un agent conversationnel à disposition (site, application, établissement) et lui ajoute des instructions cachées." },
+  { t: "Ajustement", c: "4.2", d: "Réglage complémentaire des paramètres d'un modèle déjà entraîné, à partir d'exemples de dialogues et d'évaluations humaines : il lui donne son ton et les sujets qu'il refuse." },
+  { t: "Prompt", c: "4.2", d: "Demande écrite par l'utilisateur à un agent conversationnel. Il ne modifie pas le modèle." },
+  { t: "Prompt système", c: "4.2", d: "Instructions cachées ajoutées par le déployeur avant la conversation. Elles orientent les réponses sans modifier les paramètres du modèle." },
+  { t: "Fiabilité", c: "4.2", d: "Qualité d'un système mesurée en comptant ses erreurs sur des cas dont on connaît la réponse." },
+  { t: "Crédibilité", c: "4.2", d: "Impression de justesse que donne une réponse à celui qui la lit : ton assuré, style soigné. Elle ne garantit pas la fiabilité." },
+  { t: "Déclaration d'usage", c: "4.3", d: "Indication, dans un travail, de ce qu'on a fait avec une IA : outil, date, demandes, ce qu'on a gardé, modifié et vérifié." },
+  { t: "Agent d'IA", c: "4.3", d: "Système qui ne se contente pas de répondre mais agit dans son environnement : recherche, formulaires, messages, réservations." }
+);

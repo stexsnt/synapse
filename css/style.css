@@ -554,3 +554,6 @@ dialog.projection form { margin-top: 1.2rem; }
 .arbre-txt .feuille { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-weight: 700; font-size: .92rem; }
 .arbre-txt .feuille.pos { background: var(--soleil); color: #fff; } .arbre-txt .feuille.neg { background: var(--p1); color: #fff; }
 @media (max-width: 440px) { .logo-pilote { display: none; } }
+.bigramme .knn-ligne { margin-bottom: .6rem; }
+.big-suivants li { display: inline-flex; gap: .35rem; align-items: baseline; }
+.gen .btn:disabled { opacity: .45; cursor: default; }
