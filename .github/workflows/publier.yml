@@ -30,7 +30,8 @@ jobs:
           cd tests
           npm install --no-save --no-package-lock pyodide@314.0.7
           node verifier.js
+          node verifier.js ../2027
       - name: Vérifier la syntaxe des fichiers JavaScript
-        run: for f in js/*.js sw.js; do node --check "$f"; done
+        run: for f in js/*.js 2027/js/*.js sw.js; do node --check "$f"; done
       - name: Mettre le site en ligne
         run: git push origin HEAD:gh-pages

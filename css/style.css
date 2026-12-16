@@ -514,3 +514,43 @@ dialog.projection form { margin-top: 1.2rem; }
 /* ----- Lien vers le livret de l'élève, sous les boutons de l'accueil ----- */
 .livret-lien { margin: 1.4rem 0 0; font-size: .95rem; color: var(--encre2); max-width: 34rem; font-family: var(--ui, var(--texte)); }
 .livret-lien a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+
+/* Outils du programme 2027 */
+.bandeau-pilote { margin-top: 1rem; padding: .7rem .9rem; border-radius: 12px; background: var(--carte); border: 2px dashed var(--soleil); font-size: .97rem; }
+.knn .pos { fill: var(--soleil); } .knn .neg { fill: var(--p1); }
+.knn .test { fill: var(--carte); stroke-width: 2.5; } .knn circle.test { stroke: var(--soleil); } .knn rect.test { stroke: var(--p1); }
+.knn .faute { stroke: var(--corail); stroke-width: 3.5; }
+.knn .zone-pos { fill: var(--soleil); opacity: .16; }
+.knn-legende .l-pos::before { background: var(--soleil); border-radius: 50%; } .knn-legende .l-neg::before { background: var(--p1); }
+.knn-legende .l-test::before { border: 2px solid var(--encre2); border-radius: 50%; }
+.arbre select, .arbre-res select { font: 1rem var(--texte); padding: .3rem .4rem; border: 2px solid var(--encre2); border-radius: 8px; background: var(--carte); color: var(--encre); }
+.arbre .sous { padding-left: .4rem; border-left: 3px solid var(--trait); }
+.arbre .sous-test { display: inline-flex; gap: .4rem; align-items: center; }
+.arbre .sous-test[hidden] { display: none; }
+.arbre-res p { margin: .5rem 0 0; }
+.arbre-t { font-size: .9rem; margin: 0; }
+.arbre-t td, .arbre-t th { padding: .3rem .45rem; }
+.seuil-w { padding: 1rem; border-radius: 16px; background: var(--carte); border: 2px solid var(--trait); }
+.seuil-axe { position: relative; height: 7.5rem; margin: .6rem .6rem 1.6rem; border-bottom: 2px solid var(--encre); }
+.seuil-axe i { position: absolute; width: .95rem; height: .95rem; margin-left: -.475rem; }
+.seuil-axe i.pos { background: var(--soleil); border-radius: 50%; } .seuil-axe i.neg { background: var(--p1); }
+.seuil-axe i.faute { outline: 3px solid var(--corail); outline-offset: 1px; }
+.seuil-trait { position: absolute; top: 0; bottom: -.5rem; border-left: 3px dashed var(--ecaille); }
+.seuil-min, .seuil-max { position: absolute; bottom: -1.5rem; font-size: .85rem; color: var(--encre2); } .seuil-min { left: 0; } .seuil-max { right: 0; }
+.matrice { margin: .4rem 0 0; } .matrice td { text-align: center; font-weight: 700; font-size: 1.1rem; }
+.matrice td.err { color: var(--corail); } .matrice td span { display: block; font-size: .78rem; font-weight: 400; color: var(--encre2); }
+.neurone2d .neu-ligne { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; align-items: center; gap: .5rem; }
+.neurone2d .neu-ligne label { margin: 0; font-weight: 400; font-size: .93rem; }
+@media (max-width: 760px) { .neurone2d .neu-ligne { grid-template-columns: 1fr 2.6rem; } .neurone2d .neu-ligne label { grid-column: 1 / -1; } }
+.logo-pilote { font-size: .7em; padding: .05em .4em; border-radius: 6px; background: var(--soleil); color: #fff; vertical-align: .15em; }
+.arbre-txt, .arbre-txt ul { list-style: none; margin: 0; padding-left: 1.4rem; }
+.arbre-txt { padding: .8rem 1rem; margin: .8rem 0; border-radius: 14px; background: var(--carte); border: 2px solid var(--trait); }
+.arbre-txt > li { padding-left: 0; }
+.arbre-txt li { position: relative; margin: .35rem 0; }
+.arbre-txt ul li::before { content: ""; position: absolute; left: -1rem; top: .75em; width: .7rem; border-top: 2px solid var(--trait); }
+.arbre-txt ul { border-left: 2px solid var(--trait); margin-left: .4rem; }
+.arbre-txt .test { font-weight: 700; }
+.arbre-txt .br { font-size: .85rem; color: var(--encre2); }
+.arbre-txt .feuille { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-weight: 700; font-size: .92rem; }
+.arbre-txt .feuille.pos { background: var(--soleil); color: #fff; } .arbre-txt .feuille.neg { background: var(--p1); color: #fff; }
+@media (max-width: 440px) { .logo-pilote { display: none; } }

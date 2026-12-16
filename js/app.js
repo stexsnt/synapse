@@ -1,9 +1,16 @@
 "use strict";
 /* Synapse — interface, progression et ludification (moteur repris du site Mue). Le contenu est dans contenu.js. */
 
-const CLE = "synapse.v1";
-const XP_BASE = { lecon: 5, qcm: 10, predire: 10, ordre: 15, tri: 15, quiz: 20, atelier: 25 };
-const NOMS_ETAPES = { lecon: "Leçon", qcm: "Question", predire: "Prédiction", ordre: "Remise en ordre", code: "Exercice de code", tri: "Classement", quiz: "Questions", atelier: "Atelier" };
+/* Réglages propres à une version du site. La version pilote du programme 2027 (dossier 2027/) les redéfinit
+   dans son contenu.js, avec la constante SYNAPSE_CONF ; le site principal garde ces valeurs. */
+const CONF = Object.assign({
+  cle: "synapse.v1", partie: "Partie", carte: "Carte des quatorze chapitres",
+  accroche: "Comprendre l'IA pour ne pas la subir.",
+  presentation: "Quatorze chapitres pour savoir comment une IA apprend, s'en servir avec discernement et en mesurer les limites. Des leçons courtes, des manipulations et du Python, directement dans le navigateur."
+}, typeof SYNAPSE_CONF !== "undefined" ? SYNAPSE_CONF : {});
+const CLE = CONF.cle;
+const XP_BASE = { lecon: 5, qcm: 10, predire: 10, ordre: 15, tri: 15, quiz: 20, atelier: 25, neurone: 25 };
+const NOMS_ETAPES = { lecon: "Leçon", qcm: "Question", predire: "Prédiction", ordre: "Remise en ordre", code: "Exercice de code", tri: "Classement", quiz: "Questions", atelier: "Atelier", neurone: "Réglage d'un neurone" };
 const dispo = c => c.etapes.length > 0;
 const TOUS = [...PARCOURS.flatMap(p => p.chapitres), DEFIS];
 const BAC_DEPART = `# Bac à sable : écris ce que tu veux, rien n'est noté.\nprenom = input("Ton prénom ? ")\nfor i in range(3):\n    print("Bonjour", prenom, "!" * (i + 1))\n`;
@@ -319,7 +326,7 @@ function reseau() {
     const corps = `<circle cx="${n.x}" cy="${n.y}" r="21" class="p${n.r + 1} ${etat}"/><text x="${n.x}" y="${n.y + 6}" class="${etat}">${n.c.num}</text>`;
     return dispo(n.c) ? `<a href="#/c/${n.c.id}/${premierAFaire(n.c)}" aria-label="Chapitre ${n.c.num}, ${h(n.c.titre)}, ${a.f} étapes sur ${a.n}">${corps}</a>` : `<g aria-label="Chapitre ${n.c.num}, ${h(n.c.titre)}, bientôt disponible">${corps}</g>`;
   }).join("");
-  return `<svg class="reseau" viewBox="0 0 ${W} ${Y0 * 2 + DY * (pos.length - 1)}" role="group" aria-label="Carte des quatorze chapitres">${liens}${noeuds}</svg>`;
+  return `<svg class="reseau" viewBox="0 0 ${W} ${Y0 * 2 + DY * (pos.length - 1)}" role="group" aria-label="${h(CONF.carte)}">${liens}${noeuds}</svg>`;
 }
 
 function vueAccueil() {
@@ -328,14 +335,14 @@ function vueAccueil() {
   app().innerHTML = `
   <section class="hero">
     <div class="hero-texte">
-      <h1>Comprendre l'IA pour ne pas la subir.</h1>
-      <p>Quatorze chapitres pour savoir comment une IA apprend, s'en servir avec discernement et en mesurer les limites. Des leçons courtes, des manipulations et du Python, directement dans le navigateur.</p>
+      <h1>${h(CONF.accroche)}</h1>
+      <p>${h(CONF.presentation)}</p>${CONF.bandeau ? `<p class="bandeau-pilote">${CONF.bandeau}</p>` : ""}
       <a class="btn gros" href="${lien}">${!suite ? "Voir mon profil" : commence ? `Reprendre le chapitre ${suite.num}` : "Commencer le premier chapitre"}</a>
     </div>
     <div class="hero-reseau">${reseau()}<p class="muet">Chaque neurone est un chapitre. Il s'allume quand le chapitre est terminé.</p></div>
   </section>
   ${PARCOURS.map((p, k) => `<section class="partie p${k + 1}" aria-labelledby="t-${p.id}">
-    <header><p class="partie-num">Partie ${k + 1}</p><h2 id="t-${p.id}">${h(p.titre)}</h2><p>${h(p.sous)}.</p></header>
+    <header><p class="partie-num">${h(CONF.partie)} ${k + 1}</p><h2 id="t-${p.id}">${h(p.titre)}</h2><p>${h(p.sous)}.</p></header>
     <ol class="chapitres">${p.chapitres.map(c => {
       const a = avancement(c), s = etoilesChap(c);
       const txt = `<span class="num" aria-hidden="true">${c.num}</span><span class="txt"><strong>${h(c.titre)}</strong><span>${dispo(c) ? h(c.resume) : "Bientôt disponible"}</span>${dispo(c) ? `<span class="etat">${a.f > 0 ? `${a.f} / ${a.n} étapes ${etoilesHtml(s.n ? Math.max(1, Math.round(3 * s.n / s.max)) : 0)}` : `${a.n} étapes`}</span>` : ""}</span>`;
@@ -361,7 +368,7 @@ function vueChapitre(c, brut) {
     ${i > 0 ? `<a href="#/c/${c.id}/${i - 1}">Étape précédente</a>` : "<span></span>"}
     <a href="#/c/${c.id}/${i + 1 < c.etapes.length ? i + 1 : "fin"}">${i + 1 < c.etapes.length ? "Passer à la suite" : "Bilan du chapitre"}</a>
   </nav>`;
-  ({ lecon: etapeLecon, qcm: etapeQcm, predire: etapePredire, ordre: etapeOrdre, code: etapeCode, tri: etapeTri, quiz: etapeQuiz, atelier: etapeAtelier })[e.t]($(".etape"), c, i, e);
+  ({ lecon: etapeLecon, qcm: etapeQcm, predire: etapePredire, ordre: etapeOrdre, code: etapeCode, tri: etapeTri, quiz: etapeQuiz, atelier: etapeAtelier, neurone: etapeNeurone })[e.t]($(".etape"), c, i, e);
 }
 
 const suivant = (c, i) => `#/c/${c.id}/${i + 1 < c.etapes.length ? i + 1 : "fin"}`;
@@ -480,7 +487,7 @@ function etapeTri(z, c, i, e) {
 function etapeQuiz(z, c, i, e) {
   let n = 0, erreurs = 0; const N = e.questions.length;
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}${e.widget ? `<div class="widget"></div>` : ""}<div class="quiz-q"></div>`;
-  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur })[e.widget]($(".widget", z)) : null;
+  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil })[e.widget]($(".widget", z), e) : null;
   const zq = $(".quiz-q", z);
   const poser = () => {
     const q = e.questions[n]; let rate = false, fait = false;
@@ -686,17 +693,17 @@ function etapeAtelier(z, c, i, e) {
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}<div class="atelier-z"></div>`;
   const za = $(".atelier-z", z), fr = v => String(Math.round(v * 100) / 100).replace(".", ",");
   const poser = () => {
-    const o = e.objectifs[n], N = o.entrees.length, w = o.poids.slice(); let b = o.biais ? o.biais.val : 0; const seuil = o.seuil || 0;
+    const o = e.objectifs[n], N = o.entrees.length, w = o.poids.slice(); let b = o.biais ? o.biais.val : 0; let seuil = o.seuilVar ? o.seuilVar.val : o.seuil || 0;
     const cas = Array.from({ length: 1 << N }, (_, k) => o.entrees.map((_, j) => (k >> (N - 1 - j)) & 1)).reverse();
     const curseur = (id, lib, val, mn, mx, pas) => `<div class="neu-ligne"><label for="${id}">${lib}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${pas}" value="${val}"><output for="${id}">${fr(val)}</output></div>`;
     za.innerHTML = `${e.objectifs.length > 1 ? `<p class="quiz-n">Objectif ${n + 1} sur ${e.objectifs.length}</p>` : ""}<p class="quiz-txt">${h(o.consigne)}</p>
-      <div class="neurone"><div class="neu-cmd">${o.entrees.map((nom, j) => curseur("neu-w" + j, `Poids w<sub>${j + 1}</sub> (${h(nom)})`, w[j], o.min, o.max, o.pas)).join("")}${o.biais ? curseur("neu-b", "Biais b", b, o.biais.min, o.biais.max, o.biais.pas) : ""}
-        <p class="neu-regle">s = ${o.entrees.map((_, j) => `w<sub>${j + 1}</sub> x<sub>${j + 1}</sub>`).join(" + ")}${o.biais ? " + b" : ""}, et la sortie vaut 1 si s &gt; ${fr(seuil)}.</p></div>
+      <div class="neurone"><div class="neu-cmd">${o.entrees.map((nom, j) => curseur("neu-w" + j, `Poids w<sub>${j + 1}</sub> (${h(nom)})`, w[j], o.min, o.max, o.pas)).join("")}${o.seuilVar ? curseur("neu-s", "Seuil", seuil, o.seuilVar.min, o.seuilVar.max, o.seuilVar.pas) : ""}${o.biais ? curseur("neu-b", "Biais b", b, o.biais.min, o.biais.max, o.biais.pas) : ""}
+        <p class="neu-regle">s = ${o.entrees.map((_, j) => `w<sub>${j + 1}</sub> x<sub>${j + 1}</sub>`).join(" + ")}${o.biais ? " + b" : ""}, et la sortie vaut 1 si s &gt; <span class="neu-seuil">${fr(seuil)}</span>.</p></div>
         <table class="donnees neu-table"><thead><tr>${o.entrees.map((nom, j) => `<th>x<sub>${j + 1}</sub><span>${h(nom)}</span></th>`).join("")}<th>Somme s</th><th>Sortie</th></tr></thead><tbody></tbody></table></div>
       <div class="actions"><button class="btn" id="ok">Vérifier</button></div><div class="retour-qcm" aria-live="polite"></div>`;
     const calc = x => { const s = x.reduce((a, v, j) => a + v * w[j], b); return { s, y: s > seuil ? 1 : 0 }; };
     const table = (fautes) => { $("tbody", za).innerHTML = cas.map((x, k) => { const r = calc(x); return `<tr class="${fautes && fautes.includes(k) ? "faux" : ""}">${x.map(v => `<td>${v}</td>`).join("")}<td>${fr(r.s)}</td><td><strong>${r.y}</strong>${fautes && fautes.includes(k) ? ` <span class="sr">(ne convient pas)</span>` : ""}</td></tr>`; }).join(""); };
-    za.oninput = ev => { const t = ev.target; if (t.type !== "range") return; if (t.id === "neu-b") b = +t.value; else w[+t.id.slice(5)] = +t.value; t.nextElementSibling.textContent = fr(+t.value); $(".retour-qcm", za).textContent = ""; table(); };
+    za.oninput = ev => { const t = ev.target; if (t.type !== "range") return; if (t.id === "neu-b") b = +t.value; else if (t.id === "neu-s") { seuil = +t.value; $(".neu-seuil", za).textContent = fr(seuil); } else w[+t.id.slice(5)] = +t.value; t.nextElementSibling.textContent = fr(+t.value); $(".retour-qcm", za).textContent = ""; table(); };
     $("#ok", za).onclick = () => {
       const fautes = cas.map((x, k) => calc(x).y === (CIBLES[o.cible](x) ? 1 : 0) ? -1 : k).filter(k => k >= 0);
       if (fautes.length) { rates++; table(fautes); $(".retour-qcm", za).textContent = `${fautes.length} ligne${fautes.length > 1 ? "s ne correspondent" : " ne correspond"} pas au comportement voulu : ${fautes.length > 1 ? "elles sont signalées" : "elle est signalée"} dans le tableau.`; return; }
@@ -709,6 +716,132 @@ function etapeAtelier(z, c, i, e) {
     table();
   };
   poser();
+}
+
+/* ---------- Outils du programme 2027 : arbre de décision, seuil et tableau d'erreurs, neurone à deux descripteurs ----------
+   Données communes (définies dans contenu.js) : { descripteurs: [nom, nom], unites: [..], etiquettes: [positive, negative],
+   entrainement: [[x, y, 0 | 1], …], test: [[x, y, 0 | 1], …] }, où 0 désigne l'étiquette « positive » (ici, indésirable). */
+const fr1 = v => String(Math.round(v * 100) / 100).replace(".", ",");
+function repere(D, opts = {}) {
+  const W = 340, H = 330, ML = 34, MB = 30, MT = 10, MR = 10, M = opts.max || 10;
+  const X = x => ML + x / M * (W - ML - MR), Y = y => H - MB - y / M * (H - MT - MB);
+  let s = "";
+  for (let g = 0; g <= M; g++) s += `<line class="grille" x1="${X(g)}" y1="${Y(0)}" x2="${X(g)}" y2="${Y(M)}"/><line class="grille" x1="${X(0)}" y1="${Y(g)}" x2="${X(M)}" y2="${Y(g)}"/>` + (g % 2 === 0 ? `<text class="gradu" x="${X(g)}" y="${Y(0) + 14}" text-anchor="middle">${g}</text><text class="gradu" x="${X(0) - 6}" y="${Y(g) + 4}" text-anchor="end">${g}</text>` : "");
+  s += `<line class="axe" x1="${X(0)}" y1="${Y(0)}" x2="${X(M)}" y2="${Y(0)}"/><line class="axe" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(M)}"/>`;
+  const points = (pts, test, fautes = []) => pts.map((p, k) => {
+    const cls = `${p[2] === 0 ? "pos" : "neg"}${test ? " test" : ""}${fautes.includes(k) ? " faute" : ""}`;
+    return p[2] === 0 ? `<circle class="${cls}" cx="${X(p[0])}" cy="${Y(p[1])}" r="6"/>` : `<rect class="${cls}" x="${X(p[0]) - 5.5}" y="${Y(p[1]) - 5.5}" width="11" height="11"/>`;
+  }).join("");
+  return { W, H, X, Y, M, fond: s, points, axes: `<text class="gradu" x="${X(M)}" y="${H - 3}" text-anchor="end">${h(D.descripteurs[0])}</text><text class="gradu" x="${X(0) + 4}" y="${Y(M) + 4}">${h(D.descripteurs[1])}</text>` };
+}
+const legendeDonnees = (D, test) => `<p class="knn-legende"><span class="l-pos">${h(D.etiquettes[0])}</span><span class="l-neg">${h(D.etiquettes[1])}</span>${test ? `<span class="l-test">nouveau message (test)</span>` : ""}</p>`;
+
+/* Arbre de décision à un ou deux niveaux. Chaque feuille prend l'étiquette majoritaire de ses exemples
+   (en cas d'égalité ou de feuille vide : l'étiquette « négative », ici légitime). */
+function widgetArbre(z, e) {
+  const o = e.arbre, D = o.donnees, R = repere(D), Nd = D.descripteurs;
+  const t = { d: o.depart ? o.depart[0] : 0, s: o.depart ? o.depart[1] : 5 }, sous = { non: null, oui: null };
+  let voirTest = false;
+  const choixTest = (id, v) => `<select id="${id}-d" aria-label="Descripteur testé">${Nd.map((n, k) => `<option value="${k}" ${v.d === k ? "selected" : ""}>${h(n)}</option>`).join("")}</select><span>≥</span><select id="${id}-s" aria-label="Seuil">${Array.from({ length: R.M }, (_, k) => k + 1).map(k => `<option ${v.s === k ? "selected" : ""}>${k}</option>`).join("")}</select>`;
+  z.innerHTML = `<div class="knn arbre">
+    <svg viewBox="0 0 ${R.W} ${R.H}" role="img" aria-label="Repère : ${h(Nd[0])} en abscisse, ${h(Nd[1])} en ordonnée, avec les exemples et les zones de décision"></svg>
+    <div class="knn-cmd">
+      ${legendeDonnees(D, o.test)}
+      <div class="knn-ligne"><strong>Premier test :</strong>${choixTest("t0", t)}</div>
+      ${o.niveaux > 1 ? ["non", "oui"].map(b => `<div class="knn-ligne sous"><label class="knn-coche"><input type="checkbox" id="c-${b}"> Ajouter un test dans la branche « ${b} »</label><span class="sous-test" id="z-${b}" hidden>${choixTest("t-" + b, { d: 0, s: 2 })}</span></div>`).join("") : ""}
+      ${o.test ? `<label class="knn-coche"><input type="checkbox" id="c-test"> Essayer l'arbre sur les ${D.test.length} nouveaux messages</label>` : ""}
+      <div class="arbre-res" aria-live="polite"></div>
+    </div></div>`;
+  const lire = id => ({ d: +$(`#${id}-d`, z).value, s: +$(`#${id}-s`, z).value });
+  const feuilles = () => {   // liste des feuilles : { chemin, filtre }
+    const f = [], vrai = p => p[t.d] >= t.s;
+    ["non", "oui"].forEach(b => {
+      const base = b === "oui" ? vrai : p => !vrai(p), nomB = `${Nd[t.d]} ${b === "oui" ? "≥" : "<"} ${t.s}`;
+      const st = sous[b];
+      if (!st) f.push({ chemin: nomB, garde: base });
+      else ["non", "oui"].forEach(b2 => f.push({ chemin: `${nomB}, puis ${Nd[st.d]} ${b2 === "oui" ? "≥" : "<"} ${st.s}`, garde: p => base(p) && (b2 === "oui" ? p[st.d] >= st.s : p[st.d] < st.s) }));
+    });
+    return f.map(x => { const ex = D.entrainement.filter(x.garde), np = ex.filter(p => p[2] === 0).length, nn = ex.length - np; return { ...x, np, nn, dec: np > nn ? 0 : 1 }; });
+  };
+  const decider = (F, p) => F.find(x => x.garde(p)).dec;
+  const dessiner = () => {
+    const F = feuilles(), err = F.reduce((a, x) => a + (x.dec === 0 ? x.nn : x.np), 0);
+    // zones : on colorie chaque case unité par la décision de sa feuille
+    let zones = "";
+    for (let a = 0; a < R.M; a++) for (let b = 0; b < R.M; b++) { const d = decider(F, [a + .5, b + .5]); if (d === 0) zones += `<rect class="zone-pos" x="${R.X(a)}" y="${R.Y(b + 1)}" width="${R.X(1) - R.X(0)}" height="${R.Y(0) - R.Y(1)}"/>`; }
+    const ligne = (st, lim) => st.d === 0 ? `<line class="frontiere" x1="${R.X(st.s - .5)}" y1="${R.Y(lim ? lim[2] : 0)}" x2="${R.X(st.s - .5)}" y2="${R.Y(lim ? lim[3] : R.M)}"/>` : `<line class="frontiere" x1="${R.X(lim ? lim[0] : 0)}" y1="${R.Y(st.s - .5)}" x2="${R.X(lim ? lim[1] : R.M)}" y2="${R.Y(st.s - .5)}"/>`;
+    const zoneB = b => { const c = t.s - .5; return t.d === 0 ? (b === "oui" ? [c, R.M, 0, R.M] : [0, c, 0, R.M]) : (b === "oui" ? [0, R.M, c, R.M] : [0, R.M, 0, c]); };
+    let traits = ligne(t); ["non", "oui"].forEach(b => { if (sous[b]) traits += ligne(sous[b], zoneB(b)); });
+    let fautesTest = [], errT = 0, fp = 0, fn = 0;
+    if (voirTest) D.test.forEach((p, k) => { const d = decider(F, p); if (d !== p[2]) { fautesTest.push(k); errT++; if (d === 0) fp++; else fn++; } });
+    $("svg", z).innerHTML = zones + R.fond + traits + R.axes + R.points(D.entrainement, false) + (voirTest ? R.points(D.test, true, fautesTest) : "");
+    $(".arbre-res", z).innerHTML = `<table class="donnees arbre-t"><thead><tr><th>Branche</th><th>${h(D.etiquettes[0])}s</th><th>${h(D.etiquettes[1])}s</th><th>Décision</th><th>Erreurs</th></tr></thead><tbody>${F.map(x => `<tr><td>${h(x.chemin)}</td><td>${x.np}</td><td>${x.nn}</td><td>${h(D.etiquettes[x.dec])}</td><td>${x.dec === 0 ? x.nn : x.np}</td></tr>`).join("")}</tbody></table>
+      <p><strong>${err} erreur${err > 1 ? "s" : ""}</strong> sur les ${D.entrainement.length} exemples d'entraînement.${voirTest ? `<br><strong>${errT} erreur${errT > 1 ? "s" : ""}</strong> sur les ${D.test.length} nouveaux messages (entourés en rouge s'ils sont mal classés).` : ""}</p>`;
+  };
+  z.addEventListener("change", ev => {
+    const id = ev.target.id;
+    if (id.startsWith("t0")) Object.assign(t, lire("t0"));
+    else if (id.startsWith("t-")) { const b = id.split("-")[1]; sous[b] = lire("t-" + b); }
+    else if (id.startsWith("c-") && id !== "c-test") { const b = id.slice(2); $(`#z-${b}`, z).hidden = !ev.target.checked; sous[b] = ev.target.checked ? lire("t-" + b) : null; }
+    else if (id === "c-test") voirTest = ev.target.checked;
+    dessiner();
+  });
+  dessiner();
+  return { reveler: () => {} };
+}
+
+/* Seuil de décision et tableau d'erreurs : chaque message a un score ; il est classé « positif » si son score dépasse le seuil. */
+function widgetSeuil(z, e) {
+  const o = e.seuil, L = o.etiquettes; let s = o.depart;
+  z.innerHTML = `<div class="seuil-w">
+    <div class="neu-ligne"><label for="sw">Seuil</label><input type="range" id="sw" min="${o.min}" max="${o.max}" step="1" value="${s}"><output for="sw">${s}</output></div>
+    <p class="muet">Un message est classé ${h(L[0])} si son score est strictement supérieur au seuil.</p>
+    <div class="seuil-axe" aria-hidden="true"></div>
+    <div class="seuil-res" aria-live="polite"></div></div>`;
+  const dessiner = () => {
+    const pos = o.scores.filter(x => x[1] === 0), neg = o.scores.filter(x => x[1] === 1);
+    const vp = pos.filter(x => x[0] > s).length, fn = pos.length - vp, fp = neg.filter(x => x[0] > s).length, vn = neg.length - fp;
+    const pc = v => (100 * (v - o.min) / (o.max - o.min));
+    $(".seuil-axe", z).innerHTML = `<span class="seuil-trait" style="left:${pc(s + .5)}%"></span>` + o.scores.map((x, k) => { const meme = o.scores.slice(0, k).filter(y => y[0] === x[0]).length; return `<i class="${x[1] === 0 ? "pos" : "neg"}${(x[1] === 0) !== (x[0] > s) ? " faute" : ""}" style="left:${pc(x[0])}%;bottom:${.3 + meme * 1.05}rem"></i>`; }).join("") + `<span class="seuil-min">${o.min}</span><span class="seuil-max">${o.max}</span>`;
+    $(".seuil-res", z).innerHTML = `<table class="donnees matrice"><thead><tr><th></th><th>Classé ${h(L[0])}</th><th>Classé ${h(L[1])}</th></tr></thead><tbody>
+      <tr><th>Vraiment ${h(L[0])}</th><td>${vp}</td><td class="err">${fn}<span>faux négatif${fn > 1 ? "s" : ""}</span></td></tr>
+      <tr><th>Vraiment ${h(L[1])}</th><td class="err">${fp}<span>faux positif${fp > 1 ? "s" : ""}</span></td><td>${vn}</td></tr></tbody></table>
+      <p>${fp + fn} erreur${fp + fn > 1 ? "s" : ""} sur ${o.scores.length} messages.</p>`;
+  };
+  $("#sw", z).oninput = ev => { s = +ev.target.value; ev.target.nextElementSibling.textContent = s; dessiner(); };
+  dessiner();
+  return { reveler: () => {} };
+}
+
+/* Étape « neurone » : régler deux poids et un seuil pour classer des exemples à deux descripteurs. */
+function etapeNeurone(z, c, i, e) {
+  const D = e.donnees, R = repere(D), w = e.w.slice(); let seuil = e.seuil, rates = 0, fini = false;
+  const curseur = (id, lib, val, mn, mx, pas) => `<div class="neu-ligne"><label for="${id}">${lib}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${pas}" value="${val}"><output for="${id}">${fr1(val)}</output></div>`;
+  z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}<p class="quiz-txt">${h(e.consigne)}</p>
+    <div class="knn neurone2d"><svg viewBox="0 0 ${R.W} ${R.H}" role="img" aria-label="Repère : ${h(D.descripteurs[0])} en abscisse, ${h(D.descripteurs[1])} en ordonnée ; la zone colorée correspond à la sortie 1"></svg>
+    <div class="knn-cmd">${legendeDonnees(D, false)}
+      ${curseur("n-w0", `Poids w<sub>1</sub> (${h(D.descripteurs[0])})`, w[0], e.min, e.max, e.pas)}${curseur("n-w1", `Poids w<sub>2</sub> (${h(D.descripteurs[1])})`, w[1], e.min, e.max, e.pas)}${curseur("n-s", "Seuil", seuil, e.smin, e.smax, e.spas)}
+      <p class="neu-regle">s = w<sub>1</sub> × ${h(D.descripteurs[0])} + w<sub>2</sub> × ${h(D.descripteurs[1])} ; sortie 1 (${h(D.etiquettes[0])}) si s &gt; seuil, sortie 0 (${h(D.etiquettes[1])}) sinon.</p>
+      <div class="knn-res" aria-live="polite"></div></div></div>
+    <div class="actions"><button class="btn" id="ok">Valider ce réglage</button></div><div class="retour-qcm" aria-live="polite"></div>`;
+  const somme = p => w[0] * p[0] + w[1] * p[1];
+  const dessiner = () => {
+    const fautes = D.entrainement.map((p, k) => ((somme(p) > seuil ? 0 : 1) !== p[2] ? k : -1)).filter(k => k >= 0);
+    let zones = "";
+    for (let a = 0; a < R.M * 2; a++) for (let b = 0; b < R.M * 2; b++) if (w[0] * (a + .5) / 2 + w[1] * (b + .5) / 2 > seuil) zones += `<rect class="zone-pos" x="${R.X(a / 2)}" y="${R.Y((b + 1) / 2)}" width="${(R.X(1) - R.X(0)) / 2 + .3}" height="${(R.Y(0) - R.Y(1)) / 2 + .3}"/>`;
+    $("svg", z).innerHTML = zones + R.fond + R.axes + R.points(D.entrainement, false, fautes);
+    $(".knn-res", z).innerHTML = `<strong>${fautes.length} erreur${fautes.length > 1 ? "s" : ""}</strong> sur ${D.entrainement.length} exemples.` + (fautes.length ? `<br>Mal classés : ${fautes.slice(0, 4).map(k => { const p = D.entrainement[k]; return `(${p[0]} ; ${p[1]}), s = ${fr1(somme(p))}`; }).join(" ; ")}${fautes.length > 4 ? "…" : ""}` : "");
+    return fautes.length;
+  };
+  z.addEventListener("input", ev => { const t = ev.target; if (t.type !== "range" || fini) return; if (t.id === "n-s") seuil = +t.value; else w[+t.id.slice(3)] = +t.value; t.nextElementSibling.textContent = fr1(+t.value); $(".retour-qcm", z).textContent = ""; dessiner(); });
+  $("#ok", z).onclick = () => {
+    if (fini) return;
+    const n = dessiner();
+    if (n > e.maxErreurs) { rates++; $(".retour-qcm", z).textContent = `Encore ${n} erreur${n > 1 ? "s" : ""} : il en faut au plus ${e.maxErreurs}. Les exemples mal classés sont entourés en rouge.`; return; }
+    fini = true; $$("input", z).forEach(x => x.disabled = true); $("#ok", z).disabled = true; $(".retour-qcm", z).textContent = "";
+    bandeauSucces(z, c, i, rates === 0 ? 3 : rates <= 2 ? 2 : 1, e.expl);
+  };
+  dessiner();
 }
 
 function vueFin(c, parc) {

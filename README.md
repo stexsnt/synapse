@@ -7,6 +7,24 @@ aucune donnée transmise. Le moteur est celui du site Mue (stexsnt/python-lycee)
 
 Les évaluations du livret et leurs corrigés ne sont volontairement pas publiés sur le site.
 
+## Version pilote du programme 2027 (dossier `2027/`)
+
+Le Conseil supérieur des programmes a publié le 11 décembre 2026 un projet de programme de SNT organisé en cinq
+questions autour du parcours des données. Le dossier `2027/` en est une version pilote, en ligne à l'adresse
+https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
+
+- Seule la question 3 est rédigée (chapitres 3.1 à 3.4) : règles écrites et paramètres ajustés, arbre de décision,
+  neurone (somme pondérée et seuil), tableau d'erreurs et biais. Les autres questions sont annoncées.
+- `2027/js/contenu.js` et `2027/js/lexique.js` contiennent le contenu ; le moteur (`js/app.js`, `js/moteur.js`,
+  `js/bilan.js`, `css/style.css`) est celui du site principal, réglé par la constante `SYNAPSE_CONF`.
+- La progression est enregistrée sous une clé distincte (`synapse.2027`) : elle ne se mélange pas à celle du site principal.
+- Vocabulaire imposé par le projet : un système d'IA traite des données et produit des sorties ; on ne dit pas qu'il
+  « apprend » ou « comprend », mais que ses paramètres sont ajustés.
+- Nouveaux outils, disponibles pour les deux versions : widget `arbre` (arbre de décision à un ou deux niveaux, avec
+  données de test), widget `seuil` (seuil de décision et tableau d'erreurs), étape `neurone` (deux poids et un seuil
+  pour classer des exemples à deux descripteurs), seuil réglable dans les ateliers (`seuilVar`).
+- Vérification : `cd tests && node verifier.js ../2027` (lancée aussi par la publication automatique).
+
 ## Lexique et fiches de révision
 
 `js/lexique.js` contient les termes du cours (terme, définition, chapitre). La page Lexique les affiche avec

@@ -1,8 +1,11 @@
 // Vérifie que chaque solution passe ses tests, que les départs ne les passent pas,
 // et que les sorties attendues (predire / ordre) sont exactes.
 const fs = require("fs"), path = require("path");
-const src = f => fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8");
-const { PARCOURS, DEFIS, PY_HARNESS, memesSorties } = new Function(src("contenu.js") + src("moteur.js") + "; return {PARCOURS, DEFIS, PY_HARNESS, memesSorties};")();
+// Usage : node verifier.js            (site principal)
+//         node verifier.js ../2027    (version pilote : son contenu, avec le moteur du site principal)
+const CONTENU = process.argv[2] ? path.resolve(process.argv[2], "js") : path.join(__dirname, "..", "js");
+const src = (f, dossier = path.join(__dirname, "..", "js")) => fs.readFileSync(path.join(dossier, f), "utf8");
+const { PARCOURS, DEFIS, PY_HARNESS, memesSorties } = new Function(src("contenu.js", CONTENU) + src("moteur.js") + "; return {PARCOURS, DEFIS, PY_HARNESS, memesSorties};")();
 
 // Les numéros d'étape doivent être uniques dans un chapitre (voir « numero » dans bilan.js).
 for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) {
@@ -51,11 +54,19 @@ for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) {
         for (const o of e.objectifs) {
           const N = o.entrees.length, vals = []; for (let v = o.min; v <= o.max + 1e-9; v += o.pas) vals.push(v);
           const bs = []; if (o.biais) for (let v = o.biais.min; v <= o.biais.max + 1e-9; v += o.biais.pas) bs.push(v); else bs.push(0);
+          const ss = []; if (o.seuilVar) for (let v = o.seuilVar.min; v <= o.seuilVar.max + 1e-9; v += o.seuilVar.pas) ss.push(v); else ss.push(o.seuil || 0);
           const cas = Array.from({ length: 1 << N }, (_, k) => o.entrees.map((_, j) => (k >> j) & 1));
-          const ok = (w, b) => cas.every(x => (x.reduce((a, v, j) => a + v * w[j], b) > (o.seuil || 0) ? 1 : 0) === (CIBLES[o.cible](x) ? 1 : 0));
-          let trouve = false; const rec = w => { if (trouve) return; if (w.length === N) { if (bs.some(b => ok(w, b))) trouve = true; return; } for (const v of vals) rec([...w, v]); }; rec([]);
-          if (!trouve || ok(o.poids, o.biais ? o.biais.val : 0)) { ko++; console.log("ECHEC atelier (sans solution ou déjà résolu) :", nom); }
+          const ok = (w, b, se) => cas.every(x => (x.reduce((a, v, j) => a + v * w[j], b) > se ? 1 : 0) === (CIBLES[o.cible](x) ? 1 : 0));
+          let trouve = false; const rec = w => { if (trouve) return; if (w.length === N) { if (bs.some(b => ss.some(se => ok(w, b, se)))) trouve = true; return; } for (const v of vals) rec([...w, v]); }; rec([]);
+          if (!trouve || ok(o.poids, o.biais ? o.biais.val : 0, o.seuilVar ? o.seuilVar.val : o.seuil || 0)) { ko++; console.log("ECHEC atelier (sans solution ou déjà résolu) :", nom); }
         }
+      } else if (e.t === "neurone") {
+        // Un réglage accessible aux curseurs doit atteindre l'objectif, et le réglage de départ ne doit pas l'atteindre.
+        const pas = (a, b, p) => { const v = []; for (let x = a; x <= b + 1e-9; x += p) v.push(x); return v; };
+        const errs = (w1, w2, se) => e.donnees.entrainement.filter(p => ((w1 * p[0] + w2 * p[1] > se) ? 0 : 1) !== p[2]).length;
+        const W = pas(e.min, e.max, e.pas), S = pas(e.smin, e.smax, e.spas);
+        const possible = W.some(a => W.some(b => S.some(se => errs(a, b, se) <= e.maxErreurs)));
+        if (!possible || errs(e.w[0], e.w[1], e.seuil) <= e.maxErreurs) { ko++; console.log("ECHEC neurone (sans solution ou déjà résolu) :", nom); }
       } else if (e.t === "tri") {
         if (e.items.some(x => !(x.cat >= 0 && x.cat < e.categories.length))) { ko++; console.log("ECHEC tri :", nom); }
       } else if (e.t === "quiz") {

@@ -8,7 +8,7 @@
    Le CDN ne sert que de dernier secours. */
 const PYODIDE_SOURCES = typeof location === "undefined" ? [] : [...new Set([
   (typeof window !== "undefined" && window.MUE_PYODIDE) || new URL("/pyodide/", location.href).href,
-  new URL("pyodide/", location.href).href,
+  new URL(((typeof window !== "undefined" && window.SITE_RACINE) || "") + "pyodide/", location.href).href,
   "https://cdn.jsdelivr.net/npm/pyodide@314.0.7/",
 ])];
 const DELAI_MAX = 8000;
