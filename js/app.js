@@ -336,7 +336,7 @@ function vueAccueil() {
   <section class="hero">
     <div class="hero-texte">
       <h1>${h(CONF.accroche)}</h1>
-      <p>${h(CONF.presentation)}</p>${CONF.bandeau ? `<p class="bandeau-pilote">${CONF.bandeau}</p>` : ""}
+      <p>${h(CONF.presentation)}</p>${CONF.bandeau ? `<p class="bandeau-pilote">${CONF.bandeau}</p>` : ""}${CONF.liens ? `<p class="hero-liens">${CONF.liens}</p>` : ""}
       <a class="btn gros" href="${lien}">${!suite ? "Voir mon profil" : commence ? `Reprendre le chapitre ${suite.num}` : "Commencer le premier chapitre"}</a>
     </div>
     <div class="hero-reseau">${reseau()}<p class="muet">Chaque neurone est un chapitre. Il s'allume quand le chapitre est terminé.</p></div>

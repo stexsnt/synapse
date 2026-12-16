@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprendre le numérique et l'IA : le nouvel enseignement de SNT en seconde</title>
+<meta name="description" content="Présentation aux élèves de seconde et à leurs familles du nouvel enseignement de SNT, centré sur les données et l'intelligence artificielle, à partir de la rentrée 2027.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 9L25 9M7 9L16 25M25 9L16 25' stroke='%231E2140' stroke-width='2.5'/%3E%3Ccircle cx='7' cy='9' r='5' fill='%234338CA'/%3E%3Ccircle cx='25' cy='9' r='5' fill='%230E7C86'/%3E%3Ccircle cx='16' cy='25' r='5' fill='%23F25F5C'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Sora"; font-weight: 700; font-display: swap; src: url("../polices/sora-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 800; font-display: swap; src: url("../polices/sora-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("../polices/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url("../polices/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("../polices/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("../polices/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --fond: #F5F4FB; --carte: #FFFFFF; --lilas: #E9E6F7; --trait: #D8D5EC;
+  --encre: #1E2140; --encre2: #565B80; --sarcelle: #0E7C86; --sarcelle-pale: #DCF2F3;
+  --corail: #F25F5C; --corail-fonce: #B23A37; --indigo: #4338CA;
+  --titre: "Sora", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* ---------- La scène : un canevas 1920 × 1080 mis à l'échelle de la fenêtre ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--encre); }
+body { display: flex; flex-direction: column; overflow: hidden; color: var(--encre); font-family: var(--texte); }
+#scene { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--fond); }
+#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#deck > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; padding: 112px 150px 96px;
+  display: flex; flex-direction: column; justify-content: center; background: var(--fond);
+  opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; }
+#deck > section.on { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+#deck h1, #deck h2, #deck h3, #deck p, #deck ul, #deck ol { margin: 0; }
+#deck a { color: var(--indigo); }
+
+/* ---------- Typographie ---------- */
+h1 { font: 800 118px/1.02 var(--titre); letter-spacing: -3.5px; max-width: 15ch; }
+h2 { font: 800 72px/1.08 var(--titre); letter-spacing: -2px; max-width: 22ch; }
+h3 { font: 700 34px/1.2 var(--titre); letter-spacing: -.4px; }
+p, li { font-size: 33px; line-height: 1.42; }
+.lede { font-size: 40px; line-height: 1.35; color: var(--encre2); max-width: 34ch; }
+.petit, .petit li { font-size: 26px; line-height: 1.45; color: var(--encre2); }
+.mono { font-family: var(--mono); }
+.liste { padding-left: 1.1em; display: grid; gap: 14px; }
+.liste li::marker { color: var(--sarcelle); }
+.question-num { font: 700 30px var(--titre); color: var(--sarcelle); margin-bottom: 18px; }
+strong { font-weight: 700; }
+
+/* ---------- Le fil des données ---------- */
+.fil { width: 100%; }
+.fil svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fil .ligne { stroke: var(--trait); stroke-width: 4; }
+.fil .ligne-faite { stroke: var(--sarcelle); stroke-width: 4; }
+.fil .noeud { fill: var(--fond); stroke: var(--encre2); stroke-width: 3; }
+.fil .noeud.fait { fill: var(--sarcelle); stroke: var(--sarcelle); }
+.fil .noeud.ici { fill: var(--corail); stroke: var(--corail); }
+.fil .num { font: 700 20px var(--titre); fill: var(--encre2); text-anchor: middle; }
+.fil .num.fait, .fil .num.ici { fill: #fff; }
+.fil .lib { font: 400 21px var(--texte); fill: var(--encre2); text-anchor: middle; }
+.fil .lib.ici { fill: var(--encre); font-weight: 700; }
+.fil .donnee { fill: var(--corail); }
+.haut { margin: -38px 0 52px; }
+
+/* ---------- Mises en page ---------- */
+.deux { display: grid; grid-template-columns: 1.15fr 1fr; gap: 90px; align-items: start; }
+.deux.egal { grid-template-columns: 1fr 1fr; }
+.pile { display: flex; flex-direction: column; gap: 30px; }
+.bas { margin-top: 72px; }
+#deck > section.q { justify-content: flex-start; }
+.panneau { background: var(--carte); border: 2px solid var(--trait); border-radius: 26px; padding: 40px 44px; display: flex; flex-direction: column; gap: 18px; }
+.panneau.lilas { background: var(--lilas); border-color: var(--lilas); }
+.panneau .titre-p { font: 700 24px var(--titre); color: var(--sarcelle); }
+.je-sais { border-left: 6px solid var(--corail); padding: 6px 0 6px 28px; font-size: 30px; }
+.chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
+.chiffre .n { font: 800 120px/1 var(--titre); letter-spacing: -4px; color: var(--encre); }
+.chiffre .n small { font-size: 56px; letter-spacing: -1px; }
+.chiffre p { margin-top: 18px; font-size: 30px; color: var(--encre2); }
+.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+.trois .verbe { font: 800 60px/1 var(--titre); letter-spacing: -1.5px; color: var(--sarcelle); margin-bottom: 18px; }
+.trois > div { border-top: 3px solid var(--encre); padding-top: 30px; }
+
+/* Journée d'un élève */
+.journee { display: grid; grid-template-columns: 150px 1fr 280px; row-gap: 0; }
+.journee > * { padding: 20px 0; border-bottom: 2px solid var(--trait); font-size: 31px; }
+.journee .h { font: 700 30px var(--titre); color: var(--encre2); }
+.journee .q { text-align: right; font-size: 24px; color: var(--sarcelle); font-weight: 700; }
+
+/* Les cinq questions, en colonne */
+.cinq { display: grid; gap: 0; counter-reset: q; }
+.cinq li { list-style: none; display: grid; grid-template-columns: 90px 1fr; align-items: baseline; padding: 22px 0; border-bottom: 2px solid var(--trait); font-size: 34px; }
+.cinq li span { font: 800 46px var(--titre); color: var(--sarcelle); }
+
+/* Comparaisons */
+.colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px solid var(--encre); }
+.colonnes > div { padding: 34px 44px 0 0; }
+.colonnes > div + div { padding-left: 44px; border-left: 2px solid var(--trait); }
+.colonnes h3 { margin-bottom: 22px; }
+.colonnes .oui h3 { color: var(--sarcelle); } .colonnes .non h3 { color: var(--corail-fonce); }
+
+/* Arbre de décision (question 3) */
+.arbre-mini { font-size: 27px; }
+.arbre-mini .t { display: inline-block; font-weight: 700; background: var(--carte); border: 2px solid var(--encre); border-radius: 12px; padding: 6px 16px; }
+.arbre-mini ul { list-style: none; margin: 12px 0 0 34px; padding-left: 26px; border-left: 3px solid var(--trait); display: grid; gap: 12px; }
+.arbre-mini .f { display: inline-block; padding: 4px 16px; border-radius: 99px; color: #fff; font-weight: 700; }
+.arbre-mini .f.i { background: var(--corail-fonce); } .arbre-mini .f.l { background: var(--sarcelle); }
+.arbre-mini .b { color: var(--encre2); margin-right: 10px; }
+
+/* Démonstration bigramme (question 4) */
+.bigramme .corpus { font-family: var(--mono); font-size: 22px; line-height: 1.6; color: var(--encre2); }
+.bigramme .sortie { font: 700 34px/1.4 var(--mono); min-height: 2.9em; color: var(--encre); }
+.bigramme .sortie .neuf { color: var(--corail-fonce); }
+.bigramme button, .bouton { font: 700 26px var(--titre); color: #fff; background: var(--sarcelle); border: 0; border-radius: 14px; padding: 16px 30px; cursor: pointer; align-self: flex-start; }
+.bigramme button:hover { background: #0B6870; }
+.bigramme button:focus-visible, nav button:focus-visible, nav a:focus-visible { outline: 3px solid var(--corail); outline-offset: 3px; }
+
+/* Bits (question 1) */
+.bits { font-family: var(--mono); font-size: 30px; line-height: 1.55; }
+.bits b { display: inline-block; min-width: 1.6em; font-family: var(--texte); font-size: 30px; color: var(--encre); }
+.bits span { color: var(--corail-fonce); letter-spacing: 2px; }
+
+/* Couverture et fin */
+#deck > #couverture { background: var(--encre); color: #F5F4FB; justify-content: space-between; padding-top: 120px; }
+#couverture h1 { color: #FFFFFF; max-width: 13ch; }
+#couverture .lede { color: #C9CBE6; }
+#couverture .fil .ligne { stroke: #3A3F6E; } #couverture .fil .noeud { fill: var(--encre); stroke: #8A8FC0; }
+#couverture .fil .num { fill: #C9CBE6; } #couverture .fil .lib { fill: #C9CBE6; }
+#couverture .fil .noeud.fait { fill: var(--sarcelle); stroke: var(--sarcelle); } #couverture .fil .num.fait { fill: #fff; }
+.qr { width: 300px; height: 300px; background: #fff; border-radius: 20px; padding: 18px; }
+.qr svg { width: 100%; height: 100%; }
+.contact { display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: end; }
+
+/* ---------- Notes et navigation ---------- */
+#notes { background: #ECEAF7; color: #3C4166; border-top: 1px solid var(--trait); padding: .8em clamp(18px, 6vw, 112px);
+  font: 400 clamp(14px, 1.25vw, 18px)/1.5 var(--texte); max-height: 26vh; overflow-y: auto; }
+#notes[hidden] { display: none; }
+#notes b { font-family: var(--titre); color: var(--encre); }
+nav { display: flex; align-items: center; gap: .9em; padding: .6em clamp(18px, 6vw, 112px); background: var(--encre); border-top: 1px solid #33376A;
+  font: 400 14px var(--texte); color: #C9CBE6; }
+nav button { font: inherit; font-weight: 700; color: #F5F4FB; background: transparent; border: 1px solid #4A4F84; border-radius: 99em; padding: .25em .9em; cursor: pointer; }
+nav button:hover { border-color: var(--corail); }
+nav button[aria-pressed="true"] { background: #F5F4FB; color: var(--encre); border-color: #F5F4FB; }
+nav .count { font-family: var(--mono); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+nav .accueil { color: #C9CBE6; text-decoration: none; white-space: nowrap; }
+nav .accueil:hover { color: #FFFFFF; }
+nav progress { flex: 1; height: 3px; accent-color: var(--corail); min-width: 40px; }
+nav button { white-space: nowrap; }
+@media (max-width: 760px) { nav .aide, nav progress { display: none; } nav { gap: .6em; padding: .55em 14px; } nav .long { display: none; } }
+
+/* ---------- Mode lecture : petits écrans ---------- */
+#deck.mobile { left: 0; top: 0; width: 100%; height: 100%; transform: none !important; }
+#deck.mobile > section { inset: 0; width: auto; height: auto; padding: 30px 22px 44px; overflow-x: hidden; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+#deck.mobile h1 { font-size: 42px; letter-spacing: -1px; }
+#deck.mobile h2 { font-size: 31px; letter-spacing: -.5px; }
+#deck.mobile h3 { font-size: 21px; }
+#deck.mobile p, #deck.mobile li, #deck.mobile .journee > *, #deck.mobile .cinq li { font-size: 17px; }
+#deck.mobile .lede { font-size: 20px; }
+#deck.mobile .petit, #deck.mobile .petit li { font-size: 15px; }
+#deck.mobile .question-num, #deck.mobile .panneau .titre-p { font-size: 15px; }
+#deck.mobile .haut { margin: 0 0 22px; }
+#deck.mobile .fil .lib { display: none; }
+#deck.mobile .deux, #deck.mobile .chiffres, #deck.mobile .trois, #deck.mobile .colonnes, #deck.mobile .contact { grid-template-columns: 1fr; gap: 22px; }
+#deck.mobile .colonnes > div, #deck.mobile .colonnes > div + div { padding: 18px 0 0; border-left: 0; }
+#deck.mobile .colonnes > div + div { border-top: 2px solid var(--trait); }
+#deck.mobile .pile { gap: 16px; }
+#deck.mobile .panneau { padding: 20px; border-radius: 16px; gap: 10px; }
+#deck.mobile .je-sais { font-size: 17px; padding-left: 16px; border-left-width: 4px; }
+#deck.mobile .chiffre .n { font-size: 54px; letter-spacing: -1.5px; } #deck.mobile .chiffre .n small { font-size: 28px; }
+#deck.mobile .chiffre p { font-size: 16px; margin-top: 6px; }
+#deck.mobile .trois .verbe { font-size: 30px; margin-bottom: 8px; } #deck.mobile .trois > div { padding-top: 14px; }
+#deck.mobile .journee { grid-template-columns: 62px 1fr; } #deck.mobile .journee .q { grid-column: 2; text-align: left; padding-top: 0; font-size: 14px; }
+#deck.mobile .journee .h { font-size: 16px; } #deck.mobile .journee > * { padding: 10px 0; }
+#deck.mobile .journee .t { border-bottom: 0; padding-bottom: 2px; } #deck.mobile .journee .h { border-bottom: 0; }
+#deck.mobile .cinq li { grid-template-columns: 40px 1fr; padding: 12px 0; } #deck.mobile .cinq li span { font-size: 24px; }
+#deck.mobile .arbre-mini, #deck.mobile .bits, #deck.mobile .bits b { font-size: 16px; }
+#deck.mobile .bigramme .corpus { font-size: 14px; } #deck.mobile .bigramme .sortie { font-size: 18px; }
+#deck.mobile .bigramme button, #deck.mobile .bouton { font-size: 16px; padding: 12px 18px; }
+#deck.mobile .qr { width: 200px; height: 200px; padding: 12px; }
+#deck.mobile .bas { margin-top: 24px; }
+#deck.mobile #couverture { gap: 26px; }
+@media (prefers-reduced-motion: reduce) { #deck > section { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="scene" aria-label="Diaporama">
+<div id="deck">
+
+<section id="couverture" data-note="Accueil. Le diaporama présente le nouvel enseignement de SNT, prévu pour la rentrée 2027. Il s'appuie sur le projet de programme publié par le Conseil supérieur des programmes le 11 décembre 2026 : le texte définitif peut encore changer. Le point qui parcourt le fil, en bas, représente une donnée : tout le programme suit son voyage.">
+  <div class="pile">
+    <h1>Comprendre le numérique et l'intelligence artificielle</h1>
+    <p class="lede">Le nouvel enseignement de SNT en seconde, à partir de la rentrée 2027. Présentation aux élèves et à leurs familles.</p>
+  </div>
+  <div class="fil" data-q="0" data-anime="1"></div>
+</section>
+
+<section data-note="Partir de leur quotidien. Chaque ligne correspond à un moment banal d'une journée de lycéen, et chacun repose sur des données et souvent sur un système d'IA. La colonne de droite indique la question du programme qui l'étudie. Le message : tout le monde s'en sert, peu de gens savent comment cela fonctionne.">
+  <h2>Une journée ordinaire, pleine de données</h2>
+  <div class="journee" style="margin-top: 56px">
+    <span class="h">7 h 02</span><span class="t">Le téléphone se déverrouille en reconnaissant un visage.</span><span class="q">Question 3</span>
+    <span class="h">7 h 30</span><span class="t">L'application de transports calcule le meilleur trajet.</span><span class="q">Question 2</span>
+    <span class="h">12 h 40</span><span class="t">Une photo publiée part vers un centre de données, à l'autre bout de l'Europe.</span><span class="q">Question 5</span>
+    <span class="h">17 h 15</span><span class="t">Un agent conversationnel aide à comprendre un exercice… ou le fait à la place.</span><span class="q">Question 4</span>
+    <span class="h">21 h 00</span><span class="t">Le fil de vidéos choisit la suivante, et enregistre combien de temps on la regarde.</span><span class="q">Questions 1 et 2</span>
+  </div>
+</section>
+
+<section data-note="Ce qui change concrètement. Les chiffres viennent de la lettre du ministre au Conseil supérieur des programmes (juillet 2026) : SNT passe à deux heures par semaine, dont une heure consacrée à l'IA, pour tous les élèves de seconde. Préciser que le programme est encore un projet et que le nom même de l'enseignement pourrait changer.">
+  <h2>Ce qui change à la rentrée 2027</h2>
+  <div class="chiffres" style="margin-top: 80px">
+    <div class="chiffre"><div class="n">2 h</div><p>de SNT par semaine, au lieu d'une heure et demie</p></div>
+    <div class="chiffre"><div class="n">1 h</div><p>consacrée à l'intelligence artificielle, au sein de ces deux heures</p></div>
+    <div class="chiffre"><div class="n">100<small> %</small></div><p>des élèves de seconde générale et technologique</p></div>
+  </div>
+  <p class="petit bas" style="margin-top: 110px">Le programme a été publié en projet le 11 décembre 2026. Le texte définitif, et peut-être le nom de l'enseignement, peuvent encore évoluer d'ici la rentrée.</p>
+</section>
+
+<section data-note="Les trois objectifs. Comprendre : comment marchent les outils, sans technicité inutile. Utiliser : avec discernement, en gardant son esprit critique. Mesurer : les enjeux pour soi et pour la société. Insister : il ne s'agit pas d'apprendre à se servir d'un logiciel précis, qui aura changé dans deux ans.">
+  <h2>Trois objectifs</h2>
+  <div class="trois" style="margin-top: 80px">
+    <div><p class="verbe">Comprendre</p><p>Comment un ordinateur code, traite, transmet et stocke les données, et comment un système d'IA produit ses réponses.</p></div>
+    <div><p class="verbe">Utiliser</p><p>Se servir des outils numériques et de l'IA avec discernement : pour réfléchir mieux, pas pour ne plus réfléchir.</p></div>
+    <div><p class="verbe">Mesurer</p><p>Les enjeux pour chacun et pour la société : vie privée, désinformation, environnement, indépendance des pays.</p></div>
+  </div>
+</section>
+
+<section data-note="Le fil rouge. Le programme est construit comme un voyage : on suit une donnée depuis sa création jusqu'à son stockage. Cinq questions, chacune avec ses notions, ses capacités et au moins une production d'élève. La suite du diaporama les présente une par une.">
+  <h2>Un fil rouge : suivre les données</h2>
+  <ol class="cinq" style="margin-top: 50px">
+    <li><span>1</span>Comment le monde devient-il données, et que révèlent-elles de nous ?</li>
+    <li><span>2</span>Comment une machine exécute-t-elle un traitement, et qui en fixe le but ?</li>
+    <li><span>3</span>Comment un système d'IA est-il construit à partir de données, et d'où viennent ses biais ?</li>
+    <li><span>4</span>Comment une IA générative produit-elle du texte, et peut-on lui faire confiance ?</li>
+    <li><span>5</span>Que faut-il pour traiter, transmettre et stocker les données, et à quel coût ?</li>
+  </ol>
+</section>
+
+<section class="q" data-note="Question 1. Un texte, une image, un son deviennent des suites de 0 et de 1. On apprend ce que contiennent un fichier et ses métadonnées (la date, le lieu d'une photo), à ranger et à trier des données en tableau, puis à reconnaître ses traces numériques et à exercer ses droits grâce au RGPD. L'exemple à droite : le mot « IA » codé en binaire.">
+  <div class="fil haut" data-q="1"></div>
+  <p class="question-num">Question 1</p>
+  <div class="deux">
+    <div class="pile">
+      <h2>Comment le monde devient-il données ?</h2>
+      <ul class="liste">
+        <li>Coder un texte, une image, un son en bits</li>
+        <li>Fichiers, formats, métadonnées</li>
+        <li>Trier et filtrer des données en tableau</li>
+        <li>Ses traces numériques, ses droits</li>
+      </ul>
+    </div>
+    <div class="pile">
+      <div class="panneau lilas"><p class="titre-p">Coder</p><p class="bits"><b>I</b><span>01001001</span><br><b>A</b><span>01000001</span></p><p class="petit">Deux lettres, seize bits : c'est ainsi qu'un ordinateur garde un texte.</p></div>
+      <p class="je-sais">Je sais exercer mes droits sur mes données, par les réglages d'une application ou par une demande écrite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="q" data-note="Question 2. Un ordinateur exécute des algorithmes. Les élèves lisent, exécutent et modifient de petits programmes Python ; on ne leur demande pas d'écrire seuls un programme complet. Puis on regarde qui fixe le but d'un traitement : une application de vidéos qui recommande des contenus pour vous faire rester le plus longtemps possible, c'est un choix d'entreprise, lié à son modèle économique.">
+  <div class="fil haut" data-q="2"></div>
+  <p class="question-num">Question 2</p>
+  <div class="deux">
+    <div class="pile">
+      <h2>Comment une machine traite-t-elle les données, et pour qui ?</h2>
+      <ul class="liste">
+        <li>Algorithmes et programmes Python : lire, prévoir, modifier</li>
+        <li>Les règles de la recommandation</li>
+        <li>Modèles économiques et économie de l'attention</li>
+      </ul>
+    </div>
+    <div class="pile">
+      <div class="panneau"><p class="titre-p">Une activité</p><p>Appliquer à la main une règle de recommandation à un tableau de goûts, puis comparer une règle qui favorise la diversité à une règle qui favorise le temps passé.</p></div>
+      <p class="je-sais">Je sais relier les choix de conception d'une application à la façon dont elle gagne de l'argent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="q" data-note="Question 3, le cœur du volet IA. On construit soi-même un petit système d'IA : un filtre de messagerie, à partir de messages étiquetés. On découvre qu'il se trompe sur des messages nouveaux, que toutes les erreurs n'ont pas le même coût, et que ses biais viennent des données. Point de vocabulaire important : le programme demande de ne pas dire qu'une IA « comprend » ou « apprend » ; on dit que ses paramètres sont ajustés à partir d'exemples.">
+  <div class="fil haut" data-q="3"></div>
+  <p class="question-num">Question 3</p>
+  <div class="deux">
+    <div class="pile">
+      <h2>Comment un système d'IA est-il construit ?</h2>
+      <ul class="liste">
+        <li>Des exemples étiquetés, des paramètres ajustés</li>
+        <li>Arbre de décision et neurone artificiel</li>
+        <li>Tester, compter ses erreurs, repérer ses biais</li>
+      </ul>
+    </div>
+    <div class="panneau">
+      <p class="titre-p">Un filtre construit en classe</p>
+      <div class="arbre-mini"><span class="t">Au moins 4 liens ?</span>
+        <ul><li><span class="b">oui</span><span class="t">Des mots en majuscules ?</span>
+              <ul><li><span class="b">oui</span><span class="f i">indésirable</span></li><li><span class="b">non</span><span class="f l">légitime</span></li></ul></li>
+            <li><span class="b">non</span><span class="f l">légitime</span></li></ul></div>
+      <p class="petit">Parfait sur ses exemples, il se trompe encore sur des messages jamais vus.</p>
+    </div>
+  </div>
+</section>
+
+<section class="q" data-note="Question 4. Faire la démonstration en direct : le modèle a seulement lu les cinq phrases du corpus ; à chaque mot, il tire au sort le suivant parmi ceux qu'il a déjà vus après lui. Cliquer plusieurs fois : le même départ donne des phrases différentes, parfois absurdes mais toujours plausibles. C'est le principe des agents conversationnels, en minuscule. On étudie aussi qui façonne leurs réponses (l'entreprise qui fournit le modèle, le site qui le met à disposition, l'utilisateur), et comment s'en servir pour apprendre sans se faire remplacer.">
+  <div class="fil haut" data-q="4"></div>
+  <p class="question-num">Question 4</p>
+  <div class="deux">
+    <div class="pile">
+      <h2>Comment une IA générative écrit-elle ?</h2>
+      <ul class="liste">
+        <li>Mot après mot, en tirant au sort parmi les suites probables</li>
+        <li>Plausible n'est pas vrai</li>
+        <li>Qui façonne la réponse : fournisseur, site, utilisateur</li>
+        <li>Penser avec l'IA, pas à sa place ; déclarer son usage</li>
+      </ul>
+    </div>
+    <div class="panneau bigramme">
+      <p class="titre-p">Un modèle minuscule, en direct</p>
+      <p class="corpus">le loup entre dans la forêt. le loup mange la galette. une fillette entre dans la maison. une fillette mange la soupe. le chasseur entre dans la forêt.</p>
+      <p class="sortie" aria-live="polite">le …</p>
+      <button type="button" class="ecrire">Faire écrire une phrase</button>
+      <p class="petit">En rouge, les phrases qui ne figurent pas dans le texte d'origine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="q" data-note="Question 5. Une donnée n'est pas « dans le nuage » : elle traverse des réseaux et dort dans des centres de données, en plusieurs copies. Où sont-elles, et quelle loi s'y applique ? Comment se protéger (sauvegarde, chiffrement, double authentification, repérer l'hameçonnage) ? Et quel est le coût pour l'environnement, IA comprise ? On distingue l'efficacité (faire la même chose en consommant moins) de la sobriété (consommer moins en tout).">
+  <div class="fil haut" data-q="5"></div>
+  <p class="question-num">Question 5</p>
+  <div class="deux">
+    <div class="pile">
+      <h2>Où vont les données, et à quel coût ?</h2>
+      <ul class="liste">
+        <li>Réseaux, serveurs, centres de données</li>
+        <li>Copies, droit applicable, souveraineté</li>
+        <li>Se protéger : sauvegarde, chiffrement, double authentification</li>
+        <li>Impacts environnementaux, efficacité et sobriété</li>
+      </ul>
+    </div>
+    <div class="pile">
+      <div class="panneau"><p class="titre-p">Une activité</p><p>Une photo est publiée sur un réseau social, puis supprimée. Combien de copies en ont été faites, et lesquelles existent encore ?</p></div>
+      <p class="je-sais">Je sais choisir la bonne protection face à une menace : sauvegarde, chiffrement ou double authentification.</p>
+    </div>
+  </div>
+</section>
+
+<section data-note="La façon de travailler. Beaucoup de manipulations, sur l'ordinateur et sans écran : on trie des cartes, on fait tourner un algorithme à la main, on construit un arbre de décision au crayon. Un peu de Python, au service de la compréhension : lire, exécuter, modifier, compléter. Des débats. Et à chaque question, au moins une production d'élève : un schéma, un tableau, une demande écrite, une déclaration d'usage.">
+  <h2>Comment on travaille</h2>
+  <div class="deux egal" style="margin-top: 64px">
+    <ul class="liste">
+      <li><strong>Manipuler</strong> sur des outils interactifs, pour voir un mécanisme fonctionner</li>
+      <li><strong>Débrancher</strong> : des activités sur papier, sans écran, quand elles éclairent mieux</li>
+      <li><strong>Programmer un peu</strong> en Python : lire, exécuter, modifier, compléter</li>
+    </ul>
+    <ul class="liste">
+      <li><strong>Débattre</strong> : compagnon IA, tuteur IA, sobriété numérique</li>
+      <li><strong>Produire</strong> : au moins une production par question, individuelle ou collective</li>
+      <li><strong>Relier</strong> aux mathématiques, à l'éducation aux médias et à l'enseignement moral et civique</li>
+    </ul>
+  </div>
+</section>
+
+<section data-note="Rassurer. Aucun prérequis au-delà du collège : la programmation par blocs et la pensée informatique du cycle 4 suffisent. Le programme demande explicitement de s'adresser à tous les élèves, filles comme garçons : les métiers du numérique et de l'IA sont encore très majoritairement masculins, et cet enseignement, suivi par tous, est une occasion de changer cela.">
+  <h2>Pas besoin d'être déjà fort en informatique</h2>
+  <div class="deux" style="margin-top: 64px">
+    <p class="lede">Il suffit de ce qu'on a fait au collège. Le programme s'adresse à tous les élèves, et cherche à intéresser autant les filles que les garçons.</p>
+    <div class="panneau lilas"><p class="titre-p">Ce qu'on ne demande pas</p><p>Écrire seul un programme complet, connaître par cœur un logiciel, avoir un ordinateur puissant à la maison.</p></div>
+  </div>
+</section>
+
+<section data-note="Les règles d'usage de l'IA en classe. Une conversation avec un agent peut être conservée par l'entreprise qui le fournit : on n'y met pas de données personnelles. L'IA est permise quand le professeur le dit, et son usage se déclare. Et surtout : pour repérer une erreur dans une réponse convaincante, il faut déjà savoir ; confier son travail à l'IA empêche justement d'apprendre.">
+  <h2>L'IA en classe : penser avec, pas à sa place</h2>
+  <div class="colonnes" style="margin-top: 60px">
+    <div class="oui"><h3>Elle aide à apprendre quand…</h3><ul class="liste"><li>elle explique autrement une notion, puis je refais seul</li><li>elle me pose des questions pour réviser</li><li>elle commente un travail que j'ai fait moi-même</li></ul></div>
+    <div class="non"><h3>Elle empêche d'apprendre quand…</h3><ul class="liste"><li>elle fait l'exercice et je recopie</li><li>je lui confie mes données personnelles</li><li>je ne vérifie rien de ce qu'elle affirme</li></ul></div>
+  </div>
+  <p class="petit bas">Un usage permis par le professeur se déclare : quel outil, pour quoi faire, ce qui a été gardé et vérifié.</p>
+</section>
+
+<section data-note="Le site Synapse 2027 accompagne le cours : leçons courtes, manipulations, exercices Python corrigés automatiquement, lexique et fiches de révision. Aucun compte, aucune donnée transmise : la progression reste dans le navigateur de l'élève. Il fonctionne sur téléphone. Les familles peuvent le parcourir avec leur enfant.">
+  <h2>Un site pour s'entraîner : Synapse 2027</h2>
+  <div class="deux" style="margin-top: 64px">
+    <ul class="liste">
+      <li>Des leçons courtes et des questions corrigées aussitôt</li>
+      <li>Des manipulations : arbre de décision, neurone, modèle de langage</li>
+      <li>Du Python qui s'exécute dans le navigateur</li>
+      <li>Un lexique et des fiches de révision</li>
+      <li><strong>Sans compte, sans donnée transmise</strong>, sur ordinateur comme sur téléphone</li>
+    </ul>
+    <div class="pile" style="align-items: flex-start">
+      <div class="qr" data-qr="https://stexsnt.github.io/synapse/2027/" role="img" aria-label="QR code vers le site Synapse 2027"></div>
+      <p class="petit">stexsnt.github.io/synapse/2027</p>
+    </div>
+  </div>
+</section>
+
+<section data-note="L'évaluation porte sur des capacités, c'est-à-dire des savoir-faire, plutôt que sur du par-cœur : calculer la sortie d'un neurone, repérer les données personnelles dans une demande, choisir une protection adaptée. Pour chaque question : un contrôle court en cours de route et une évaluation finale, avec des sujets adaptés pour les élèves qui bénéficient d'aménagements. Les productions d'élèves comptent aussi.">
+  <h2>Comment on évalue</h2>
+  <div class="trois" style="margin-top: 80px">
+    <div><h3>Des savoir-faire</h3><p>Calculer, construire, expliquer, choisir : plutôt que réciter.</p></div>
+    <div><h3>Deux temps par question</h3><p>Un contrôle court en cours de route, puis une évaluation, avec des sujets adaptés si besoin.</p></div>
+    <div><h3>Des productions</h3><p>Un schéma, un tableau, une demande écrite, une déclaration d'usage de l'IA.</p></div>
+  </div>
+</section>
+
+<section data-note="Pour les parents. Le plus utile n'est pas de vérifier les devoirs, mais de parler : demander à son enfant de vous expliquer comment un filtre décide ou pourquoi un agent conversationnel ne donne pas deux fois la même réponse ; regarder ensemble les réglages de confidentialité d'une application ; parler des applications conçues pour qu'on y reste le plus longtemps possible.">
+  <h2>Familles : comment accompagner</h2>
+  <div class="deux" style="margin-top: 64px">
+  <ul class="liste">
+    <li><strong>Demandez-lui de vous expliquer</strong> : pourquoi un agent conversationnel ne répond pas deux fois de la même façon, comment un filtre décide qu'un message est indésirable.</li>
+    <li><strong>Regardez ensemble</strong> les réglages de confidentialité d'une application qu'il utilise.</li>
+    <li><strong>Parlez des usages</strong> : temps passé, notifications, compagnons IA, devoirs faits par une machine.</li>
+    <li><strong>Encouragez le doute</strong> : d'où vient cette information, qui l'a produite, et pourquoi ?</li>
+  </ul>
+  <div class="panneau lilas"><p class="titre-p">Une question à poser ce soir</p><p class="lede" style="color: var(--encre)">Si je pose deux fois la même question à un agent conversationnel, pourquoi ne me répond-il pas la même chose ?</p><p class="petit">La réponse est dans la question 4.</p></div>
+  </div>
+</section>
+
+<section data-note="Ouvrir sur l'orientation. SNT est un enseignement commun ; il peut donner envie de choisir en première la spécialité Numérique et sciences informatiques, ou les mathématiques. Mais la culture numérique concerne tous les métiers, pas seulement ceux de l'informatique. Redire l'enjeu de l'égalité filles-garçons.">
+  <h2>Et après la seconde ?</h2>
+  <div class="deux" style="margin-top: 64px">
+    <p class="lede">Une culture commune, utile dans tous les métiers : santé, droit, journalisme, industrie, art.</p>
+    <div class="pile">
+      <div class="panneau"><p class="titre-p">Pour aller plus loin en première</p><p>La spécialité Numérique et sciences informatiques, et les mathématiques.</p></div>
+      <p class="petit">Les filières du numérique et de l'IA restent très majoritairement masculines : les filles y ont toute leur place.</p>
+    </div>
+  </div>
+</section>
+
+<section data-note="Fin. Laisser le QR code affiché pendant les questions. Rappeler que le programme est un projet, susceptible d'évoluer d'ici la rentrée, et que le site sera mis à jour en conséquence.">
+  <div class="contact" style="margin-top: auto; margin-bottom: auto">
+    <div class="pile">
+      <h1>Des questions ?</h1>
+      <p class="lede">Le site Synapse 2027 est ouvert à tous, élèves et familles, dès maintenant.</p>
+      <p class="petit">Contact : <a href="mailto:jean-marc.kraeber@ac-poitiers.fr">jean-marc.kraeber@ac-poitiers.fr</a></p>
+    </div>
+    <div class="qr" data-qr="https://stexsnt.github.io/synapse/2027/" role="img" aria-label="QR code vers le site Synapse 2027"></div>
+  </div>
+  <div class="fil" data-q="6"></div>
+</section>
+
+</div>
+</main>
+<aside id="notes" hidden aria-live="polite"></aside>
+<nav aria-label="Navigation du diaporama">
+  <a class="accueil" href="./">← Synapse 2027</a>
+  <button type="button" id="prev" aria-label="Diapositive précédente">←</button>
+  <span class="count" id="count"></span>
+  <button type="button" id="next" aria-label="Diapositive suivante">→</button>
+  <progress id="prog" value="1" max="18" aria-label="Avancement"></progress>
+  <span class="aide">Flèches pour naviguer, F pour le plein écran</span>
+  <button type="button" id="notesBtn" aria-pressed="false">Notes<span class="long"> (N)</span></button>
+</nav>
+<script src="../js/qrcode.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var LIBS = ["Données", "Traitements", "Systèmes d'IA", "IA générative", "Infrastructures"];
+
+  /* Le fil des données : cinq stations ; q = station en cours (0 : aucune, 6 : toutes parcourues). */
+  function fil(el) {
+    var q = +el.dataset.q, W = 1620, X0 = 40, pas = (W - 2 * X0) / 4, y = 34, s = "";
+    s += '<line class="ligne" x1="' + X0 + '" y1="' + y + '" x2="' + (W - X0) + '" y2="' + y + '"/>';
+    if (q > 1) s += '<line class="ligne-faite" x1="' + X0 + '" y1="' + y + '" x2="' + (X0 + pas * (Math.min(q, 5) - 1)) + '" y2="' + y + '"/>';
+    for (var k = 1; k <= 5; k++) {
+      var x = X0 + pas * (k - 1), etat = k < q || q === 6 ? "fait" : k === q ? "ici" : "";
+      s += '<circle class="noeud ' + etat + '" cx="' + x + '" cy="' + y + '" r="24"/>';
+      s += '<text class="num ' + etat + '" x="' + x + '" y="' + (y + 7) + '">' + k + '</text>';
+      s += '<text class="lib ' + etat + '" x="' + x + '" y="' + (y + 64) + '">' + LIBS[k - 1] + '</text>';
+    }
+    if (el.dataset.anime) s += '<circle class="donnee" r="11" cx="' + X0 + '" cy="' + y + '"/>';
+    el.innerHTML = '<svg viewBox="0 -2 ' + W + ' 110" aria-hidden="true">' + s + '</svg>';
+  }
+  [].forEach.call(document.querySelectorAll(".fil"), fil);
+
+  /* Une seule animation : sur la couverture, la donnée parcourt le fil et allume les stations. */
+  var anime = null;
+  function animer() {
+    var el = document.querySelector('.fil[data-anime]'); if (!el) return;
+    var point = el.querySelector(".donnee"), noeuds = el.querySelectorAll(".noeud"), nums = el.querySelectorAll(".num");
+    var X0 = 40, X1 = 1580, duree = 5200, t0 = null;
+    [].forEach.call(noeuds, function (n, k) { n.classList.remove("fait"); nums[k].classList.remove("fait"); });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { point.setAttribute("cx", X1); [].forEach.call(noeuds, function (n, k) { n.classList.add("fait"); nums[k].classList.add("fait"); }); return; }
+    cancelAnimationFrame(anime);
+    function pas(t) {
+      if (t0 === null) t0 = t;
+      var u = Math.min(1, (t - t0) / duree), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, x = X0 + (X1 - X0) * e;
+      point.setAttribute("cx", x);
+      [].forEach.call(noeuds, function (n, k) { if (+n.getAttribute("cx") <= x + 1) { n.classList.add("fait"); nums[k].classList.add("fait"); } });
+      if (u < 1) anime = requestAnimationFrame(pas);
+    }
+    anime = requestAnimationFrame(pas);
+  }
+
+  /* QR codes */
+  [].forEach.call(document.querySelectorAll("[data-qr]"), function (el) {
+    if (typeof qrcode !== "function") return;
+    var q = qrcode(0, "M"); q.addData(el.dataset.qr); q.make();
+    el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  });
+
+  /* Le modèle bigramme de la question 4 */
+  var CORPUS = "le loup entre dans la forêt. le loup mange la galette. une fillette entre dans la maison. une fillette mange la soupe. le chasseur entre dans la forêt.";
+  var mots = CORPUS.replace(/\./g, " .").split(/\s+/).filter(Boolean), suiv = {};
+  mots.slice(0, -1).forEach(function (m, k) { if (m !== ".") (suiv[m] = suiv[m] || []).push(mots[k + 1]); });
+  [].forEach.call(document.querySelectorAll(".bigramme"), function (z) {
+    z.querySelector(".ecrire").addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var p = ["le"], k = 0;
+      while (p[p.length - 1] !== "." && k++ < 20) { var l = suiv[p[p.length - 1]]; p.push(l[Math.floor(Math.random() * l.length)]); }
+      var t = p.join(" ").replace(" .", "."), connue = CORPUS.indexOf(t) >= 0;
+      z.querySelector(".sortie").innerHTML = '<span class="' + (connue ? "" : "neuf") + '">' + t + "</span>";
+    });
+  });
+
+  /* Navigation : les mêmes gestes que les autres diaporamas du portail */
+  var deck = document.getElementById("deck"), scene = document.getElementById("scene");
+  var slides = [].slice.call(deck.querySelectorAll(":scope > section")), cur = 0;
+  var count = document.getElementById("count"), prog = document.getElementById("prog");
+  var notes = document.getElementById("notes"), notesBtn = document.getElementById("notesBtn");
+  prog.max = slides.length;
+  function fit() {
+    var k = Math.min(scene.clientWidth / 1920, scene.clientHeight / 1080), mobile = k < 0.5;
+    deck.classList.toggle("mobile", mobile);
+    deck.style.transform = mobile ? "none" : "scale(" + k + ") translate(-50%, -50%)";
+  }
+  function show(i, depuisAdresse) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+    count.textContent = (cur + 1) + " / " + slides.length; prog.value = cur + 1;
+    notes.innerHTML = ""; var b = document.createElement("b"); b.textContent = "À dire. ";
+    notes.appendChild(b); notes.appendChild(document.createTextNode(slides[cur].dataset.note || ""));
+    slides[cur].scrollTop = 0;
+    if (cur === 0) animer();
+    if (!depuisAdresse) { try { history.replaceState(null, "", "#diapo-" + (cur + 1)); } catch (e) {} }
+  }
+  function depuisAdresse() { var m = /^#diapo-(\d+)$/.exec(location.hash); show(m ? parseInt(m[1], 10) - 1 : 0, true); }
+  function basculerNotes() { notes.hidden = !notes.hidden; notesBtn.setAttribute("aria-pressed", String(!notes.hidden)); fit(); }
+  function pleinEcran() {
+    if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+    else if (document.exitFullscreen) document.exitFullscreen();
+  }
+  document.getElementById("prev").addEventListener("click", function () { show(cur - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(cur + 1); });
+  notesBtn.addEventListener("click", basculerNotes);
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { show(cur + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { show(cur - 1); e.preventDefault(); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "n" || e.key === "N") basculerNotes();
+    else if (e.key === "f" || e.key === "F") pleinEcran();
+  });
+  var x0 = null, y0 = null;
+  scene.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  scene.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+  });
+  scene.addEventListener("click", function (e) {
+    if (e.target.closest("a, button") || deck.classList.contains("mobile")) return;
+    var r = scene.getBoundingClientRect();
+    show(cur + (e.clientX - r.left > r.width / 3 ? 1 : -1));
+  });
+  window.addEventListener("hashchange", depuisAdresse);
+  window.addEventListener("resize", fit);
+  document.addEventListener("fullscreenchange", fit);
+  fit(); depuisAdresse();
+})();
+</script>
+</body>
+</html>

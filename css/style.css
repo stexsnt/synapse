@@ -557,3 +557,4 @@ dialog.projection form { margin-top: 1.2rem; }
 .bigramme .knn-ligne { margin-bottom: .6rem; }
 .big-suivants li { display: inline-flex; gap: .35rem; align-items: baseline; }
 .gen .btn:disabled { opacity: .45; cursor: default; }
+.hero-liens { margin-top: 1rem; }
