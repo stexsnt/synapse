@@ -1,7 +1,7 @@
 /* ============================================================
    SYNAPSE 2027 — VERSION PILOTE, construite sur le projet de programme de SNT
    publié par le Conseil supérieur des programmes le 11 décembre 2026.
-   Cinq questions qui suivent le parcours des données. Questions 3 et 4 rédigées.
+   Cinq questions qui suivent le parcours des données. Les cinq questions sont rédigées.
 
    Règle de vocabulaire du projet : un système d'IA traite des données et produit des sorties ;
    on ne dit pas qu'il « apprend », « comprend » ou « sait ». On dit que ses paramètres sont
@@ -20,7 +20,7 @@ const SYNAPSE_CONF = {
   accroche: "Comprendre l'IA pour ne pas la subir.",
   presentation: "Le nouveau programme de SNT suit le parcours des données en cinq questions : comment le monde devient données, comment une machine les traite, comment un système d'IA est construit à partir de données, comment une IA générative produit du texte, et ce que coûtent le stockage et le calcul.",
   liens: "<a class=\"btn secondaire\" href=\"presentation.html\">Voir le diaporama de présentation</a>",
-  bandeau: "<strong>Version en préparation pour la rentrée 2027.</strong> Elle suit le <em>projet</em> de programme publié le 11 décembre 2026, qui peut encore changer. Les questions pas encore rédigées sont marquées « Bientôt disponible ». Le site du programme actuel reste en ligne : <a href=\"../\">Synapse</a>."
+  bandeau: "<strong>Version en préparation pour la rentrée 2027.</strong> Elle suit le <em>projet</em> de programme publié le 11 décembre 2026, qui peut encore changer. Le site du programme actuel reste en ligne : <a href=\"../\">Synapse</a>."
 };
 
 /* Le jeu de données du fil rouge : des messages décrits par deux descripteurs.
