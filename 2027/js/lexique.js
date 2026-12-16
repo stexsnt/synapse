@@ -76,3 +76,26 @@ LEXIQUE.push(
   { t: "Droits d'accès, de rectification, d'opposition et d'effacement", c: "1.4", d: "Droits garantis par le RGPD : obtenir une copie de ses données, les faire corriger, refuser certains usages, les faire supprimer." },
   { t: "CNIL", c: "1.4", d: "Commission nationale de l'informatique et des libertés, autorité française auprès de laquelle on peut porter plainte." }
 );
+LEXIQUE.push(
+  { t: "Algorithme", c: "2.1", d: "Suite finie d'instructions précises qui transforme des entrées en sorties." },
+  { t: "Programme", c: "2.1", d: "Algorithme écrit dans un langage de programmation, comme Python, pour être exécuté par une machine." },
+  { t: "Entrées et sorties", c: "2.1", d: "Les données que reçoit un algorithme, et les résultats qu'il produit." },
+  { t: "Variable", c: "2.1", d: "Nom associé à une valeur gardée en mémoire ; l'affectation x = x + 1 en change la valeur." },
+  { t: "Instruction conditionnelle", c: "2.1", d: "Instruction (if… else…) qui n'exécute un bloc que si une condition est vraie." },
+  { t: "Boucle bornée", c: "2.1", d: "Boucle for, qui répète des instructions un nombre de fois connu à l'avance." },
+  { t: "Boucle non bornée", c: "2.1", d: "Boucle while, qui répète des instructions tant qu'une condition est vraie." },
+  { t: "Recommandation", c: "2.2", d: "Contenu proposé par une plateforme, choisi par un algorithme à partir de données." },
+  { t: "Règle des goûts proches", c: "2.2", d: "Recommander ce qu'ont aimé les utilisateurs qui ont le plus de contenus aimés en commun avec soi." },
+  { t: "Règle des contenus similaires", c: "2.2", d: "Recommander des contenus qui ressemblent à ceux qu'on a aimés : même genre, même créateur, mêmes mots-clés." },
+  { t: "Bulle de filtre", c: "2.2", d: "Situation où l'on ne voit plus que des contenus proches de ses goûts et de ses opinions." },
+  { t: "Modèle économique", c: "2.3", d: "Façon dont une plateforme gagne de l'argent : publicité, abonnement, options payantes, commission." },
+  { t: "Publicité ciblée", c: "2.3", d: "Publicité choisie pour chaque utilisateur à partir de ses données." },
+  { t: "Engagement", c: "2.3", d: "Temps passé et réactions des utilisateurs (mentions « j'aime », partages, commentaires), que beaucoup de plateformes cherchent à maximiser." },
+  { t: "Économie de l'attention", c: "2.3", d: "Concurrence entre plateformes pour capter le temps et l'attention des utilisateurs." },
+  { t: "Défilement infini", c: "2.3", d: "Fil de contenus sans fin, qui ne laisse pas de moment naturel pour s'arrêter." },
+  { t: "Modération", c: "2.4", d: "Retrait ou baisse de visibilité des contenus illicites ou contraires aux règles d'une plateforme." },
+  { t: "Contenu illicite", c: "2.4", d: "Contenu interdit par la loi : harcèlement, menaces, incitation à la haine, escroquerie…" },
+  { t: "Règlement sur les services numériques (DSA)", c: "2.4", d: "Règlement européen appliqué depuis 2024, qui encadre la modération, la publicité et les recommandations des plateformes." },
+  { t: "Index d'un moteur de recherche", c: "2.4", d: "Table qui associe à chaque mot la liste des pages qui le contiennent." },
+  { t: "Résultat sponsorisé", c: "2.4", d: "Annonce payée par un annonceur pour apparaître parmi les résultats d'une recherche, signalée comme telle." }
+);

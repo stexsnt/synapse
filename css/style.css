@@ -577,3 +577,26 @@ dialog.projection form { margin-top: 1.2rem; }
 .tw-table td, .tw-table th { font-size: .92rem; padding: .3rem .5rem; }
 .knn-cmd { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .arbre .sous-test { flex-wrap: wrap; }
+.reco-aide { margin: 0 0 .5rem; }
+.reco-t th, .reco-t td { text-align: center; padding: .3rem .4rem; font-size: .9rem; }
+.reco-t thead th span { display: block; font-size: .82rem; line-height: 1.2; min-width: 4.6rem; }
+.reco-t thead th small { display: block; font-weight: 400; opacity: .8; font-size: .75rem; }
+.reco-t tbody th { text-align: left; }
+.reco-t .moi { background: var(--ecaille-pale); }
+.reco-t .proche th, .reco-t .proche td:last-child { color: var(--soleil); font-weight: 800; }
+.reco-t .coeur { min-width: 2.2rem; min-height: 2.2rem; border: 2px solid var(--encre2); border-radius: 999px; background: var(--carte); color: var(--soleil); font-size: 1.15rem; cursor: pointer; line-height: 1; }
+.reco-t .coeur[aria-pressed="true"] { background: var(--soleil); border-color: var(--soleil); color: #fff; }
+.reco-t .aime { color: var(--encre2); font-size: 1.1rem; } .reco-t .aime.commun { color: var(--soleil); }
+.reco-regles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; margin-top: .8rem; }
+.reco-r { padding: .7rem .9rem; border-radius: 12px; border: 2px solid var(--trait); background: var(--carte); }
+.reco-r h3 { margin: 0 0 .3rem; font-size: 1rem; }
+.reco-r p, .reco-r ul { margin: .3rem 0; } .reco-r ul { padding-left: 1.2rem; }
+.resultats { list-style: none; margin: .6rem 0 1rem; padding: .8rem 1rem; border-radius: 14px; background: var(--carte); border: 2px solid var(--trait); max-width: 40rem; }
+.resultats li { display: grid; gap: .1rem; padding: .55rem 0; border-bottom: 1px solid var(--trait); }
+.resultats li:last-child { border-bottom: 0; }
+.resultats small { justify-self: start; padding: 0 .45rem; border-radius: 6px; background: var(--encre); color: var(--carte); font-weight: 700; font-size: .78rem; }
+.resultats strong { color: var(--ciel); }
+.resultats span { font-size: .88rem; color: var(--encre2); }
+.reco-t tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--carte); box-shadow: 2px 0 0 var(--trait); }
+.reco-t thead tr > :first-child { background: var(--encre); }
+.reco-t .moi > :first-child { background: var(--ecaille-pale); }

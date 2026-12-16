@@ -72,6 +72,11 @@ const APPLIS = {
     ["Agenda Lycée", "outil scolaire", 10, 11, 4, "non"], ["Bulle", "messagerie", 35, 16, 7, "non"], ["Kartel", "jeu", 75, 16, 12, "oui"],
     ["Mozza", "réseau social", 30, 15, 9, "non"], ["Dico Pro", "outil scolaire", 8, 3, 2, "non"]]
 };
+const RECO = {
+  contenus: [["Skate : premières figures", "sport"], ["Finale de basket", "sport"], ["Crêpes en 5 minutes", "cuisine"], ["Gâteau au chocolat", "cuisine"], ["Partie d'échecs commentée", "jeux"], ["Énigmes de logique", "jeux"], ["Le système solaire", "sciences"], ["Volcans en éruption", "sciences"]],
+  utilisateurs: [["Ana", [0, 1, 4]], ["Bilal", [0, 6, 7, 1]], ["Chloé", [2, 3, 6]], ["Dylan", [4, 5]], ["Emma", [2, 3]]],
+  depart: [0, 6]
+};
 const PARCOURS = [
 {
   id: "p1", titre: "Comment le monde devient-il données, et que révèlent-elles de nous ?", sous: "Coder textes, images et sons ; fichiers et métadonnées ; tables ; traces numériques ; RGPD",
@@ -360,7 +365,374 @@ const PARCOURS = [
 },
 {
   id: "p2", titre: "Comment une machine exécute-t-elle un traitement, et qui en fixe le but ?", sous: "Algorithmes et programmes ; recommandation ; modèles économiques et économie de l'attention",
-  chapitres: [{ id: "c2", num: "2", titre: "Algorithmes et recommandation", resume: "", etapes: [] }]
+  chapitres: [
+  {
+    id: "c2.1", num: "2.1", titre: "Algorithmes et programmes", resume: "Entrées et sorties, variables, conditions, boucles ; compter les opérations",
+    etapes: [
+      { t: "qcm", titre: "Une recette, un algorithme ?", q: "Lequel de ces textes n'est pas un algorithme ?",
+        choix: ["Une recette de crêpes : ingrédients, puis étapes numérotées.", "Les indications pour aller de la gare au lycée.", "La notice de montage d'une étagère.", "Un poème sur la mer."], bon: 3,
+        retours: ["Des entrées (les ingrédients), des instructions dans l'ordre, une sortie (les crêpes) : c'est un algorithme.", "Une suite d'instructions qui mène toujours au même résultat : c'est un algorithme.", "Une suite finie d'instructions précises : c'est un algorithme.", ""],
+        expl: "Un algorithme est une suite finie d'instructions précises qui, à partir d'entrées, produit un résultat. Un poème n'est pas une suite d'instructions." },
+      { t: "lecon", titre: "Algorithme et programme",
+        texte: `<p>Un <strong>algorithme</strong> est une suite finie d'instructions précises, à exécuter dans un ordre donné, qui transforme des <strong>entrées</strong> en <strong>sorties</strong>.</p>
+<p>Un <strong>programme</strong> est un algorithme écrit dans un <strong>langage de programmation</strong>, comme Python, pour qu'une machine l'exécute.</p>
+<aside class="retenir">La machine exécute les instructions une à une, très vite, mais sans rien comprendre de ce qu'elle fait. Le <strong>but</strong> du traitement, lui, est fixé par des humains : ceux qui conçoivent le programme et ceux qui décident de son usage.</aside>
+<p>Trois ingrédients suffisent pour écrire la plupart des algorithmes :</p>
+<ul><li>les <strong>variables</strong>, qui gardent des valeurs en mémoire ;</li><li>les <strong>instructions conditionnelles</strong> (si… sinon…) ;</li><li>les <strong>boucles</strong>, qui répètent des instructions.</li></ul>` },
+      { t: "ordre", texte: true, titre: "La vidéo la plus longue", q: "Range dans l'ordre les instructions de cet algorithme, qui trouve la durée de la vidéo la plus longue d'une liste.",
+        lignes: ["Retenir la durée de la première vidéo comme « plus longue pour l'instant ».", "Prendre la vidéo suivante de la liste.", "Si sa durée est plus grande que la plus longue pour l'instant, retenir sa durée à la place.", "Recommencer les deux étapes précédentes jusqu'à la fin de la liste.", "Donner la durée retenue."],
+        expl: "Entrée : la liste des durées. Sortie : la plus grande durée. La comparaison se répète pour chaque vidéo : c'est une boucle." },
+      { t: "lecon", titre: "Variables et conditions en Python",
+        texte: `<p>Une <strong>variable</strong> est un nom associé à une valeur. L'<strong>affectation</strong> <code>duree = 45</code> range la valeur 45 sous le nom <code>duree</code>. L'instruction <code>duree = duree + 30</code> calcule <code>duree + 30</code>, puis range le résultat dans <code>duree</code>.</p>
+<p>Une <strong>instruction conditionnelle</strong> exécute des instructions seulement si une condition est vraie. Les lignes concernées sont <strong>décalées</strong> de quatre espaces : c'est l'indentation.</p>
+<p>Exécute ce programme, puis utilise le bouton « Pas à pas » pour suivre les variables ligne après ligne.</p>`,
+        code: `duree = 45            # durée d'une vidéo, en secondes
+if duree > 60:
+    print("vidéo longue")
+else:
+    print("vidéo courte")
+duree = duree + 30
+print("nouvelle durée :", duree)` },
+      { t: "predire", titre: "Une condition",
+        code: `temps = 50
+limite = 60
+if temps >= limite:
+    print("pause")
+else:
+    print("encore", limite - temps, "minutes")
+temps = temps + 15
+if temps >= limite:
+    print("pause")`,
+        attendu: "encore 10 minutes\npause",
+        expl: "Au premier test, 50 ≥ 60 est faux : on exécute le bloc « else ». Puis temps vaut 65, et 65 ≥ 60 est vrai." },
+      { t: "lecon", titre: "Les boucles",
+        texte: `<p>Une <strong>boucle bornée</strong> <code>for</code> répète des instructions un nombre de fois connu à l'avance, par exemple pour chaque élément d'une liste.</p>
+<p>Une <strong>boucle non bornée</strong> <code>while</code> (« tant que ») répète des instructions tant qu'une condition est vraie. On ne sait pas à l'avance combien de tours elle fera.</p>
+<p>Ce programme additionne les durées d'une liste de vidéos (en secondes), puis compte combien de vidéos de 30 secondes il faut enchaîner pour dépasser 100 secondes.</p>`,
+        code: `durees = [12, 30, 8]
+total = 0
+for d in durees:
+    total = total + d
+print("total :", total)
+
+temps = 0
+videos = 0
+while temps < 100:
+    temps = temps + 30
+    videos = videos + 1
+print(videos, "vidéos,", temps, "secondes")` },
+      { t: "predire", titre: "Une boucle bornée",
+        code: `likes = [3, 0, 5, 2]
+total = 0
+for n in likes:
+    if n > 1:
+        total = total + n
+print(total)`,
+        attendu: "10",
+        expl: "On n'ajoute que les valeurs strictement supérieures à 1 : 3 + 5 + 2 = 10." },
+      { t: "predire", titre: "Une boucle non bornée",
+        code: `defilement = 0
+contenus = 0
+while defilement < 20:
+    defilement = defilement + 6
+    contenus = contenus + 1
+print(contenus, defilement)`,
+        attendu: "4 24",
+        expl: "Après 3 tours, defilement vaut 18 < 20 : on refait un tour. Après 4 tours, il vaut 24 et la condition est fausse." },
+      { t: "code", titre: "Le temps total", d: 1,
+        caches: ["temps_total([1, 2, 3, 4])", "temps_total([100])"],
+        enonce: `<p>Complète la fonction <code>temps_total(durees)</code> : elle reçoit une liste de durées de vidéos, en secondes, et doit renvoyer leur somme.</p>`,
+        depart: `def temps_total(durees):
+    total = 0
+    for d in durees:
+        # à compléter : ajouter d à total
+        pass
+    return total
+
+print(temps_total([12, 30, 8]))`,
+        solution: `def temps_total(durees):
+    total = 0
+    for d in durees:
+        total = total + d
+    return total
+
+print(temps_total([12, 30, 8]))`,
+        tests: [{ appels: [["temps_total([12, 30, 8])", "50"], ["temps_total([])", "0"], ["temps_total([45])", "45"]] }],
+        indices: ["Dans la boucle, la variable d prend successivement chaque durée.", "Remplace pass par : total = total + d"] },
+      { t: "code", titre: "Compter les vidéos longues", d: 2,
+        caches: ["nb_longues([1, 2, 3], 0)", "nb_longues([10, 10], 10)"],
+        enonce: `<p>Complète la fonction <code>nb_longues(durees, limite)</code> : elle doit renvoyer le nombre de durées <strong>strictement supérieures</strong> à <code>limite</code>.</p>`,
+        depart: `def nb_longues(durees, limite):
+    n = 0
+    # à compléter avec une boucle et une condition
+    return n
+
+print(nb_longues([12, 75, 30, 90, 61], 60))`,
+        solution: `def nb_longues(durees, limite):
+    n = 0
+    for d in durees:
+        if d > limite:
+            n = n + 1
+    return n
+
+print(nb_longues([12, 75, 30, 90, 61], 60))`,
+        tests: [{ appels: [["nb_longues([12, 75, 30, 90, 61], 60)", "3"], ["nb_longues([60, 60], 60)", "0"], ["nb_longues([], 10)", "0"]] }],
+        indices: ["Parcours la liste avec : for d in durees:", "Dans la boucle : if d > limite: puis n = n + 1, chaque fois décalé de quatre espaces de plus."] },
+      { t: "lecon", titre: "Compter les opérations",
+        texte: `<p>Pour trouver la vidéo la plus longue parmi n vidéos, l'algorithme compare chaque vidéo, sauf la première, à la plus longue pour l'instant : il fait <strong>n − 1 comparaisons</strong>. Pour chercher un titre dans une liste non rangée, il faut, dans le pire des cas, comparer les <strong>n</strong> titres.</p>
+<p>Le nombre d'opérations augmente avec la taille des données : si la liste est deux fois plus longue, il y a environ deux fois plus de comparaisons.</p>
+<aside class="savoir">Un ordinateur fait de l'ordre d'un milliard (10<sup>9</sup>) d'opérations simples par seconde. C'est énorme, mais une plateforme qui héberge des centaines de millions de vidéos et sert des millions d'utilisateurs ne peut pas tout comparer à chaque fois : elle range ses données (index) et choisit des algorithmes qui font moins d'opérations.</aside>` },
+      { t: "quiz", titre: "Combien d'opérations ?",
+        questions: [
+          { q: "Combien de comparaisons fait l'algorithme de la vidéo la plus longue pour une liste de 10 vidéos ?", choix: ["9", "10", "20"], bon: 0, expl: "n − 1 = 9 : la première vidéo n'est comparée à rien." },
+          { q: "Pour une liste de 2 000 vidéos au lieu de 1 000, le nombre de comparaisons est…", choix: ["le même.", "environ deux fois plus grand.", "environ mille fois plus grand."], bon: 1, expl: "Il est proportionnel à la taille de la liste." },
+          { q: "On cherche un titre dans une liste non rangée de 500 titres. Au pire, combien de comparaisons ?", choix: ["1", "250", "500"], bon: 2, expl: "Si le titre est le dernier, ou absent, on les compare tous." },
+          { q: "À un milliard de comparaisons par seconde, combien de temps faut-il pour comparer 100 millions de vidéos une à une ?", choix: ["0,1 seconde", "10 secondes", "100 secondes"], bon: 0, expl: "10⁸ ÷ 10⁹ = 0,1 s, pour un seul utilisateur et une seule recherche. Multiplié par des millions d'utilisateurs, cela devient considérable." },
+        ] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Un programme est…", choix: ["un algorithme écrit dans un langage de programmation.", "un ordinateur.", "une suite de données.", "un système d'IA."], bon: 0, expl: "Python est un langage de programmation." },
+          { q: "Après x = 4 puis x = x * 3, x vaut…", choix: ["4", "7", "12", "43"], bon: 2, expl: "On calcule 4 × 3, puis on range 12 dans x." },
+          { q: "Une boucle while s'arrête…", choix: ["après 10 tours.", "quand sa condition devient fausse.", "quand la liste est vide.", "jamais."], bon: 1, expl: "« Tant que » la condition est vraie, elle continue." },
+          { q: "Qui fixe le but d'un programme ?", choix: ["La machine.", "Le programme lui-même.", "Des humains : ses concepteurs et ceux qui décident de son usage.", "Les données."], bon: 2, expl: "La machine exécute sans comprendre." },
+          { q: "Chercher un élément dans une liste non rangée de n éléments demande, au pire…", choix: ["1 comparaison.", "n comparaisons.", "n × n comparaisons."], bon: 1, expl: "On compare chaque élément." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Algorithme.</strong> Suite finie d'instructions précises qui transforme des <strong>entrées</strong> en <strong>sorties</strong>. Un <strong>programme</strong> est un algorithme écrit dans un langage de programmation.</p>
+<p><strong>Python.</strong> <strong>Variable</strong> et affectation (<code>x = x + 1</code>) ; <strong>condition</strong> (<code>if</code>… <code>else</code>…) ; <strong>boucle bornée</strong> (<code>for</code>) ; <strong>boucle non bornée</strong> (<code>while</code>). Les blocs sont indentés.</p>
+<p><strong>Opérations.</strong> Leur nombre augmente avec la taille des données : n − 1 comparaisons pour trouver un maximum, jusqu'à n pour une recherche.</p>
+<p><strong>But.</strong> La machine exécute sans comprendre ; le but est fixé par des humains.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>repérer les entrées et les sorties d'un algorithme</li><li>exécuter un programme à la main et prévoir ce qu'il affiche</li><li>compléter un programme avec une boucle et une condition</li><li>estimer un nombre d'opérations</li></ul>` },
+    ]
+  },
+  {
+    id: "c2.2", num: "2.2", titre: "Recommander des contenus", resume: "Deux règles de recommandation : goûts proches, contenus similaires ; bulles de filtre",
+    etapes: [
+      { t: "qcm", titre: "Pourquoi cette vidéo ?", q: "Après avoir regardé trois vidéos de skate, Lina se voit proposer une quatrième vidéo de skate. Que s'est-il passé ?",
+        choix: ["La plateforme a deviné les pensées de Lina.", "Un programme a appliqué une règle à partir des contenus qu'elle a regardés.", "C'est un hasard.", "Un employé a choisi la vidéo pour elle."], bon: 1,
+        expl: "Un algorithme de recommandation utilise des données (ce que Lina a regardé, aimé, partagé) pour choisir ce qui s'affiche. Il ne devine rien : il applique des règles." },
+      { t: "lecon", titre: "Deux règles de recommandation",
+        texte: `<p>Une <strong>recommandation</strong> est un contenu (vidéo, musique, produit, publication) proposé par une plateforme, choisi par un algorithme à partir de données. Deux règles simples sont à la base de la plupart des systèmes :</p>
+<ul><li><strong>Règle 1 : utilisateurs aux goûts proches.</strong> On cherche les utilisateurs qui ont aimé les mêmes contenus que toi, et on te propose ce qu'ils ont aimé et que tu n'as pas encore vu.</li><li><strong>Règle 2 : contenus similaires.</strong> On te propose des contenus qui ressemblent à ceux que tu as aimés : même genre, même créateur, mêmes mots-clés.</li></ul>
+<p>Les données utilisées sont tes traces : contenus vus, aimés, partagés, durée de visionnage, abonnements, et celles de millions d'autres utilisateurs.</p>` },
+      { t: "quiz", titre: "Les deux règles en action", widget: "reco", reco: RECO,
+        intro: "Six élèves ont indiqué les vidéos qu'ils aiment (titres inventés). Ta ligne est en haut ; au départ, tu aimes « Skate : premières figures » et « Le système solaire ».",
+        questions: [
+          { q: "Avec tes goûts de départ, quel utilisateur a les goûts les plus proches des tiens ?", choix: ["Ana", "Bilal", "Chloé"], bon: 1, expl: "Bilal aime les deux mêmes vidéos que toi : 2 contenus en commun." },
+          { q: "Que te recommande la règle 1 ?", choix: ["Les deux vidéos de cuisine.", "« Finale de basket » et « Volcans en éruption ».", "Rien du tout."], bon: 1, expl: "Ce sont les vidéos aimées par Bilal que tu n'as pas encore aimées." },
+          { q: "Aime aussi les deux vidéos de cuisine. Qui devient le plus proche de toi ?", choix: ["Bilal", "Chloé", "Emma"], bon: 1, expl: "Chloé aime les deux vidéos de cuisine et « Le système solaire » : 3 contenus en commun." },
+          { q: "Retire tous tes cœurs, puis n'aime que « Finale de basket ». Que propose la règle 2 ?", choix: ["Uniquement des vidéos de sport.", "Des vidéos de tous les genres.", "Des vidéos de cuisine."], bon: 0, expl: "La règle 2 ne propose que des contenus du même genre : sans autre donnée, on ne te montre plus que du sport." },
+        ] },
+      { t: "lecon", titre: "Bulles de filtre",
+        texte: `<p>Les deux règles proposent des contenus proches de ce qu'on a déjà aimé. Répétées des centaines de fois par jour, elles peuvent enfermer chacun dans une <strong>bulle de filtre</strong> : on voit surtout des contenus qui confirment ses goûts et ses opinions, et de moins en moins de contenus différents.</p>
+<p>Pour l'éviter, certaines plateformes ajoutent volontairement de la <strong>diversité</strong> (contenus au hasard, d'autres genres, contenus récents). L'utilisateur peut aussi agir : chercher lui-même des contenus, s'abonner à des sources variées, indiquer « pas intéressé », effacer son historique, ou choisir un fil chronologique quand il existe.</p>` },
+      { t: "code", titre: "Compter les goûts en commun", d: 1,
+        caches: ["en_commun(['a', 'b', 'c'], ['c', 'b', 'a'])", "en_commun(['a'], [])"],
+        enonce: `<p>Pour appliquer la règle 1, il faut mesurer la proximité de deux utilisateurs. Complète la fonction <code>en_commun(a, b)</code> : elle reçoit deux listes de contenus aimés et doit renvoyer le nombre de contenus de <code>a</code> qui sont aussi dans <code>b</code>.</p><p>L'expression <code>x in b</code> vaut <code>True</code> si <code>x</code> est un élément de la liste <code>b</code>.</p>`,
+        depart: `def en_commun(a, b):
+    n = 0
+    for x in a:
+        # à compléter : ajouter 1 à n si x est aussi dans b
+        pass
+    return n
+
+moi = ["skate", "système solaire"]
+bilal = ["skate", "système solaire", "volcans", "basket"]
+print(en_commun(moi, bilal))`,
+        solution: `def en_commun(a, b):
+    n = 0
+    for x in a:
+        if x in b:
+            n = n + 1
+    return n
+
+moi = ["skate", "système solaire"]
+bilal = ["skate", "système solaire", "volcans", "basket"]
+print(en_commun(moi, bilal))`,
+        tests: [{ appels: [["en_commun(['skate', 'système solaire'], ['skate', 'système solaire', 'volcans', 'basket'])", "2"], ["en_commun(['crêpes'], ['skate', 'volcans'])", "0"], ["en_commun([], ['skate'])", "0"]] }],
+        indices: ["La condition s'écrit : if x in b:", "Dans ce if, décalé de quatre espaces de plus : n = n + 1"] },
+      { t: "code", titre: "Recommander", d: 2,
+        caches: ["recommander(['a'], ['a', 'b', 'c'])", "recommander([], ['z'])"],
+        enonce: `<p>Complète la fonction <code>recommander(mes_gouts, ses_gouts)</code> : elle doit renvoyer la liste des contenus de <code>ses_gouts</code> qui ne sont <strong>pas</strong> dans <code>mes_gouts</code>, dans le même ordre.</p><p><code>liste.append(x)</code> ajoute <code>x</code> à la fin d'une liste ; <code>x not in liste</code> vaut <code>True</code> si <code>x</code> n'est pas dans la liste.</p>`,
+        depart: `def recommander(mes_gouts, ses_gouts):
+    propositions = []
+    # à compléter
+    return propositions
+
+moi = ["skate", "système solaire"]
+bilal = ["skate", "système solaire", "volcans", "basket"]
+print(recommander(moi, bilal))`,
+        solution: `def recommander(mes_gouts, ses_gouts):
+    propositions = []
+    for x in ses_gouts:
+        if x not in mes_gouts:
+            propositions.append(x)
+    return propositions
+
+moi = ["skate", "système solaire"]
+bilal = ["skate", "système solaire", "volcans", "basket"]
+print(recommander(moi, bilal))`,
+        tests: [{ appels: [["recommander(['skate', 'système solaire'], ['skate', 'système solaire', 'volcans', 'basket'])", "['volcans', 'basket']"], ["recommander(['crêpes'], ['crêpes'])", "[]"], ["recommander([], ['échecs', 'skate'])", "['échecs', 'skate']"]] }],
+        indices: ["Parcours la liste de l'autre utilisateur : for x in ses_gouts:", "Si x not in mes_gouts, ajoute-le : propositions.append(x)"] },
+      { t: "tri", titre: "Quelle règle ?", q: "Chaque recommandation relève-t-elle plutôt de la règle 1 ou de la règle 2 ?", categories: ["Règle 1 : goûts proches", "Règle 2 : contenus similaires"],
+        items: [
+          { txt: "« Les personnes qui ont acheté ce livre ont aussi acheté… »", cat: 0, expl: "On s'appuie sur les choix d'autres utilisateurs." },
+          { txt: "« Autres vidéos de la même chaîne »", cat: 1, expl: "Un point commun entre contenus : le créateur." },
+          { txt: "« Parce que vous avez écouté du jazz : d'autres albums de jazz »", cat: 1, expl: "Même genre musical." },
+          { txt: "« Les auditeurs qui aiment cet artiste écoutent aussi… »", cat: 0, expl: "On s'appuie sur les goûts d'autres auditeurs." },
+          { txt: "« Articles sur le même sujet »", cat: 1, expl: "Mêmes mots-clés." },
+        ] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "La règle « utilisateurs aux goûts proches » propose…", choix: ["des contenus du même genre que ceux qu'on aime.", "des contenus aimés par des utilisateurs qui ont aimé les mêmes contenus que soi.", "des contenus au hasard.", "les contenus les plus récents."], bon: 1, expl: "Règle 1." },
+          { q: "Une bulle de filtre, c'est…", choix: ["un bloqueur de publicités.", "le fait de ne plus voir que des contenus proches de ses goûts et de ses opinions.", "une option de confidentialité.", "un virus."], bon: 1, expl: "Effet de la répétition des recommandations." },
+          { q: "Pour sortir d'une bulle de filtre, on peut…", choix: ["aimer encore plus les mêmes contenus.", "chercher soi-même des contenus variés et s'abonner à des sources différentes.", "regarder plus de vidéos recommandées.", "changer de téléphone."], bon: 1, expl: "On fournit d'autres données à l'algorithme, ou on s'en passe." },
+          { q: "Les données utilisées pour recommander sont…", choix: ["uniquement ce qu'on déclare dans son profil.", "nos traces : contenus vus, aimés, partagés, durée de visionnage, et celles des autres utilisateurs.", "uniquement notre âge.", "aucune."], bon: 1, expl: "Surtout des traces enregistrées." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Recommandation.</strong> Contenu proposé par une plateforme, choisi par un algorithme à partir de données : nos traces et celles des autres utilisateurs.</p>
+<p><strong>Règle 1 : utilisateurs aux goûts proches.</strong> On propose ce qu'ont aimé ceux qui ont le plus de contenus aimés en commun avec nous.</p>
+<p><strong>Règle 2 : contenus similaires.</strong> On propose des contenus qui ressemblent à ceux qu'on a aimés (genre, créateur, mots-clés).</p>
+<p><strong>Bulle de filtre.</strong> À force, on ne voit plus que ce qui ressemble à ce qu'on aime déjà. On en sort en cherchant soi-même, en variant ses sources, en réglant son fil.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>appliquer chacune des deux règles sur un petit exemple</li><li>compter les goûts en commun avec un programme</li><li>expliquer ce qu'est une bulle de filtre et comment en sortir</li></ul>` },
+    ]
+  },
+  {
+    id: "c2.3", num: "2.3", titre: "Qui fixe le but ?", resume: "Modèles économiques des plateformes, économie de l'attention, audit de son fil",
+    etapes: [
+      { t: "qcm", titre: "Gratuit ?", q: "Une application de vidéos est gratuite, sans abonnement et sans achat. Comment son entreprise gagne-t-elle l'essentiel de son argent ?",
+        choix: ["Grâce à des dons.", "En vendant des espaces de publicité, ciblée grâce aux données des utilisateurs.", "Elle ne gagne pas d'argent.", "Grâce aux impôts."], bon: 1,
+        expl: "Les utilisateurs ne paient pas : ce sont les annonceurs qui paient pour montrer leurs publicités. Plus les utilisateurs passent de temps sur l'application, plus elle peut en afficher." },
+      { t: "lecon", titre: "Les modèles économiques",
+        texte: `<p>Le <strong>modèle économique</strong> d'une plateforme, c'est la façon dont elle gagne de l'argent :</p>
+<table class="donnees large"><thead><tr><th>Modèle</th><th>Qui paie ?</th></tr></thead><tbody>
+<tr><th>Publicité</th><td>les annonceurs, pour montrer leurs publicités aux utilisateurs, souvent ciblées grâce à leurs données</td></tr>
+<tr><th>Abonnement</th><td>les utilisateurs, chaque mois, pour accéder au service</td></tr>
+<tr><th>Gratuit avec options payantes</th><td>une partie des utilisateurs, pour des fonctions en plus ou des achats dans l'application</td></tr>
+<tr><th>Commission</th><td>les vendeurs, qui reversent un pourcentage de chaque vente réalisée sur la plateforme</td></tr></tbody></table>
+<aside class="retenir">Le modèle économique décide du <strong>but</strong> donné aux algorithmes de recommandation. Une plateforme payée par la publicité gagne davantage quand on y passe plus de temps : ses recommandations sont réglées pour maximiser le temps passé et les réactions (l'<strong>engagement</strong>). L'algorithme ne « veut » rien : ce but est choisi par l'entreprise.</aside>` },
+      { t: "tri", titre: "Quel modèle économique ?", q: "Classe ces situations (services inventés).", categories: ["Publicité", "Abonnement", "Gratuit avec options payantes", "Commission"],
+        items: [
+          { txt: "Une plateforme de musique coûte 11 € par mois, sans publicité.", cat: 1, expl: "L'utilisateur paie chaque mois." },
+          { txt: "Un jeu est gratuit, mais on peut acheter des tenues pour son personnage.", cat: 2, expl: "Des achats dans l'application." },
+          { txt: "Un site de petites annonces prélève 8 % sur chaque objet vendu.", cat: 3, expl: "Un pourcentage de chaque vente." },
+          { txt: "Un réseau social gratuit affiche une publicité toutes les cinq publications.", cat: 0, expl: "Les annonceurs paient." },
+          { txt: "Une plateforme de vidéos gratuite affiche des publicités ciblées selon les vidéos regardées.", cat: 0, expl: "Publicité ciblée grâce aux traces." },
+        ] },
+      { t: "lecon", titre: "L'économie de l'attention",
+        texte: `<p>Notre <strong>attention</strong> est limitée : une journée n'a que 24 heures. Quand le revenu dépend du temps passé, les plateformes sont en concurrence pour la capter : on parle d'<strong>économie de l'attention</strong>.</p>
+<p>Certains procédés de conception servent ce but :</p>
+<ul><li>le <strong>défilement infini</strong> : le fil n'a pas de fin, donc pas de moment naturel pour s'arrêter ;</li><li>la <strong>lecture automatique</strong> de la vidéo suivante ;</li><li>les <strong>notifications</strong>, qui font revenir dans l'application ;</li><li>les <strong>récompenses imprévisibles</strong> : on ne sait jamais combien de mentions « j'aime » on va recevoir, ce qui pousse à vérifier souvent ;</li><li>les <strong>séries</strong> à entretenir chaque jour.</li></ul>
+<p>Effets possibles : temps d'écran plus long que voulu, sommeil raccourci, et mise en avant des contenus qui font le plus réagir, parfois les plus choquants.</p>` },
+      { t: "tri", titre: "Capter ou reprendre la main ?", q: "Chaque fonction sert-elle à capter l'attention, ou à aider l'utilisateur à reprendre la main ?", categories: ["Capter l'attention", "Reprendre la main"],
+        items: [
+          { txt: "La vidéo suivante démarre seule au bout de 5 secondes.", cat: 0, expl: "Lecture automatique." },
+          { txt: "Un rappel « Tu utilises l'application depuis 1 heure ».", cat: 1, expl: "Un minuteur aide à décider soi-même." },
+          { txt: "« Tu vas perdre ta série de 37 jours ! »", cat: 0, expl: "Une série à entretenir." },
+          { txt: "Désactiver les notifications pendant la nuit.", cat: 1, expl: "Un réglage qui protège le sommeil." },
+          { txt: "Un fil qui ne se termine jamais.", cat: 0, expl: "Défilement infini." },
+          { txt: "Choisir un fil chronologique, limité aux comptes suivis.", cat: 1, expl: "L'utilisateur reprend le choix de ce qu'il voit." },
+        ] },
+      { t: "quiz", titre: "Deux buts, deux fils",
+        intro: "Une plateforme hésite entre deux buts pour son algorithme de recommandation. Elle mesure, pour quatre vidéos (inventées), le temps moyen de visionnage et la note de satisfaction donnée par les utilisateurs après coup.",
+        doc: `<table class="donnees"><thead><tr><th>Vidéo</th><th>Temps moyen (s)</th><th>Satisfaction (sur 5)</th></tr></thead><tbody><tr><td>Dispute filmée dans la rue</td><td>48</td><td>1,8</td></tr><tr><td>Tutoriel de guitare</td><td>35</td><td>4,6</td></tr><tr><td>Rumeur sur une célébrité</td><td>41</td><td>2,1</td></tr><tr><td>Reportage sur les volcans</td><td>30</td><td>4,4</td></tr></tbody></table>`,
+        questions: [
+          { q: "Si le but est de maximiser le temps de visionnage, quelle vidéo est recommandée en premier ?", choix: ["Le tutoriel de guitare", "La dispute filmée", "Le reportage sur les volcans"], bon: 1, expl: "48 s, le plus grand temps moyen." },
+          { q: "Si le but est de maximiser la satisfaction, laquelle passe en premier ?", choix: ["Le tutoriel de guitare", "La rumeur", "La dispute filmée"], bon: 0, expl: "4,6 sur 5." },
+          { q: "Que montre cette comparaison ?", choix: ["Que l'algorithme choisit seul son but.", "Que le but fixé par l'entreprise change les contenus mis en avant.", "Que les deux buts donnent le même fil."], bon: 1, expl: "Même algorithme, mêmes données, but différent : fil différent." },
+        ] },
+      { t: "lecon", titre: "Ta production : l'audit de ton fil",
+        texte: `<p>Choisis une application que tu utilises (vidéos, musique, réseau social) et observe les <strong>20 premiers contenus</strong> de ton fil de recommandations.</p>
+<ol><li>Construis une table : un enregistrement par contenu, avec les champs « Genre », « Créateur déjà suivi (oui / non) », « Sponsorisé (oui / non) », « Durée ou format ».</li><li>Compte les contenus par genre et le nombre de contenus sponsorisés.</li><li>Pour trois contenus, propose la règle qui a pu les faire apparaître : goûts proches, contenus similaires, ou contenu payé.</li><li>Repère deux procédés de captation de l'attention dans l'application, et un réglage qui permet de reprendre la main.</li><li>Compare avec un camarade : vos fils se ressemblent-ils ? Pourquoi ?</li></ol>
+<p>Tu n'as pas besoin de montrer tes contenus : seuls les comptages et tes explications sont demandés.</p>` },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Une plateforme financée par la publicité a intérêt à…", choix: ["ce qu'on y passe le moins de temps possible.", "ce qu'on y passe beaucoup de temps.", "supprimer les recommandations.", "ne collecter aucune donnée."], bon: 1, expl: "Plus de temps, plus de publicités affichées." },
+          { q: "Le but d'un algorithme de recommandation est fixé…", choix: ["par l'algorithme.", "par l'entreprise qui l'utilise.", "par les utilisateurs.", "au hasard."], bon: 1, expl: "Il dépend de son modèle économique." },
+          { q: "Lequel n'est pas un procédé de captation de l'attention ?", choix: ["Le défilement infini.", "La lecture automatique.", "Un minuteur de temps d'écran.", "Les notifications."], bon: 2, expl: "Le minuteur aide à reprendre la main." },
+          { q: "Dans le modèle de la commission, qui paie la plateforme ?", choix: ["Les annonceurs.", "Les vendeurs, sur chaque vente.", "Personne.", "L'État."], bon: 1, expl: "Un pourcentage des ventes." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Modèles économiques.</strong> Publicité (les annonceurs paient, publicité souvent ciblée), abonnement, gratuit avec options payantes, commission sur les ventes.</p>
+<p><strong>But des algorithmes.</strong> Fixé par l'entreprise selon son modèle économique : souvent maximiser le temps passé et les réactions (engagement).</p>
+<p><strong>Économie de l'attention.</strong> Les plateformes se disputent notre temps : défilement infini, lecture automatique, notifications, récompenses imprévisibles, séries. Des réglages permettent de reprendre la main.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>identifier le modèle économique d'une plateforme</li><li>expliquer le lien entre modèle économique et recommandations</li><li>repérer les procédés de captation et les réglages qui aident</li><li>mener l'audit de mon fil de recommandations</li></ul>` },
+    ]
+  },
+  {
+    id: "c2.4", num: "2.4", titre: "Modérer et chercher", resume: "Modération des contenus, moteurs de recherche, résultats sponsorisés",
+    etapes: [
+      { t: "lecon", titre: "La modération",
+        texte: `<p>Chaque minute, des centaines d'heures de vidéos sont publiées. La <strong>modération</strong> consiste à retirer ou à rendre moins visibles les contenus qui ne respectent pas :</p>
+<ul><li>la <strong>loi</strong> : contenus <strong>illicites</strong> (harcèlement, menaces, incitation à la haine, escroqueries…) ;</li><li>les <strong>règles de la plateforme</strong>, fixées dans ses conditions d'utilisation, qui peuvent interdire davantage (violence, nudité…).</li></ul>
+<p>Elle combine des <strong>outils automatiques</strong> (filtres, systèmes d'IA qui classent les contenus), des <strong>modérateurs humains</strong>, et les <strong>signalements</strong> des utilisateurs. Elle commet des erreurs dans les deux sens : des contenus acceptables retirés à tort, des contenus illicites laissés en ligne.</p>
+<aside class="savoir">Dans l'Union européenne, le <strong>règlement sur les services numériques</strong> (DSA), appliqué depuis 2024, oblige les plateformes à traiter les signalements de contenus illicites, à expliquer leurs décisions et le fonctionnement de leurs recommandations. Les très grandes plateformes doivent proposer un fil qui ne repose pas sur le profilage, et la publicité ciblée à partir du profil est interdite envers les mineurs. En France, la plateforme publique <strong>Pharos</strong> reçoit les signalements de contenus illicites.</aside>` },
+      { t: "tri", titre: "Qui modère le mieux ?", q: "Pour chaque situation, qu'est-ce qui convient le mieux ?", categories: ["Un outil automatique", "Une personne"],
+        items: [
+          { txt: "Repérer, parmi des millions de publications, des copies d'une image déjà identifiée comme illicite.", cat: 0, expl: "Une tâche répétitive, à très grande échelle." },
+          { txt: "Décider si une phrase est une moquerie entre amis ou du harcèlement.", cat: 1, expl: "Il faut comprendre le contexte : une personne." },
+          { txt: "Bloquer des messages contenant un lien d'arnaque connu.", cat: 0, expl: "Une règle simple, appliquée partout." },
+          { txt: "Examiner la contestation d'un utilisateur dont la vidéo a été retirée.", cat: 1, expl: "Le DSA impose un recours, qui suppose un examen humain." },
+        ] },
+      { t: "quiz", titre: "Les erreurs de la modération",
+        intro: "Un outil automatique examine 1 000 publications : 40 sont réellement contraires aux règles. Il en retire 50, dont 30 réellement contraires.",
+        questions: [
+          { q: "Combien de publications acceptables ont été retirées à tort ?", choix: ["10", "20", "30"], bon: 1, expl: "50 retirées, dont 30 contraires : 20 retirées à tort." },
+          { q: "Combien de publications contraires aux règles sont restées en ligne ?", choix: ["10", "20", "40"], bon: 0, expl: "40 − 30 = 10." },
+          { q: "Si l'on rend l'outil plus sévère, il retire davantage de publications. Qu'observe-t-on en général ?", choix: ["Moins de contenus contraires restent en ligne, mais plus de contenus acceptables sont retirés.", "Les deux erreurs disparaissent.", "Rien ne change."], bon: 0, expl: "Comme pour le seuil d'un filtre (question 3) : diminuer une erreur augmente souvent l'autre." },
+        ] },
+      { t: "lecon", titre: "Comment fonctionne un moteur de recherche ?",
+        texte: `<ol class="phases"><li><strong>Explorer</strong> des programmes, les robots d'exploration, parcourent le Web en suivant les liens d'une page à l'autre</li><li><strong>Indexer</strong> pour chaque mot, le moteur range la liste des pages qui le contiennent : c'est l'index, comme celui d'un livre</li><li><strong>Classer</strong> à chaque requête, il retrouve dans l'index les pages qui contiennent les mots demandés, puis les range</li></ol>
+<p>Le <strong>classement</strong> combine de nombreux critères : la <strong>pertinence</strong> (les mots de la requête sont-ils dans le titre, dans le texte ?), la <strong>popularité</strong> (combien de pages font un lien vers celle-ci ?), la fraîcheur, la langue, la localisation et parfois l'historique de l'utilisateur.</p>
+<aside class="retenir">En tête des résultats apparaissent souvent des <strong>résultats sponsorisés</strong> : des annonceurs paient pour s'afficher quand on tape certains mots. Ils sont signalés par une mention comme « Sponsorisé » ou « Annonce ». Le premier résultat n'est donc pas forcément le plus pertinent.</aside>` },
+      { t: "quiz", titre: "Lire une page de résultats",
+        intro: "Voici la page de résultats d'un moteur de recherche (fictif) pour la requête « chaussures de course débutant ».",
+        doc: `<ol class="resultats"><li><small>Sponsorisé</small><strong>Coursa : -30 % sur toute la collection</strong><span>coursa-boutique.example</span></li><li><small>Sponsorisé</small><strong>Foulée+ : livraison gratuite dès 50 €</strong><span>fouleeplus.example</span></li><li><strong>Bien choisir ses premières chaussures de course : le guide</strong><span>federation-athletisme.example</span></li><li><strong>Débuter la course à pied : 7 erreurs à éviter</strong><span>magazine-sante.example</span></li><li><strong>Chaussures de course : notre comparatif de 12 modèles</strong><span>association-consommateurs.example</span></li></ol>`,
+        questions: [
+          { q: "Combien de résultats sont des annonces payées ?", choix: ["0", "2", "5"], bon: 1, expl: "Les deux premiers portent la mention « Sponsorisé »." },
+          { q: "Pourquoi « Coursa » apparaît-il en premier ?", choix: ["C'est la page la plus pertinente.", "La marque a payé pour apparaître sur ces mots.", "C'est la page la plus récente."], bon: 1, expl: "Un résultat sponsorisé n'est pas classé selon sa pertinence." },
+          { q: "Quel est le premier résultat non payé ?", choix: ["Foulée+", "Le guide de la fédération d'athlétisme", "Le comparatif"], bon: 1, expl: "Le troisième résultat, classé par le moteur." },
+          { q: "Pourquoi deux élèves qui tapent la même requête peuvent-ils obtenir des résultats différents ?", choix: ["Parce que le moteur tire les résultats au hasard.", "Parce que le classement peut dépendre de la localisation, de la langue et de l'historique.", "C'est impossible."], bon: 1, expl: "Le classement peut être personnalisé." },
+        ] },
+      { t: "code", titre: "Un score de pertinence", d: 2,
+        caches: ["score('a b c', ['a', 'c'])", "score('', ['a'])"],
+        enonce: `<p>Un moteur très simple classe les pages selon le nombre de mots de la requête qu'elles contiennent. Complète la fonction <code>score(texte, requete)</code> : elle reçoit le texte d'une page et la liste des mots de la requête, et renvoie le nombre de mots de la requête présents dans le texte.</p><p><code>texte.split()</code> découpe le texte en une liste de mots.</p>`,
+        depart: `def score(texte, requete):
+    mots = texte.split()
+    n = 0
+    # à compléter
+    return n
+
+page = "bien choisir ses chaussures de course pour débuter"
+print(score(page, ["chaussures", "course", "débutant"]))`,
+        solution: `def score(texte, requete):
+    mots = texte.split()
+    n = 0
+    for m in requete:
+        if m in mots:
+            n = n + 1
+    return n
+
+page = "bien choisir ses chaussures de course pour débuter"
+print(score(page, ["chaussures", "course", "débutant"]))`,
+        tests: [{ appels: [["score('bien choisir ses chaussures de course pour débuter', ['chaussures', 'course', 'débutant'])", "2"], ["score('recette de crêpes', ['chaussures'])", "0"], ["score('course course course', ['course'])", "1"]] }],
+        indices: ["Parcours les mots de la requête : for m in requete:", "Si m in mots, ajoute 1 à n. Remarque : « débuter » et « débutant » sont des mots différents pour ce programme."] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Un contenu illicite est un contenu…", choix: ["qui déplaît à la plateforme.", "interdit par la loi.", "sponsorisé.", "ancien."], bon: 1, expl: "Les règles de la plateforme peuvent interdire davantage." },
+          { q: "Le règlement européen sur les services numériques (DSA) oblige notamment les plateformes à…", choix: ["supprimer toute publicité.", "traiter les signalements de contenus illicites et expliquer leurs décisions.", "fermer la nuit.", "vérifier chaque publication avant sa mise en ligne."], bon: 1, expl: "Et à expliquer le fonctionnement de leurs recommandations." },
+          { q: "L'index d'un moteur de recherche associe…", choix: ["à chaque mot, les pages qui le contiennent.", "à chaque utilisateur, son mot de passe.", "à chaque page, son prix.", "à chaque annonceur, ses clients."], bon: 0, expl: "Comme l'index d'un livre." },
+          { q: "Un résultat sponsorisé est…", choix: ["le plus pertinent.", "une annonce payée par un annonceur.", "choisi par le hasard.", "une page officielle."], bon: 1, expl: "Signalé par « Sponsorisé » ou « Annonce »." },
+          { q: "La popularité d'une page, pour un moteur, se mesure notamment…", choix: ["au nombre de liens qui pointent vers elle.", "à sa taille en octets.", "à sa couleur.", "au nombre de ses images."], bon: 0, expl: "Un lien est vu comme une recommandation de la page." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Modération.</strong> Retirer ou rendre moins visibles les contenus <strong>illicites</strong> et ceux contraires aux règles de la plateforme. Outils automatiques, modérateurs humains et signalements ; erreurs possibles dans les deux sens. Encadrée par le <strong>règlement sur les services numériques</strong> (DSA) ; signalements à <strong>Pharos</strong>.</p>
+<p><strong>Moteur de recherche.</strong> Explorer le Web (robots), <strong>indexer</strong> (pour chaque mot, les pages qui le contiennent), <strong>classer</strong> (pertinence, popularité, fraîcheur, localisation…).</p>
+<p><strong>Résultats sponsorisés.</strong> Des annonces payées, signalées comme telles, souvent en tête.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>dire ce qui relève de la loi et des règles d'une plateforme</li><li>expliquer les erreurs de la modération</li><li>décrire les trois étapes d'un moteur de recherche</li><li>repérer les résultats sponsorisés</li></ul>` },
+    ]
+  },
+  ]
 },
 {
   id: "p3", titre: "Comment un système d'IA est-il construit à partir de données, et d'où viennent ses biais ?", sous: "Règles écrites et paramètres ajustés ; arbre de décision ; neurone ; test, erreurs et biais",

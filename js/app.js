@@ -487,7 +487,7 @@ function etapeTri(z, c, i, e) {
 function etapeQuiz(z, c, i, e) {
   let n = 0, erreurs = 0; const N = e.questions.length;
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}${e.widget ? `<div class="widget"></div>` : ""}<div class="quiz-q"></div>`;
-  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme, codage: widgetCodage, numerisation: widgetNumerisation, table: widgetTable })[e.widget]($(".widget", z), e) : null;
+  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme, codage: widgetCodage, numerisation: widgetNumerisation, table: widgetTable, reco: widgetReco })[e.widget]($(".widget", z), e) : null;
   const zq = $(".quiz-q", z);
   const poser = () => {
     const q = e.questions[n]; let rate = false, fait = false;
@@ -919,6 +919,33 @@ function widgetTable(z, e) {
   $("#tw-t", z).onchange = $("#tw-s", z).onchange = () => { const c = $("#tw-t", z).value; tri = c === "" ? null : { c: +c, s: +$("#tw-s", z).value }; maj(); };
   z.addEventListener("click", ev => { const b = ev.target.closest("[data-suppr]"); if (b) { filtres.splice(+b.dataset.suppr, 1); maj(); } });
   majOps(); maj();
+  return { reveler() {} };
+}
+
+/* Widget « reco » : deux règles de recommandation.
+   e.reco = { contenus: [[nom, genre], ...], utilisateurs: [[nom, [indices aimés]], ...], depart: [indices aimés par l'élève] }
+   Règle 1 (goûts proches) : contenus aimés par l'utilisateur ou les utilisateurs qui ont le plus de contenus aimés en commun.
+   Règle 2 (contenus similaires) : contenus non aimés dont le genre est celui d'au moins un contenu aimé. */
+function widgetReco(z, e) {
+  const o = e.reco, C = o.contenus, U = o.utilisateurs, moi = new Set(o.depart || []);
+  z.innerHTML = `<div class="gen reco"><p class="reco-aide">Clique sur les cœurs de ta ligne pour indiquer ce que tu aimes.</p>
+    <div class="defile"><table class="donnees reco-t"><thead><tr><th>Utilisateur</th>${C.map(c => `<th><span>${h(c[0])}</span><small>${h(c[1])}</small></th>`).join("")}<th>En commun avec toi</th></tr></thead><tbody></tbody></table></div>
+    <div class="reco-regles"><div class="reco-r"><h3>Règle 1 : utilisateurs aux goûts proches</h3><div id="reco-1" aria-live="polite"></div></div><div class="reco-r"><h3>Règle 2 : contenus similaires</h3><div id="reco-2" aria-live="polite"></div></div></div></div>`;
+  const maj = () => {
+    const com = U.map(u => u[1].filter(k => moi.has(k)).length), max = Math.max(...com);
+    const proches = moi.size && max > 0 ? U.filter((_, j) => com[j] === max) : [];
+    $("tbody", z).innerHTML = `<tr class="moi"><th scope="row">Toi</th>${C.map((c, k) => `<td><button class="coeur" data-c="${k}" aria-pressed="${moi.has(k)}" aria-label="${moi.has(k) ? "Retirer" : "Aimer"} : ${h(c[0])}">${moi.has(k) ? "♥" : "♡"}</button></td>`).join("")}<td>—</td></tr>` +
+      U.map((u, j) => `<tr class="${proches.includes(u) ? "proche" : ""}"><th scope="row">${h(u[0])}</th>${C.map((_, k) => `<td>${u[1].includes(k) ? `<span class="aime${moi.has(k) ? " commun" : ""}">♥</span>` : ""}</td>`).join("")}<td>${com[j]}</td></tr>`).join("");
+    const liste = ks => ks.length ? `<ul>${ks.map(k => `<li>${h(C[k][0])} <small>(${h(C[k][1])})</small></li>`).join("")}</ul>` : `<p class="muet">Aucune recommandation.</p>`;
+    if (!moi.size) { $("#reco-1", z).innerHTML = $("#reco-2", z).innerHTML = `<p class="muet">Aime au moins un contenu.</p>`; return; }
+    const r1 = [...new Set(proches.flatMap(u => u[1]))].filter(k => !moi.has(k)).sort((a, b) => a - b);
+    const genres = new Set([...moi].map(k => C[k][1]));
+    const r2 = C.map((c, k) => k).filter(k => !moi.has(k) && genres.has(C[k][1]));
+    $("#reco-1", z).innerHTML = (proches.length ? `<p>Goûts les plus proches : <strong>${proches.map(u => h(u[0])).join(", ")}</strong> (${max} contenu${max > 1 ? "s" : ""} en commun).</p>` : `<p>Personne n'a de contenu en commun avec toi.</p>`) + liste(r1);
+    $("#reco-2", z).innerHTML = `<p>Genre${genres.size > 1 ? "s" : ""} que tu aimes : <strong>${[...genres].map(h).join(", ")}</strong>.</p>` + liste(r2);
+  };
+  z.addEventListener("click", ev => { const b = ev.target.closest("[data-c]"); if (!b) return; const k = +b.dataset.c; moi.has(k) ? moi.delete(k) : moi.add(k); maj(); $(`[data-c="${k}"]`, z).focus(); });
+  maj();
   return { reveler() {} };
 }
 

@@ -22,7 +22,10 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
 - Question 1 rédigée (chapitres 1.1 à 1.4) : bits, octets, codage exact ou approché d'un texte, d'une image et d'un son,
   compression ; fichiers, formats et métadonnées ; tables, filtres et tris ; traces numériques, cookies, RGPD et droits.
   Pas de Python dans cette question : la programmation commence à la question 2.
-- Questions 2 et 5 : annoncées, pas encore rédigées.
+- Question 2 rédigée (chapitres 2.1 à 2.4) : algorithmes et Python (variables, conditions, boucles, nombre d'opérations),
+  deux règles de recommandation et bulles de filtre, modèles économiques et économie de l'attention (audit de son fil),
+  modération, moteurs de recherche et résultats sponsorisés.
+- Question 5 : annoncée, pas encore rédigée.
 - À faire avant la rentrée 2027 : un espace professeur propre à cette version (les codes élèves actuels sont
   lus par rapport aux chapitres du site principal).
 - `2027/js/contenu.js` et `2027/js/lexique.js` contiennent le contenu ; le moteur (`js/app.js`, `js/moteur.js`,
@@ -35,6 +38,7 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
   pour classer des exemples à deux descripteurs), widget `bigramme` (modèle bigramme sur un ou plusieurs corpus,
   avec les fréquences des mots suivants), widget `codage` (codes ASCII et octets d'un texte saisi), widget
   `numerisation` (échantillonnage et quantification d'un son), widget `table` (filtres et tris sur une table),
+  widget `reco` (deux règles de recommandation sur des goûts que l'élève coche),
   seuil réglable dans les ateliers (`seuilVar`).
 - Vérification : `cd tests && node verifier.js ../2027` (lancée aussi par la publication automatique).
 
