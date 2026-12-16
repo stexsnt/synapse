@@ -1476,7 +1476,243 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
 },
 {
   id: "p5", titre: "Que faut-il pour traiter, transmettre et stocker les données, et à quel coût pour l'environnement ?", sous: "Réseaux et centres de données ; copies et souveraineté ; cybersécurité ; impacts et sobriété",
-  chapitres: [{ id: "c5", num: "5", titre: "Infrastructures, sécurité, environnement", resume: "", etapes: [] }]
+  chapitres: [
+  {
+    id: "c5.1", num: "5.1", titre: "Le voyage d'une donnée", resume: "Réseaux, routeurs, serveurs, centres de données ; copies ; cycle de vie d'une donnée",
+    etapes: [
+      { t: "qcm", titre: "Une photo, combien de copies ?", q: "Tu envoies une photo dans un groupe de messagerie de 5 personnes (toi compris). Combien de copies de cette photo existent, au minimum, quelques minutes plus tard ?",
+        choix: ["1", "2", "5", "6 ou plus"], bon: 3,
+        expl: "Une sur ton téléphone, une sur le serveur de la messagerie, une sur le téléphone de chacun des 4 destinataires : déjà 6, sans compter les sauvegardes automatiques de chaque téléphone et les copies techniques du serveur." },
+      { t: "lecon", titre: "Les infrastructures",
+        texte: `<p>Le « nuage » (<em>cloud</em>) n'a rien d'immatériel. Une donnée envoyée depuis un téléphone voyage dans des <strong>infrastructures</strong> bien réelles :</p>
+<ol class="phases"><li><strong>Terminal</strong> le téléphone ou l'ordinateur, qui produit et affiche les données</li><li><strong>Accès</strong> la box et le Wi-Fi, ou l'antenne du réseau mobile</li><li><strong>Réseau</strong> des câbles, souvent en fibre optique, y compris des câbles sous-marins entre continents, reliés par des <strong>routeurs</strong> qui orientent les données</li><li><strong>Serveur</strong> un ordinateur qui stocke les données et répond aux demandes, rangé avec des milliers d'autres dans un <strong>centre de données</strong></li></ol>
+<p>Les données ne voyagent pas d'un bloc : elles sont découpées en <strong>paquets</strong>, qui portent l'<strong>adresse IP</strong> de leur destinataire. Chaque routeur envoie chaque paquet vers le routeur suivant, jusqu'à destination, où les paquets sont réassemblés.</p>
+<p>Le <strong>cloud</strong> désigne le fait d'utiliser des serveurs distants, ceux d'un fournisseur, pour stocker ses données ou faire tourner des logiciels.</p>` },
+      { t: "ordre", texte: true, titre: "Le trajet d'un message", q: "Range dans l'ordre le trajet d'un message envoyé depuis ton téléphone à un ami, via une messagerie.",
+        lignes: ["Le téléphone découpe le message en paquets.", "Les paquets passent par l'antenne du réseau mobile.", "Des routeurs les orientent de proche en proche dans le réseau.", "Le serveur de la messagerie, dans un centre de données, reçoit le message et l'enregistre.", "Le serveur l'envoie au téléphone de ton ami, qui réassemble les paquets."],
+        expl: "Même pour un ami assis à côté de toi, le message passe en général par le serveur de la messagerie, parfois sur un autre continent." },
+      { t: "tri", titre: "Qui fait quoi ?", q: "Associe chaque élément à son rôle.", categories: ["Transporter les données", "Stocker et traiter les données", "Produire et afficher les données"],
+        items: [
+          { txt: "Un câble sous-marin en fibre optique.", cat: 0, expl: "Il relie les continents." },
+          { txt: "Un routeur.", cat: 0, expl: "Il oriente les paquets." },
+          { txt: "Un serveur dans un centre de données.", cat: 1, expl: "Il stocke et répond aux demandes." },
+          { txt: "Une tablette.", cat: 2, expl: "Un terminal." },
+          { txt: "Une antenne de réseau mobile.", cat: 0, expl: "Elle relie le téléphone au réseau." },
+          { txt: "Un ordinateur portable.", cat: 2, expl: "Un terminal." },
+        ] },
+      { t: "lecon", titre: "Les copies d'une donnée",
+        texte: `<p>Une donnée est presque toujours <strong>copiée</strong>, et souvent sans qu'on le sache :</p>
+<ul><li><strong>en transit</strong> : des copies temporaires sont faites dans les routeurs et les serveurs qu'elle traverse ;</li><li>par <strong>réplication</strong> : les fournisseurs gardent chaque donnée sur plusieurs serveurs, parfois dans plusieurs centres de données, pour ne pas la perdre si une machine tombe en panne ;</li><li>par <strong>sauvegarde</strong> : téléphones et applications font des copies automatiques vers le cloud ;</li><li>par les <strong>autres</strong> : un destinataire peut enregistrer, transférer, faire une capture d'écran.</li></ul>
+<aside class="retenir">Supprimer une donnée de son téléphone ne la supprime pas partout. Une fois partagée, on ne contrôle plus toutes ses copies.</aside>` },
+      { t: "predire", titre: "Compter les copies",
+        code: `copies = 1                # sur ton téléphone
+copies = copies + 1       # sur le serveur de la messagerie
+groupe = ["Ana", "Bilal", "Chloé", "Dylan"]
+for ami in groupe:
+    copies = copies + 1   # sur le téléphone de chaque ami
+sauvegardes = 0
+for ami in groupe:
+    if ami != "Dylan":
+        sauvegardes = sauvegardes + 1
+print(copies, copies + sauvegardes)`,
+        attendu: "6 9",
+        expl: "1 + 1 + 4 = 6 copies ; trois amis ont une sauvegarde automatique : 6 + 3 = 9." },
+      { t: "lecon", titre: "Le cycle de vie d'une donnée",
+        texte: `<ol class="phases"><li><strong>Création</strong> une photo est prise, un formulaire rempli, une trace enregistrée</li><li><strong>Transmission</strong> elle voyage dans le réseau</li><li><strong>Stockage</strong> elle est enregistrée sur un ou plusieurs serveurs, et copiée</li><li><strong>Traitement</strong> elle est utilisée : affichée, analysée, utilisée pour des recommandations ou pour ajuster les paramètres d'un système d'IA</li><li><strong>Archivage</strong> elle est conservée, moins accessible, pendant une durée fixée</li><li><strong>Suppression</strong> elle est effacée, en principe avec toutes ses copies</li></ol>
+<p>Le RGPD impose une <strong>durée de conservation</strong> limitée pour les données personnelles : une organisation ne peut pas les garder indéfiniment sans raison.</p>` },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Un routeur sert à…", choix: ["stocker les photos.", "orienter les paquets de données vers leur destination.", "afficher les pages web.", "chiffrer les mots de passe."], bon: 1, expl: "De proche en proche." },
+          { q: "Le cloud, c'est…", choix: ["un stockage sans matériel.", "l'utilisation de serveurs distants, dans des centres de données.", "un type de câble.", "un réseau Wi-Fi."], bon: 1, expl: "Des machines bien réelles." },
+          { q: "La réplication d'une donnée sert à…", choix: ["la rendre plus légère.", "ne pas la perdre si un serveur tombe en panne.", "la rendre publique.", "la supprimer."], bon: 1, expl: "Plusieurs copies sur plusieurs serveurs." },
+          { q: "Après avoir supprimé une photo partagée de ton téléphone…", choix: ["elle disparaît partout.", "des copies peuvent subsister ailleurs.", "elle disparaît au bout d'une heure.", "elle est envoyée à la CNIL."], bon: 1, expl: "Serveurs, destinataires, sauvegardes." },
+          { q: "Sur Internet, les données voyagent…", choix: ["d'un seul bloc.", "découpées en paquets.", "uniquement par satellite.", "sous forme de papier."], bon: 1, expl: "Réassemblés à l'arrivée." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Infrastructures.</strong> Terminaux, accès (box, antennes), réseau (câbles, fibre, câbles sous-marins, <strong>routeurs</strong>), <strong>serveurs</strong> rangés dans des <strong>centres de données</strong>. Le <strong>cloud</strong> : des serveurs distants.</p>
+<p><strong>Paquets.</strong> Les données sont découpées en paquets, munis de l'adresse IP du destinataire.</p>
+<p><strong>Copies.</strong> En transit, par réplication, par sauvegarde, par les destinataires : une donnée partagée échappe à son auteur.</p>
+<p><strong>Cycle de vie.</strong> Création, transmission, stockage, traitement, archivage, suppression.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>décrire le trajet d'une donnée</li><li>dire le rôle d'un routeur, d'un serveur, d'un centre de données</li><li>compter les copies d'une donnée partagée</li><li>citer les étapes du cycle de vie d'une donnée</li></ul>` },
+    ]
+  },
+  {
+    id: "c5.2", num: "5.2", titre: "Où sont mes données ?", resume: "Stockage local ou distant, droit applicable, souveraineté numérique",
+    etapes: [
+      { t: "lecon", titre: "Local ou distant",
+        texte: `<p>Une donnée peut être stockée :</p>
+<ul><li><strong>en local</strong> : sur le terminal lui-même ou sur une clé USB, un disque. On la contrôle, mais on la perd si l'appareil casse ou est volé ;</li><li><strong>à distance</strong> : sur les serveurs d'un fournisseur (cloud). Elle est accessible partout et répliquée, mais elle dépend du fournisseur, de son pays et de ses règles.</li></ul>
+<p>Selon l'ADEME et l'Arcep, plus de la moitié des usages numériques des Français (environ 53 % en 2022) reposent sur des centres de données situés <strong>à l'étranger</strong>.</p>` },
+      { t: "lecon", titre: "Quel droit s'applique ?",
+        texte: `<p>Le droit qui protège une donnée dépend de plusieurs choses : le pays de l'utilisateur, le pays où elle est stockée, et le pays de l'entreprise qui la stocke.</p>
+<ul><li>Le <strong>RGPD</strong> s'applique à toute organisation, même étrangère, qui traite les données de personnes situées dans l'Union européenne. Un transfert de données personnelles hors de l'Union n'est permis que vers des pays qui offrent une protection jugée suffisante, ou avec des garanties.</li><li>Certaines lois étrangères ont une portée hors de leurs frontières. Aux États-Unis, le <strong>CLOUD Act</strong> (2018) permet aux autorités de demander à une entreprise américaine les données qu'elle détient, même si elles sont stockées dans un centre de données en Europe.</li></ul>
+<p>La <strong>souveraineté numérique</strong> est la capacité d'un pays, ou de l'Europe, à maîtriser ses infrastructures, ses données et les règles qui s'y appliquent. En France, l'ANSSI (Agence nationale de la sécurité des systèmes d'information) délivre une qualification, <strong>SecNumCloud</strong>, aux offres de cloud qui respectent des exigences élevées de sécurité et de protection contre les lois étrangères. Les administrations l'exigent pour leurs données les plus sensibles.</p>` },
+      { t: "quiz", titre: "Trois services, trois situations",
+        intro: "Une association de lycéens compare trois services de stockage (inventés) pour les fiches d'inscription de ses membres.",
+        doc: `<table class="donnees large"><thead><tr><th>Service</th><th>Siège de l'entreprise</th><th>Lieu des serveurs</th></tr></thead><tbody><tr><td>Nuagix</td><td>États-Unis</td><td>Irlande (Union européenne)</td></tr><tr><td>Stockr</td><td>France</td><td>France</td></tr><tr><td>Datapol</td><td>pays hors de l'Union européenne, sans protection jugée suffisante</td><td>ce même pays</td></tr></tbody></table>`,
+        questions: [
+          { q: "Le RGPD s'applique-t-il à Nuagix pour les données de ces lycéens ?", choix: ["Non, l'entreprise est américaine.", "Oui : elle traite les données de personnes situées dans l'Union européenne.", "Seulement le week-end."], bon: 1, expl: "Le RGPD s'applique quel que soit le pays de l'entreprise." },
+          { q: "Les autorités américaines peuvent-elles demander à Nuagix ces données ?", choix: ["Non, elles sont en Irlande.", "Oui : le CLOUD Act vise les entreprises américaines, où que soient leurs serveurs.", "Seulement avec l'accord de chaque lycéen."], bon: 1, expl: "C'est un enjeu de souveraineté." },
+          { q: "L'association peut-elle stocker ces fiches chez Datapol ?", choix: ["Oui, sans condition.", "Pas sans garanties particulières : c'est un transfert hors de l'Union vers un pays sans protection jugée suffisante.", "Oui, si les fiches sont en PDF."], bon: 1, expl: "Le RGPD encadre ces transferts." },
+          { q: "Quel service offre le plus de maîtrise sur le droit applicable ?", choix: ["Nuagix", "Stockr", "Datapol"], bon: 1, expl: "Entreprise et serveurs en France : seul le droit français et européen s'applique." },
+        ] },
+      { t: "tri", titre: "Souveraineté ou dépendance ?", q: "Chaque choix renforce-t-il la souveraineté numérique, ou crée-t-il une dépendance ?", categories: ["Renforce la souveraineté", "Crée une dépendance"],
+        items: [
+          { txt: "Un ministère stocke ses données sensibles dans une offre qualifiée SecNumCloud.", cat: 0, expl: "Exigences de sécurité et protection contre les lois étrangères." },
+          { txt: "Toutes les écoles d'un pays utilisent le logiciel d'une seule entreprise étrangère, dans un format propriétaire.", cat: 1, expl: "Changer de fournisseur devient très difficile." },
+          { txt: "Une région utilise des logiciels libres et des formats ouverts.", cat: 0, expl: "Elle peut changer de prestataire sans perdre ses données." },
+          { txt: "Un hôpital confie ses dossiers à un fournisseur soumis à une loi étrangère à portée extraterritoriale.", cat: 1, expl: "Des autorités étrangères pourraient y accéder." },
+        ] },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Le RGPD s'applique à une entreprise américaine qui traite les données de lycéens français ?", choix: ["Oui.", "Non.", "Seulement si ses serveurs sont en France."], bon: 0, expl: "Il protège les personnes situées dans l'Union." },
+          { q: "La souveraineté numérique, c'est…", choix: ["interdire Internet.", "la capacité d'un pays à maîtriser ses infrastructures, ses données et les règles qui s'y appliquent.", "n'utiliser que des logiciels payants.", "avoir le réseau le plus rapide."], bon: 1, expl: "Maîtrise et indépendance." },
+          { q: "Le CLOUD Act est…", choix: ["une loi européenne.", "une loi américaine qui permet de demander des données aux entreprises américaines, même stockées à l'étranger.", "un type de serveur.", "une qualification de l'ANSSI."], bon: 1, expl: "2018." },
+          { q: "Un stockage local…", choix: ["est accessible de partout.", "est sous notre contrôle, mais peut être perdu si l'appareil casse.", "est toujours chiffré.", "n'existe plus."], bon: 1, expl: "D'où l'intérêt de sauvegardes." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Stockage.</strong> En local (contrôle, mais risque de perte) ou à distance dans le cloud (accessible, répliqué, mais dépendant du fournisseur et de son pays). Plus de la moitié des usages des Français reposent sur des centres de données à l'étranger.</p>
+<p><strong>Droit applicable.</strong> Le <strong>RGPD</strong> protège les personnes situées dans l'Union, quel que soit le pays de l'entreprise, et encadre les transferts hors de l'Union. Des lois étrangères, comme le <strong>CLOUD Act</strong> américain, ont une portée extraterritoriale.</p>
+<p><strong>Souveraineté numérique.</strong> Maîtriser ses infrastructures, ses données et les règles applicables : offres qualifiées <strong>SecNumCloud</strong>, logiciels libres, formats ouverts.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>comparer stockage local et stockage distant</li><li>dire quel droit peut s'appliquer à une donnée</li><li>expliquer ce qu'est la souveraineté numérique</li></ul>` },
+    ]
+  },
+  {
+    id: "c5.3", num: "5.3", titre: "Protéger ses données", resume: "Sauvegarde, chiffrement, mots de passe, double authentification, hameçonnage",
+    etapes: [
+      { t: "qcm", titre: "Le SMS du colis", q: "Tu reçois ce SMS : « Votre colis est bloqué. Réglez 1,99 € de frais sous 24 h : colis-suivi-livraison.example ». Que fais-tu ?",
+        choix: ["Je clique pour ne pas perdre le colis.", "Je ne clique pas : je vérifie sur le site officiel du transporteur, en tapant moi-même son adresse.", "Je réponds au SMS pour demander des précisions.", "Je le transfère à mes amis pour les prévenir, avec le lien."], bon: 1,
+        expl: "Urgence, petite somme, lien vers un site inconnu : ce sont les signes d'un hameçonnage. Le but est de récupérer tes coordonnées bancaires. On peut le signaler en le transférant au 33700." },
+      { t: "lecon", titre: "Les menaces et les parades",
+        texte: `<p>La <strong>cybersécurité</strong> désigne l'ensemble des moyens qui protègent les données et les systèmes contre la perte, le vol et la malveillance.</p>
+<table class="donnees large"><thead><tr><th>Menace</th><th>Parade</th></tr></thead><tbody>
+<tr><td>Panne, perte, vol de l'appareil, <strong>rançongiciel</strong> (logiciel qui bloque les fichiers et exige une rançon)</td><td><strong>Sauvegarde</strong> : règle 3-2-1 : 3 copies, sur 2 supports différents, dont 1 hors du lieu habituel</td></tr>
+<tr><td>Interception des données pendant leur voyage</td><td><strong>Chiffrement</strong> : les données sont transformées pour être illisibles sans la clé. Le cadenas et « https » dans le navigateur indiquent une connexion chiffrée ; le <strong>chiffrement de bout en bout</strong> rend les messages illisibles même pour le serveur de la messagerie</td></tr>
+<tr><td>Mot de passe deviné ou volé</td><td>Mots de passe <strong>longs</strong>, <strong>différents</strong> pour chaque compte, un gestionnaire de mots de passe, et la <strong>double authentification</strong> : un second élément (code reçu, application, clé) est demandé en plus du mot de passe</td></tr>
+<tr><td><strong>Hameçonnage</strong> : faux message qui imite une banque, un transporteur, l'administration</td><td>Ne pas cliquer, vérifier par un autre moyen, signaler (33700 pour les SMS, cybermalveillance.gouv.fr)</td></tr>
+<tr><td>Failles des logiciels</td><td><strong>Mises à jour</strong> régulières</td></tr></tbody></table>` },
+      { t: "quiz", titre: "La force d'un mot de passe", widget: "mdp", mdp: { depart: "azerty12" },
+        intro: "Teste des exemples (jamais tes vrais mots de passe). Le nombre de combinaisons est n × n × … × n (L facteurs), où n est le nombre de caractères possibles et L la longueur : c'est le même calcul qu'avec les bits de la question 1.",
+        questions: [
+          { q: "Pour « azerty12 », combien de temps pour essayer toutes les combinaisons ?", choix: ["Moins d'une seconde", "Environ 4,7 minutes", "Environ 110 ans"], bon: 1, expl: "36 caractères possibles (minuscules et chiffres), 8 caractères : 36⁸ ≈ 2,8 × 10¹² combinaisons. Et comme il commence par « azerty », il serait trouvé bien plus vite encore." },
+          { q: "Tape « motdepassesur » (13 minuscules), puis « Mdp2!xQ » (7 caractères variés). Lequel résiste le plus longtemps ?", choix: ["« Mdp2!xQ », grâce aux caractères variés.", "« motdepassesur », grâce à sa longueur."], bon: 1, expl: "26¹³ ≈ 2,5 × 10¹⁸ contre 95⁷ ≈ 7 × 10¹³ : la longueur compte davantage. Mais une suite de mots courants reste vulnérable aux attaques par dictionnaire." },
+          { q: "Ajouter un caractère choisi parmi n possibilités multiplie le nombre de combinaisons par…", choix: ["2", "n", "10"], bon: 1, expl: "Chaque caractère ajouté apporte un facteur n de plus dans le produit." },
+          { q: "Ton mot de passe est très long, mais un site où tu l'utilises se fait voler sa base de données. Qu'est-ce qui protège encore tes autres comptes ?", choix: ["Rien.", "Avoir un mot de passe différent pour chaque compte, et la double authentification.", "Changer de téléphone."], bon: 1, expl: "Le mot de passe volé ne sert alors que sur un seul site, et ne suffit pas seul." },
+        ] },
+      { t: "code", titre: "Un vérificateur de mot de passe", d: 2,
+        caches: ["est_robuste('abcdefghijk1')", "est_robuste('123456789012')", "est_robuste('abcdefghijklmnop')"],
+        enonce: `<p>Un site refuse les mots de passe trop faibles. Complète la fonction <code>est_robuste(mdp)</code> : elle doit renvoyer <code>True</code> si le mot de passe a <strong>au moins 12 caractères</strong> et contient <strong>au moins un chiffre</strong>, et <code>False</code> sinon.</p><p><code>len(mdp)</code> donne la longueur ; <code>c in "0123456789"</code> teste si le caractère <code>c</code> est un chiffre.</p>`,
+        depart: `def est_robuste(mdp):
+    chiffre = False
+    for c in mdp:
+        # à compléter : passer chiffre à True si c est un chiffre
+        pass
+    # à compléter : renvoyer True seulement si les deux conditions sont vraies
+    return False
+
+print(est_robuste("azerty12"))
+print(est_robuste("lavachesauteaudessus7"))`,
+        solution: `def est_robuste(mdp):
+    chiffre = False
+    for c in mdp:
+        if c in "0123456789":
+            chiffre = True
+    return len(mdp) >= 12 and chiffre
+
+print(est_robuste("azerty12"))
+print(est_robuste("lavachesauteaudessus7"))`,
+        tests: [{ appels: [["est_robuste('azerty12')", "False"], ["est_robuste('lavachesauteaudessus7')", "True"], ["est_robuste('lavachesauteaudessus')", "False"], ["est_robuste('a1')", "False"]] }],
+        indices: ["Dans la boucle : if c in \"0123456789\": puis chiffre = True", "À la fin : return len(mdp) >= 12 and chiffre"] },
+      { t: "tri", titre: "Hameçonnage ou message légitime ?", q: "Classe ces messages (tous inventés).", categories: ["Probablement de l'hameçonnage", "Plutôt légitime"],
+        items: [
+          { txt: "« Votre compte sera fermé dans 2 heures. Confirmez votre mot de passe ici : banque-securite-verif.example »", cat: 0, expl: "Urgence, demande de mot de passe, adresse inconnue : une banque ne demande jamais son mot de passe." },
+          { txt: "Une notification dans l'application officielle de ton lycée, que tu as ouverte toi-même.", cat: 1, expl: "Tu es allé toi-même dans l'application officielle." },
+          { txt: "« Félicitations ! Vous avez gagné un téléphone. Payez seulement les frais de port. »", cat: 0, expl: "Trop beau pour être vrai, et un paiement demandé." },
+          { txt: "« Ton code de connexion est 483 920. Ne le communique à personne. » juste après que tu t'es connecté.", cat: 1, expl: "Un code de double authentification que tu viens de demander." },
+          { txt: "Un message d'un ami : « Regarde, c'est toi sur cette vidéo ?? » avec un lien raccourci, alors qu'il ne t'écrit jamais comme ça.", cat: 0, expl: "Son compte a peut-être été piraté : vérifie auprès de lui autrement." },
+        ] },
+      { t: "lecon", titre: "Ta production : ton plan de protection",
+        texte: `<p>Rédige ton plan de protection personnel, en une page :</p>
+<ol><li><strong>Inventaire</strong> : tes appareils et tes trois comptes les plus importants (messagerie, réseau social, ENT…).</li><li><strong>Sauvegarde</strong> : où sont aujourd'hui tes photos et tes documents importants ? Combien de copies, sur quels supports ? Que faudrait-il pour respecter la règle 3-2-1 ?</li><li><strong>Comptes</strong> : sont-ils protégés par des mots de passe différents ? La double authentification est-elle activée ?</li><li><strong>Mises à jour</strong> : tes appareils se mettent-ils à jour automatiquement ?</li><li><strong>Trois actions</strong> que tu t'engages à faire cette semaine.</li></ol>
+<p>N'écris aucun mot de passe dans ce document.</p>` },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "La règle de sauvegarde 3-2-1, c'est…", choix: ["3 mots de passe, 2 comptes, 1 téléphone.", "3 copies, sur 2 supports différents, dont 1 hors du lieu habituel.", "sauvegarder 3 fois par jour.", "3 Go, 2 Mo, 1 ko."], bon: 1, expl: "Pour survivre à une panne, un vol, un incendie, un rançongiciel." },
+          { q: "La double authentification…", choix: ["demande deux fois le même mot de passe.", "demande un second élément, comme un code reçu, en plus du mot de passe.", "remplace le mot de passe.", "chiffre le disque."], bon: 1, expl: "Un mot de passe volé ne suffit plus." },
+          { q: "Le cadenas et « https » dans le navigateur signifient que…", choix: ["le site est forcément honnête.", "la connexion entre toi et le site est chiffrée.", "le site est français.", "le site n'utilise pas de cookies."], bon: 1, expl: "Un site d'hameçonnage peut aussi avoir un cadenas." },
+          { q: "Qu'est-ce qui rend un mot de passe choisi au hasard le plus difficile à trouver ?", choix: ["Sa longueur.", "Son premier caractère.", "Le fait qu'il contienne son prénom."], bon: 0, expl: "Chaque caractère de plus multiplie les combinaisons." },
+          { q: "Un rançongiciel…", choix: ["bloque les fichiers et réclame une rançon.", "accélère l'ordinateur.", "est un antivirus.", "est un type de câble."], bon: 0, expl: "La meilleure parade : des sauvegardes déconnectées." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Cybersécurité.</strong> Protéger données et systèmes contre la perte, le vol et la malveillance.</p>
+<p><strong>Sauvegarde.</strong> Règle 3-2-1 : 3 copies, 2 supports, 1 hors du lieu habituel. Parade aux pannes, vols et rançongiciels.</p>
+<p><strong>Chiffrement.</strong> Rendre les données illisibles sans la clé ; https ; chiffrement de bout en bout.</p>
+<p><strong>Mots de passe.</strong> n<sup>L</sup> combinaisons : la longueur compte le plus. Un mot de passe différent par compte, un gestionnaire, et la <strong>double authentification</strong>.</p>
+<p><strong>Hameçonnage.</strong> Urgence, gain, demande de paiement ou de mot de passe, adresse inconnue : ne pas cliquer, vérifier autrement, signaler.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>appliquer la règle 3-2-1</li><li>calculer le nombre de combinaisons d'un mot de passe</li><li>repérer un message d'hameçonnage</li><li>rédiger mon plan de protection</li></ul>` },
+    ]
+  },
+  {
+    id: "c5.4", num: "5.4", titre: "L'empreinte du numérique", resume: "Impacts directs et indirects, fabrication, obsolescence, effet rebond, efficacité et sobriété",
+    etapes: [
+      { t: "qcm", titre: "D'où vient l'empreinte ?", q: "En France, quelle part de l'empreinte carbone du numérique est due aux terminaux (téléphones, ordinateurs, écrans, téléviseurs…), selon l'ADEME et l'Arcep ?",
+        choix: ["Environ 5 %", "Environ 20 %", "Environ 50 %", "Environ 95 %"], bon: 2,
+        expl: "Environ 50 % en 2022, surtout à cause de leur fabrication ; les centres de données en représentent environ 46 %, et les réseaux environ 4 %. Le numérique pèse au total 4,4 % de l'empreinte carbone de la France." },
+      { t: "lecon", titre: "Impacts directs et indirects",
+        texte: `<p>Les <strong>impacts directs</strong> du numérique viennent du matériel lui-même, sur tout son cycle de vie :</p>
+<ul><li><strong>fabrication</strong> : extraction de métaux (cuivre, cobalt, terres rares…), énergie et eau pour fabriquer les puces et les écrans ;</li><li><strong>utilisation</strong> : électricité des terminaux, des réseaux et des centres de données, eau pour refroidir les serveurs ;</li><li><strong>fin de vie</strong> : déchets électroniques, encore trop peu recyclés.</li></ul>
+<p>Pour un téléphone ou un ordinateur, c'est la <strong>fabrication</strong> qui pèse le plus : le geste le plus efficace est donc de garder ses appareils plus longtemps.</p>
+<p>Les <strong>impacts indirects</strong> viennent de ce que le numérique change dans nos activités : la visioconférence peut éviter des déplacements, mais la livraison rapide de commandes en ligne peut en ajouter.</p>
+<table class="donnees"><thead><tr><th colspan="2">Le numérique en France, 2022 (ADEME-Arcep)</th></tr></thead><tbody><tr><th>Part de l'empreinte carbone nationale</th><td>4,4 %</td></tr><tr><th>Terminaux</th><td>environ 50 % de cette part</td></tr><tr><th>Centres de données</th><td>environ 46 %</td></tr><tr><th>Réseaux</th><td>environ 4 %</td></tr></tbody></table>` },
+      { t: "tri", titre: "Direct ou indirect ?", q: "Chaque impact est-il direct ou indirect ?", categories: ["Impact direct", "Impact indirect"],
+        items: [
+          { txt: "L'extraction du cobalt d'une batterie de téléphone.", cat: 0, expl: "La fabrication du matériel." },
+          { txt: "Les trajets en voiture évités grâce au télétravail.", cat: 1, expl: "Un changement d'activité, ici favorable." },
+          { txt: "L'électricité consommée par un centre de données.", cat: 0, expl: "L'utilisation du matériel." },
+          { txt: "Les camions de livraison supplémentaires dus aux achats en ligne.", cat: 1, expl: "Un changement d'activité, ici défavorable." },
+          { txt: "Un vieil ordinateur jeté avec les ordures ménagères.", cat: 0, expl: "La fin de vie du matériel." },
+        ] },
+      { t: "lecon", titre: "Obsolescence et effet rebond",
+        texte: `<p>Un appareil devient <strong>obsolète</strong> quand on le remplace alors qu'il pourrait encore servir :</p>
+<ul><li>obsolescence <strong>technique</strong> : panne, batterie usée, pièce introuvable ;</li><li>obsolescence <strong>logicielle</strong> : plus de mises à jour, des applications qui ne fonctionnent plus ;</li><li>obsolescence <strong>perçue</strong> : l'envie d'un modèle plus récent, entretenue par la publicité.</li></ul>
+<p>En France, réduire volontairement la durée de vie d'un produit est un délit depuis 2015, et un indice de réparabilité est affiché sur certains appareils depuis 2021.</p>
+<p>L'<strong>effet rebond</strong> : quand une technologie devient plus efficace, donc moins chère ou plus pratique, on l'utilise davantage, et la consommation totale peut augmenter au lieu de baisser.</p>
+<aside class="retenir">L'<strong>efficacité</strong> consiste à faire la même chose avec moins de ressources (une puce qui consomme moins). La <strong>sobriété</strong> consiste à interroger ses besoins et à réduire ses usages (garder son téléphone cinq ans, regarder une vidéo en définition adaptée à l'écran). Selon l'ADEME et l'Arcep, la sobriété est le levier le plus puissant pour limiter l'empreinte du numérique.</aside>` },
+      { t: "quiz", titre: "Garder son téléphone plus longtemps",
+        intro: "On suppose (ordres de grandeur) que la fabrication d'un téléphone représente l'essentiel de son empreinte, et qu'un téléphone est remplacé en moyenne tous les 2 ans et demi.",
+        questions: [
+          { q: "Sur 10 ans, combien de téléphones utilise-t-on si on le change tous les 2,5 ans ?", choix: ["2", "4", "10"], bon: 1, expl: "10 ÷ 2,5 = 4." },
+          { q: "Et si on le garde 5 ans ?", choix: ["2", "4", "5"], bon: 0, expl: "10 ÷ 5 = 2 : deux fois moins de fabrications." },
+          { q: "Quelle action réduit le plus l'empreinte d'un téléphone ?", choix: ["Supprimer ses vieux courriels.", "Le garder plus longtemps, le faire réparer, ou acheter un appareil reconditionné.", "Baisser la luminosité une fois."], bon: 1, expl: "On évite une fabrication." },
+        ] },
+      { t: "quiz", titre: "L'effet rebond",
+        intro: "La définition vidéo standard d'une plateforme devient deux fois plus efficace : chaque heure de vidéo demande deux fois moins de données. Dans le même temps, la plateforme passe en lecture automatique et le temps passé par utilisateur est multiplié par 3.",
+        questions: [
+          { q: "Comment évolue la quantité totale de données transférées ?", choix: ["Elle est divisée par 2.", "Elle est multipliée par 1,5.", "Elle ne change pas."], bon: 1, expl: "× 3 ÷ 2 = × 1,5." },
+          { q: "Quel phénomène est illustré ?", choix: ["L'obsolescence perçue.", "L'effet rebond.", "La réplication."], bon: 1, expl: "Le gain d'efficacité est dépassé par la hausse des usages." },
+          { q: "Lequel de ces gestes relève de la sobriété, et non de l'efficacité ?", choix: ["Un serveur plus économe.", "Désactiver la lecture automatique et choisir ce qu'on regarde.", "Une compression vidéo plus performante."], bon: 1, expl: "On réduit l'usage lui-même." },
+        ] },
+      { t: "lecon", titre: "Ta production : un bilan de la question 5",
+        texte: `<p>Choisis un usage numérique de ta vie quotidienne (partager des photos, regarder des séries, jouer en ligne…) et rédige une fiche d'une page qui répond aux questions du programme :</p>
+<ol><li><strong>Où</strong> sont stockées les données de cet usage, et par quelles infrastructures passent-elles ?</li><li><strong>Combien de copies</strong> en existent probablement ?</li><li><strong>Quel droit</strong> s'applique, et quelle entreprise les détient ?</li><li><strong>Comment</strong> les protéger : sauvegarde, mots de passe, double authentification ?</li><li><strong>Quels impacts</strong> environnementaux, directs et indirects, et quel geste de sobriété proposer ?</li></ol>` },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Pour un téléphone, l'essentiel de l'empreinte environnementale vient…", choix: ["de sa fabrication.", "de sa recharge.", "de ses applications.", "de son emballage."], bon: 0, expl: "D'où l'intérêt de le garder longtemps." },
+          { q: "Le numérique représente, en France, environ…", choix: ["0,1 % de l'empreinte carbone.", "4,4 % de l'empreinte carbone.", "40 % de l'empreinte carbone."], bon: 1, expl: "Données 2022, ADEME-Arcep." },
+          { q: "L'obsolescence logicielle, c'est…", choix: ["une batterie usée.", "un appareil qui ne reçoit plus de mises à jour et ne fait plus fonctionner les applications.", "l'envie d'un nouveau modèle.", "un câble cassé."], bon: 1, expl: "L'appareil fonctionne, mais les logiciels ne suivent plus." },
+          { q: "L'effet rebond désigne…", choix: ["une hausse des usages qui annule le gain d'efficacité.", "le recyclage d'un appareil.", "une panne de réseau.", "une sauvegarde automatique."], bon: 0, expl: "Plus efficace, donc plus utilisé." },
+          { q: "La sobriété numérique consiste à…", choix: ["acheter le dernier modèle, plus efficace.", "interroger ses besoins et réduire ses usages.", "ne plus jamais utiliser le numérique.", "multiplier les sauvegardes."], bon: 1, expl: "Le levier le plus puissant selon l'ADEME et l'Arcep." },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Impacts directs.</strong> Fabrication (métaux, énergie, eau), utilisation (électricité, eau), fin de vie (déchets). Pour un terminal, la fabrication pèse le plus. Le numérique : 4,4 % de l'empreinte carbone de la France en 2022 ; terminaux environ 50 %, centres de données environ 46 %, réseaux environ 4 %.</p>
+<p><strong>Impacts indirects.</strong> Ce que le numérique change dans nos activités, en bien ou en mal.</p>
+<p><strong>Obsolescence.</strong> Technique, logicielle, perçue. Réparer, garder, acheter reconditionné.</p>
+<p><strong>Effet rebond.</strong> Les gains d'efficacité peuvent être annulés par la hausse des usages.</p>
+<p><strong>Efficacité et sobriété.</strong> Faire autant avec moins ; ou interroger ses besoins et réduire ses usages.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>distinguer impacts directs et indirects</li><li>dire pourquoi garder ses appareils est le geste le plus efficace</li><li>expliquer l'effet rebond sur un exemple chiffré</li><li>distinguer efficacité et sobriété</li></ul>` },
+    ]
+  },
+  ]
 },
 ];
 

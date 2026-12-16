@@ -25,7 +25,11 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
 - Question 2 rédigée (chapitres 2.1 à 2.4) : algorithmes et Python (variables, conditions, boucles, nombre d'opérations),
   deux règles de recommandation et bulles de filtre, modèles économiques et économie de l'attention (audit de son fil),
   modération, moteurs de recherche et résultats sponsorisés.
-- Question 5 : annoncée, pas encore rédigée.
+- Question 5 rédigée (chapitres 5.1 à 5.4) : infrastructures, paquets, copies et cycle de vie d'une donnée ; stockage,
+  droit applicable et souveraineté (RGPD, CLOUD Act, SecNumCloud) ; cybersécurité (3-2-1, chiffrement, mots de passe,
+  double authentification, hameçonnage) ; empreinte du numérique (chiffres ADEME-Arcep 2022, obsolescence, effet rebond,
+  efficacité et sobriété).
+- Les cinq questions sont rédigées.
 - À faire avant la rentrée 2027 : un espace professeur propre à cette version (les codes élèves actuels sont
   lus par rapport aux chapitres du site principal).
 - `2027/js/contenu.js` et `2027/js/lexique.js` contiennent le contenu ; le moteur (`js/app.js`, `js/moteur.js`,
@@ -39,6 +43,7 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
   avec les fréquences des mots suivants), widget `codage` (codes ASCII et octets d'un texte saisi), widget
   `numerisation` (échantillonnage et quantification d'un son), widget `table` (filtres et tris sur une table),
   widget `reco` (deux règles de recommandation sur des goûts que l'élève coche),
+  widget `mdp` (combinaisons d'un mot de passe et temps pour toutes les essayer),
   seuil réglable dans les ateliers (`seuilVar`).
 - Vérification : `cd tests && node verifier.js ../2027` (lancée aussi par la publication automatique).
 

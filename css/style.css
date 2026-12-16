@@ -600,3 +600,7 @@ dialog.projection form { margin-top: 1.2rem; }
 .reco-t tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--carte); box-shadow: 2px 0 0 var(--trait); }
 .reco-t thead tr > :first-child { background: var(--encre); }
 .reco-t .moi > :first-child { background: var(--ecaille-pale); }
+.mdp input { font: 1.15rem var(--mono); padding: .45rem .6rem; border: 2px solid var(--encre2); border-radius: 10px; background: var(--carte); color: var(--encre); width: min(100%, 22rem); margin-top: .3rem; }
+.mdp .muet { margin: .3rem 0 .6rem; font-size: .9rem; }
+.mdp-res .donnees { margin: 0; } .mdp-res th { text-align: left; }
+.mdp-note { font-size: .92rem; margin: .6rem 0 0; }

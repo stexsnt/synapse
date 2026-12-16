@@ -487,7 +487,7 @@ function etapeTri(z, c, i, e) {
 function etapeQuiz(z, c, i, e) {
   let n = 0, erreurs = 0; const N = e.questions.length;
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}${e.widget ? `<div class="widget"></div>` : ""}<div class="quiz-q"></div>`;
-  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme, codage: widgetCodage, numerisation: widgetNumerisation, table: widgetTable, reco: widgetReco })[e.widget]($(".widget", z), e) : null;
+  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme, codage: widgetCodage, numerisation: widgetNumerisation, table: widgetTable, reco: widgetReco, mdp: widgetMdp })[e.widget]($(".widget", z), e) : null;
   const zq = $(".quiz-q", z);
   const poser = () => {
     const q = e.questions[n]; let rate = false, fait = false;
@@ -946,6 +946,28 @@ function widgetReco(z, e) {
   };
   z.addEventListener("click", ev => { const b = ev.target.closest("[data-c]"); if (!b) return; const k = +b.dataset.c; moi.has(k) ? moi.delete(k) : moi.add(k); maj(); $(`[data-c="${k}"]`, z).focus(); });
   maj();
+  return { reveler() {} };
+}
+
+/* Widget « mdp » : nombre de combinaisons d'un mot de passe choisi au hasard et temps pour toutes les essayer.
+   e.mdp = { depart: "texte", essais: 1e10 } (essais par seconde). */
+function widgetMdp(z, e) {
+  const o = e.mdp || {}, V = o.essais || 1e10;
+  const COURANTS = ["123456", "123456789", "azerty", "password", "motdepasse", "qwerty", "soleil", "bonjour", "doudou", "loulou", "marseille", "chouchou", "000000", "111111", "azertyuiop"];
+  z.innerHTML = `<div class="gen mdp"><label for="mdp-t"><strong>Exemple de mot de passe :</strong></label> <input id="mdp-t" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${h(o.depart || "")}">
+    <p class="muet">N'écris jamais ici un vrai mot de passe.</p><div class="mdp-res" aria-live="polite"></div></div>`;
+  const sci = x => { if (x < 1e6) return Math.round(x).toLocaleString("fr-FR"); const k = Math.floor(Math.log10(x)), m = x / 10 ** k; const mm = Math.round(m * 10) / 10; return mm === 1 ? `10<sup>${k}</sup>` : `${fr1(mm)} × 10<sup>${k}</sup>`; };
+  const duree = s => { if (s < 1) return "moins d'une seconde"; const U = [["seconde", 1], ["minute", 60], ["heure", 3600], ["jour", 86400], ["an", 31557600]]; let [n, d] = U[0]; for (const u of U) if (s >= u[1]) [n, d] = u; const q = s / d; if (n === "an" && q >= 1e6) return `${sci(q)} ans`; const r = q < 10 ? Math.round(q * 10) / 10 : Math.round(q); return `environ ${fr1(r).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ${n}${r >= 2 && n !== "an" ? "s" : r >= 2 ? "s" : ""}`; };
+  const maj = () => {
+    const t = $("#mdp-t", z).value, L = [...t].length;
+    const fam = [[/[a-z]/, 26, "minuscules"], [/[A-Z]/, 26, "majuscules"], [/[0-9]/, 10, "chiffres"], [/[^a-zA-Z0-9]/, 33, "autres caractères"]].filter(f => f[0].test(t));
+    const N = fam.reduce((a, f) => a + f[1], 0);
+    if (!L) { $(".mdp-res", z).innerHTML = `<p>Tape un exemple.</p>`; return; }
+    const C = N ** L, S = C / V;
+    $(".mdp-res", z).innerHTML = `<table class="donnees"><tbody><tr><th>Longueur</th><td>${L} caractère${L > 1 ? "s" : ""}</td></tr><tr><th>Caractères possibles</th><td>${N} (${fam.map(f => `${f[2]} : ${f[1]}`).join(", ")})</td></tr><tr><th>Combinaisons</th><td>${N}<sup>${L}</sup> ≈ ${sci(C)}</td></tr><tr><th>Temps pour tout essayer</th><td><strong>${duree(S)}</strong></td></tr></tbody></table>
+      <p class="mdp-note">À ${sci(V)} essais par seconde, l'ordre de grandeur pour un ordinateur équipé de cartes graphiques. ${COURANTS.includes(t.toLowerCase()) ? `<strong>Attention :</strong> ce mot de passe figure dans toutes les listes de mots de passe courants : il est trouvé instantanément, sans tout essayer.` : "Ce calcul suppose des caractères choisis au hasard : un mot du dictionnaire, un prénom ou une date sont trouvés bien plus vite."}</p>`;
+  };
+  $("#mdp-t", z).addEventListener("input", maj); maj();
   return { reveler() {} };
 }
 
