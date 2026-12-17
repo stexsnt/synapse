@@ -94,6 +94,14 @@ strong { font-weight: 700; }
 .cinq li { list-style: none; display: grid; grid-template-columns: 90px 1fr; align-items: baseline; padding: 22px 0; border-bottom: 2px solid var(--trait); font-size: 34px; }
 .cinq li span { font: 800 46px var(--titre); color: var(--sarcelle); }
 
+/* Les nouveaux thèmes (vue 3) */
+.themes { display: grid; grid-template-columns: 390px 1fr 1fr; column-gap: 44px; border-top: 3px solid var(--encre); }
+.themes > p { padding: 17px 0; border-bottom: 2px solid var(--trait); font-size: 28px; line-height: 1.3; }
+.themes .tete { font: 700 24px var(--titre); color: var(--encre2); padding: 14px 0; }
+.themes .qn { font: 700 30px/1.25 var(--titre); }
+.themes .qn span { display: inline-block; min-width: 1.5em; color: var(--sarcelle); font-weight: 800; }
+.themes .ia { color: var(--sarcelle); font-weight: 700; }
+
 /* Comparaisons */
 .colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px solid var(--encre); }
 .colonnes > div { padding: 34px 44px 0 0; }
@@ -185,6 +193,13 @@ nav button { white-space: nowrap; }
 #deck.mobile #couverture { gap: 26px; }
 #deck.mobile .liste { gap: 8px; } #deck.mobile .chiffres { gap: 14px; } #deck.mobile .chiffre p { margin-top: 2px; }
 #deck.mobile .colonnes h3 { margin-bottom: 10px; } #deck.mobile .panneau { gap: 8px; }
+#deck.mobile .themes { grid-template-columns: 1fr; }
+#deck.mobile .themes .tete { display: none; }
+#deck.mobile .themes > p { font-size: 16px; padding: 3px 0; border-bottom: 0; }
+#deck.mobile .themes .qn { font-size: 18px; padding-top: 14px; border-top: 2px solid var(--trait); }
+#deck.mobile .themes .ia { padding-bottom: 4px; }
+/* Sur téléphone, une vue plus haute que l'écran défile depuis son début : un centrage simple en couperait le haut. */
+#deck.mobile > section:not(.q):not(#couverture) { justify-content: flex-start; justify-content: safe center; }
 @media (prefers-reduced-motion: reduce) { #deck > section { transition: none !important; } }
 </style>
 </head>
@@ -211,14 +226,16 @@ nav button { white-space: nowrap; }
   </div>
 </section>
 
-<section data-note="Ce qui change concrètement. L'horaire reste d'une heure et demie par semaine, pour tous les élèves de seconde ; c'est le contenu qui change : un programme entièrement repensé autour des données et de l'intelligence artificielle, en cinq questions. Préciser que le programme est encore un projet et que le nom même de l'enseignement pourrait changer.">
-  <h2>Ce qui change à la rentrée 2027</h2>
-  <div class="chiffres" style="margin-top: 80px">
-    <div class="chiffre"><div class="n">1 h 30</div><p>par semaine, comme la SNT aujourd'hui</p></div>
-    <div class="chiffre"><div class="n">5</div><p>questions, qui suivent le parcours des données jusqu'à l'intelligence artificielle</p></div>
-    <div class="chiffre"><div class="n">100<small> %</small></div><p>des élèves de seconde générale et technologique</p></div>
+<section data-note="Ce qui change : les thèmes. L'horaire et le public restent ceux de SNT ; ce sont les thèmes qui changent. Le programme suit le parcours des données en cinq questions, et l'intelligence artificielle traverse chacune d'elles : les données qui la nourrissent et les traces qu'elle déduit (question 1), les algorithmes qui recommandent (question 2), la construction d'un système d'IA à partir d'exemples (question 3, le cœur du volet IA), l'IA générative (question 4), puis le coût du calcul et du stockage (question 5).">
+  <h2>Ce qui change : l'IA au fil de cinq questions</h2>
+  <div class="themes" style="margin-top: 44px">
+    <p class="tete">Question</p><p class="tete">Ce que l'on étudie</p><p class="tete">La place de l'IA</p>
+    <p class="qn"><span>1</span>Les données</p><p>Coder en bits, fichiers et métadonnées, données en tables, traces numériques et RGPD</p><p class="ia">Les données qui nourrissent l'IA, et ce qu'elle déduit de nous</p>
+    <p class="qn"><span>2</span>Les algorithmes</p><p>Lire et modifier des programmes Python, qui fixe le but d'un traitement</p><p class="ia">Les algorithmes de recommandation qui choisissent ce que l'on voit</p>
+    <p class="qn"><span>3</span>L'IA prédictive</p><p>Construire un filtre à partir d'exemples, mesurer ses erreurs, repérer ses biais</p><p class="ia">Le cœur du volet IA : des paramètres ajustés sur des données</p>
+    <p class="qn"><span>4</span>L'IA générative</p><p>Modèle de langue, date de coupure, instructions cachées, usage pour apprendre</p><p class="ia">Produire du texte plausible : utile, mais à vérifier</p>
+    <p class="qn"><span>5</span>Les infrastructures</p><p>Réseaux et centres de données, droit applicable, cybersécurité, empreinte environnementale</p><p class="ia">Le coût du calcul et du stockage, IA comprise</p>
   </div>
-  <p class="petit bas" style="margin-top: 110px">Le programme a été publié en projet le 11 décembre 2026. Le texte définitif, et peut-être le nom de l'enseignement, peuvent encore évoluer d'ici la rentrée.</p>
 </section>
 
 <section data-note="Les trois objectifs. Comprendre : comment marchent les outils, sans technicité inutile. Utiliser : avec discernement, en gardant son esprit critique. Mesurer : les enjeux pour soi et pour la société. Insister : il ne s'agit pas d'apprendre à se servir d'un logiciel précis, qui aura changé dans deux ans.">

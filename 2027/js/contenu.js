@@ -20,8 +20,7 @@ const SYNAPSE_CONF = {
   carte: "Carte des cinq questions du programme",
   accroche: "Comprendre l'IA pour ne pas la subir.",
   presentation: "Le nouvel enseignement d'intelligence artificielle et informatique, qui succède à SNT, suit le parcours des données en cinq questions : comment le monde devient données, comment une machine les traite, comment un système d'IA est construit à partir de données, comment une IA générative produit du texte, et ce que coûtent le stockage et le calcul.",
-  liens: "<a class=\"btn secondaire\" href=\"presentation.html\">Voir le diaporama de présentation</a>",
-  bandeau: "<strong>Version en préparation pour la rentrée 2027.</strong> Elle suit le <em>projet</em> de programme publié le 11 décembre 2026, qui peut encore changer. Le site du programme actuel reste en ligne : <a href=\"../\">Synapse</a>."
+  liens: "<a class=\"btn secondaire\" href=\"presentation.html\">Voir le diaporama de présentation</a>"
 };
 
 /* Le jeu de données du fil rouge : des messages décrits par deux descripteurs.
