@@ -435,6 +435,12 @@ blockquote.recit { margin: 0 0 1.2rem; padding: .9rem 1.1rem; border-left: 5px s
   .btn { flex: 1 1 auto; }
   .btn.lien { flex: 0 1 auto; }
 }
+/* Grand écran : les exercices de code et le bac à sable prennent plus de largeur, et l'éditeur
+   reçoit les trois cinquièmes de la page, pour lire les lignes longues sans défilement horizontal. */
+@media (min-width: 1200px) {
+  main:has(.etape-code), main:has(.page.bac) { max-width: 1680px; }
+  .etape-code .duo { grid-template-columns: minmax(20rem, 2fr) minmax(0, 3fr); }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* Espace professeur : plusieurs classes */
