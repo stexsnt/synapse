@@ -512,7 +512,8 @@ function suivreCriteres(z, bouton) {
    parties : { titre, texte, colonnes, tol: [tolérance par colonne], lignes: [{ nom, v: [...] }], retour(v, ligne, attendu), indices, bilan } ou { titre, texte, redaction: { min, criteres, modele } }. */
 function etapeProbleme(z, c, i, e) {
   const cle = idEtape(c, i) + ".texte"; let fautes = 0, aides = 0;
-  z.innerHTML = `<h1>${h(e.titre)}</h1><div class="prose">${e.texte}</div>${e.doc || ""}<div class="parties-pb"></div>`;
+  z.innerHTML = `<h1>${h(e.titre)}</h1><div class="prose">${e.texte}</div>${e.doc || ""}${e.widget === "table" ? `<div class="widget"></div>` : ""}<div class="parties-pb"></div>`;
+  if (e.widget === "table") widgetTable($(".widget", z), e);
   const hote = $(".parties-pb", z);
   const ouvrir = n => {
     const p = e.parties[n], d = document.createElement("section"); d.className = "partie-pb"; hote.appendChild(d);
