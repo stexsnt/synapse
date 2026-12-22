@@ -509,7 +509,7 @@ function suivreCriteres(z, bouton) {
 }
 
 /* Problème en plusieurs parties : tableaux de nombres à calculer, puis conseil à rédiger.
-   parties : { titre, texte, colonnes, lignes: [{ nom, v: [...] }], retour(v, ligne, attendu), indices, bilan } ou { titre, texte, redaction: { min, criteres, modele } }. */
+   parties : { titre, texte, colonnes, tol: [tolérance par colonne], lignes: [{ nom, v: [...] }], retour(v, ligne, attendu), indices, bilan } ou { titre, texte, redaction: { min, criteres, modele } }. */
 function etapeProbleme(z, c, i, e) {
   const cle = idEtape(c, i) + ".texte"; let fautes = 0, aides = 0;
   z.innerHTML = `<h1>${h(e.titre)}</h1><div class="prose">${e.texte}</div>${e.doc || ""}<div class="parties-pb"></div>`;
@@ -518,7 +518,7 @@ function etapeProbleme(z, c, i, e) {
     const p = e.parties[n], d = document.createElement("section"); d.className = "partie-pb"; hote.appendChild(d);
     d.innerHTML = `<h2>${n + 1}. ${h(p.titre)}</h2><div class="prose">${p.texte}</div>`;
     if (p.redaction) return rediger(d, p.redaction);
-    d.insertAdjacentHTML("beforeend", `<table class="donnees saisie-pb"><thead><tr><th></th>${p.colonnes.map(x => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${p.lignes.map((l, a) => `<tr><th>${h(l.nom)}</th>${l.v.map((x, b) => `<td><input type="text" inputmode="numeric" autocomplete="off" size="3" data-a="${a}" data-b="${b}" aria-label="${h(l.nom)}, ${h(p.colonnes[b])}"></td>`).join("")}</tr>`).join("")}</tbody></table>
+    d.insertAdjacentHTML("beforeend", `<table class="donnees saisie-pb"><thead><tr><th></th>${p.colonnes.map(x => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${p.lignes.map((l, a) => `<tr><th>${h(l.nom)}</th>${l.v.map((x, b) => `<td><input type="text" inputmode="decimal" autocomplete="off" size="${Math.max(3, ...p.lignes.map(y => String(y.v[b]).length))}" data-a="${a}" data-b="${b}" aria-label="${h(l.nom)}, ${h(p.colonnes[b])}"></td>`).join("")}</tr>`).join("")}</tbody></table>
       <div class="actions"><button class="btn" data-r="ok">Vérifier</button>${p.indices && p.indices.length ? `<button class="btn lien" data-r="aide">Un indice</button>` : ""}<button class="btn lien" data-r="voir" hidden>Voir les réponses</button></div><div class="indices" aria-live="polite"></div><div class="retour-qcm" aria-live="polite"></div>`);
     const ch = $$("input", d), ret = $(".retour-qcm", d); let essais = 0, ni = 0, fini = false;
     const fermer = () => {
@@ -531,7 +531,7 @@ function etapeProbleme(z, c, i, e) {
       const v = ch.map(x => lireNombre(x.value));
       if (v.some(isNaN)) { ret.textContent = "Remplis toutes les cases avec des nombres."; return; }
       const L = p.colonnes.length; let premier = -1;
-      ch.forEach((x, k) => { const ok = v[k] === p.lignes[+x.dataset.a].v[+x.dataset.b]; x.classList.toggle("faux", !ok); if (!ok && premier < 0) premier = +x.dataset.a; });
+      ch.forEach((x, k) => { const ok = Math.abs(v[k] - p.lignes[+x.dataset.a].v[+x.dataset.b]) <= ((p.tol || [])[+x.dataset.b] || 1e-9); x.classList.toggle("faux", !ok); if (!ok && premier < 0) premier = +x.dataset.a; });
       if (premier < 0) return fermer();
       essais++; fautes++; const l = p.lignes[premier];
       ret.textContent = l.nom + " : " + ((p.retour && p.retour(v.slice(premier * L, premier * L + L), l.nom, l.v)) || "au moins un nombre est faux. Recompte."); montrer(ret);

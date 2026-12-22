@@ -617,7 +617,7 @@ dialog.projection form { margin-top: 1.2rem; }
 .nombre { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .nombre input, .saisie-pb input { font: 700 1.1rem var(--mono); padding: .5rem .6rem; border: 2px solid var(--encre2); border-radius: 10px; background: var(--carte); color: var(--encre); text-align: center; }
 .nombre input { width: 6.5rem; }
-.saisie-pb input { width: 4rem; }
+.saisie-pb input { width: auto; min-width: 4rem; max-width: 7.5rem; }
 .nombre input.juste, .saisie-pb input.juste { border-color: var(--ecaille); background: var(--ecaille-pale); opacity: 1; }
 .saisie-pb input.faux { border-color: var(--corail); background: var(--corail-pale); }
 .partie-pb { margin-top: 2rem; padding-top: 1.2rem; border-top: 2px dashed var(--encre2); scroll-margin-top: 5rem; }
