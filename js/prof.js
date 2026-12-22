@@ -8,7 +8,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const h = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const CHAPS = [...PARCOURS.flatMap(p => p.chapitres.map((c, k) => ({ c, parc: p.id, nom: c.num ? `Chapitre ${c.num}` : `${p.titre} ${k + 1}`, titre: c.titre })).filter(x => x.c.etapes.length)),
   ...(DEFIS.etapes.length ? [{ c: DEFIS, parc: "defis", nom: "Défis", titre: "" }] : [])];
-const NOMS = { lecon: "Leçon", qcm: "Question", predire: "Prédiction", ordre: "Remise en ordre", code: "Exercice de code", tri: "Classement", quiz: "Questions", atelier: "Atelier" };
+const NOMS = { lecon: "Leçon", qcm: "Question", predire: "Prédiction", ordre: "Remise en ordre", code: "Exercice de code", tri: "Classement", quiz: "Questions", atelier: "Atelier", neurone: "Réglage d'un neurone", probleme: "Problème" };
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 const jour = d => String(d).slice(8, 10) + "/" + String(d).slice(5, 7);
 const nomClasse = cl => cl === SANS ? "Sans classe" : cl;

@@ -70,7 +70,10 @@ for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) {
       } else if (e.t === "tri") {
         if (e.items.some(x => !(x.cat >= 0 && x.cat < e.categories.length))) { ko++; console.log("ECHEC tri :", nom); }
       } else if (e.t === "quiz") {
-        if (e.questions.some(q => !(q.bon >= 0 && q.bon < q.choix.length))) { ko++; console.log("ECHEC quiz :", nom); }
+        const faux = q => q.nombre !== undefined ? (typeof q.nombre !== "number" || !q.sinon || Object.keys(q.retours || {}).some(x => Math.abs(+x - q.nombre) <= (q.tol || 1e-9))) : !(q.bon >= 0 && q.bon < q.choix.length) || (q.retours && (q.retours.length !== q.choix.length || q.retours.some((x, k) => (k === q.bon) !== (x === ""))));
+        if (e.questions.some(q => faux(q) || (q.jumelle && faux(q.jumelle)))) { ko++; console.log("ECHEC quiz :", nom); }
+      } else if (e.t === "probleme") {
+        if (e.parties.some(p => p.redaction ? !(p.redaction.min > 0 && p.redaction.criteres.length && p.redaction.modele) : p.lignes.some(l => l.v.length !== p.colonnes.length || l.v.some(isNaN)))) { ko++; console.log("ECHEC problème :", nom); }
       } else if (e.t === "predire" || e.t === "ordre") {
         const r = lancer({ code: e.t === "ordre" ? e.lignes.join("\n") : e.code, entrees: [], test: true });
         if (r.erreur || !memesSorties(r.sortie, e.attendu)) { ko++; console.log("ECHEC attendu :", nom, JSON.stringify(r)); }

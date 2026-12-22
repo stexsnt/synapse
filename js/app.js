@@ -9,8 +9,8 @@ const CONF = Object.assign({
   presentation: "Quatorze chapitres pour savoir comment une IA apprend, s'en servir avec discernement et en mesurer les limites. Des leçons courtes, des manipulations et du Python, directement dans le navigateur."
 }, typeof SYNAPSE_CONF !== "undefined" ? SYNAPSE_CONF : {});
 const CLE = CONF.cle;
-const XP_BASE = { lecon: 5, qcm: 10, predire: 10, ordre: 15, tri: 15, quiz: 20, atelier: 25, neurone: 25 };
-const NOMS_ETAPES = { lecon: "Leçon", qcm: "Question", predire: "Prédiction", ordre: "Remise en ordre", code: "Exercice de code", tri: "Classement", quiz: "Questions", atelier: "Atelier", neurone: "Réglage d'un neurone" };
+const XP_BASE = { lecon: 5, qcm: 10, predire: 10, ordre: 15, tri: 15, quiz: 20, atelier: 25, neurone: 25, probleme: 40 };
+const NOMS_ETAPES = { lecon: "Leçon", qcm: "Question", predire: "Prédiction", ordre: "Remise en ordre", code: "Exercice de code", tri: "Classement", quiz: "Questions", atelier: "Atelier", neurone: "Réglage d'un neurone", probleme: "Problème" };
 const dispo = c => c.etapes.length > 0;
 const TOUS = [...PARCOURS.flatMap(p => p.chapitres), DEFIS];
 const BAC_DEPART = `# Bac à sable : écris ce que tu veux, rien n'est noté.\nprenom = input("Ton prénom ? ")\nfor i in range(3):\n    print("Bonjour", prenom, "!" * (i + 1))\n`;
@@ -368,7 +368,7 @@ function vueChapitre(c, brut) {
     ${i > 0 ? `<a href="#/c/${c.id}/${i - 1}">Étape précédente</a>` : "<span></span>"}
     <a href="#/c/${c.id}/${i + 1 < c.etapes.length ? i + 1 : "fin"}">${i + 1 < c.etapes.length ? "Passer à la suite" : "Bilan du chapitre"}</a>
   </nav>`;
-  ({ lecon: etapeLecon, qcm: etapeQcm, predire: etapePredire, ordre: etapeOrdre, code: etapeCode, tri: etapeTri, quiz: etapeQuiz, atelier: etapeAtelier, neurone: etapeNeurone })[e.t]($(".etape"), c, i, e);
+  ({ lecon: etapeLecon, qcm: etapeQcm, predire: etapePredire, ordre: etapeOrdre, code: etapeCode, tri: etapeTri, quiz: etapeQuiz, atelier: etapeAtelier, neurone: etapeNeurone, probleme: etapeProbleme })[e.t]($(".etape"), c, i, e);
 }
 
 const suivant = (c, i) => `#/c/${c.id}/${i + 1 < c.etapes.length ? i + 1 : "fin"}`;
@@ -382,7 +382,8 @@ function bandeauSucces(z, c, i, etoiles, expl) {
 }
 
 function etapeLecon(z, c, i, e) {
-  z.innerHTML = `<h1>${h(e.titre)}</h1><div class="prose">${e.texte}</div>${e.code ? `<div class="essai"><p class="essai-titre">À toi d'essayer</p><div class="ed-hote"></div><div class="actions"><button class="btn secondaire" id="run">Exécuter</button><button class="btn secondaire" id="pap">Pas à pas</button></div><div class="cons"></div></div>` : ""}<div class="actions fin"><button class="btn" id="compris">${S.faits[idEtape(c, i)] ? "Continuer" : "J'ai compris, continuer"}</button></div>`;
+  z.innerHTML = `<h1>${h(e.titre)}</h1><div class="prose">${e.texte}</div>${e.criteres ? grilleCriteres(e.criteres) : ""}${e.code ? `<div class="essai"><p class="essai-titre">À toi d'essayer</p><div class="ed-hote"></div><div class="actions"><button class="btn secondaire" id="run">Exécuter</button><button class="btn secondaire" id="pap">Pas à pas</button></div><div class="cons"></div></div>` : ""}<div class="actions fin"><button class="btn" id="compris">${S.faits[idEtape(c, i)] ? "Continuer" : e.criteres ? "Ma production est prête" : "J'ai compris, continuer"}</button></div>`;
+  if (e.criteres && !S.faits[idEtape(c, i)]) suivreCriteres(z, $("#compris", z));
   if (e.code) {
     const ed = editeur(e.code, { min: 3, onRun: () => go() }), cons = $(".cons", z);
     $(".ed-hote", z).appendChild(ed.el);
@@ -486,33 +487,111 @@ function etapeTri(z, c, i, e) {
     $$(".tri li", z).forEach(li => {
       const k = +li.dataset.k, it = e.items[k], x = $(".tri-expl", li);
       if (rep[k] === it.cat) { juste[k] = true; li.classList.add("juste"); li.classList.remove("faux"); $$("button", li).forEach(b => b.disabled = true); x.hidden = false; x.textContent = it.expl || ""; }
-      else { fautes++; li.classList.add("faux"); x.hidden = false; x.textContent = "À revoir."; }
+      else { fautes++; li.classList.add("faux"); x.hidden = false; x.textContent = it.retour || "À revoir."; }
     });
     if (!fautes) { fini = true; $(".retour-qcm", z).textContent = ""; bandeauSucces(z, c, i, essais === 1 ? 3 : essais === 2 ? 2 : 1, e.expl); }
     else $(".retour-qcm", z).textContent = `${fautes} réponse${fautes > 1 ? "s" : ""} à revoir. Les autres sont justes : lis leur explication.`;
   };
 }
 
+const montrer = x => x.scrollIntoView({ block: "nearest", behavior: "smooth" });
+/* Réponse à écrire : q.nombre (valeur attendue), q.tol (tolérance), q.unite, q.retours { valeur fausse: message }, q.sinon. */
+const lireNombre = t => { const x = String(t).replace(/[\s\u00a0\u202f%]/g, "").replace(",", "."); return x === "" ? NaN : Number(x); };
+const ecrireNombre = q => String(q.nombre).replace(".", ",") + (q.unite ? " " + q.unite : "");
+const champNombre = q => `<div class="nombre"><input id="nb" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="quiz-q" size="6">${q.unite ? `<span>${h(q.unite)}</span>` : ""}<button class="btn petit" id="nb-ok">Vérifier</button><button class="btn lien" id="nb-voir" hidden>Voir la réponse</button></div>`;
+const retourNombre = (q, v) => { const k = Object.keys(q.retours || {}).find(x => Math.abs(+x - v) < 1e-9); return k !== undefined ? q.retours[k] : q.sinon || "Ce n'est pas ça. Relis la question et réessaie."; };
+
+/* Critères de réussite d'une production ou d'un texte : l'élève relit son travail, le site ne le note pas. */
+const grilleCriteres = l => `<fieldset class="criteres"><legend>Relis ton travail</legend>${l.map((x, k) => `<label><input type="checkbox" data-crit="${k}"> <span>${h(x)}</span></label>`).join("")}<p class="muet">Le site ne note pas ce travail : montre-le à ton professeur.</p></fieldset>`;
+function suivreCriteres(z, bouton) {
+  const cases = $$("[data-crit]", z), maj = () => { bouton.disabled = !cases.every(x => x.checked); };
+  cases.forEach(x => x.onchange = maj); maj();
+}
+
+/* Problème en plusieurs parties : tableaux de nombres à calculer, puis conseil à rédiger.
+   parties : { titre, texte, colonnes, lignes: [{ nom, v: [...] }], retour(v, ligne, attendu), indices, bilan } ou { titre, texte, redaction: { min, criteres, modele } }. */
+function etapeProbleme(z, c, i, e) {
+  const cle = idEtape(c, i) + ".texte"; let fautes = 0, aides = 0;
+  z.innerHTML = `<h1>${h(e.titre)}</h1><div class="prose">${e.texte}</div>${e.doc || ""}<div class="parties-pb"></div>`;
+  const hote = $(".parties-pb", z);
+  const ouvrir = n => {
+    const p = e.parties[n], d = document.createElement("section"); d.className = "partie-pb"; hote.appendChild(d);
+    d.innerHTML = `<h2>${n + 1}. ${h(p.titre)}</h2><div class="prose">${p.texte}</div>`;
+    if (p.redaction) return rediger(d, p.redaction);
+    d.insertAdjacentHTML("beforeend", `<table class="donnees saisie-pb"><thead><tr><th></th>${p.colonnes.map(x => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${p.lignes.map((l, a) => `<tr><th>${h(l.nom)}</th>${l.v.map((x, b) => `<td><input type="text" inputmode="numeric" autocomplete="off" size="3" data-a="${a}" data-b="${b}" aria-label="${h(l.nom)}, ${h(p.colonnes[b])}"></td>`).join("")}</tr>`).join("")}</tbody></table>
+      <div class="actions"><button class="btn" data-r="ok">Vérifier</button>${p.indices && p.indices.length ? `<button class="btn lien" data-r="aide">Un indice</button>` : ""}<button class="btn lien" data-r="voir" hidden>Voir les réponses</button></div><div class="indices" aria-live="polite"></div><div class="retour-qcm" aria-live="polite"></div>`);
+    const ch = $$("input", d), ret = $(".retour-qcm", d); let essais = 0, ni = 0, fini = false;
+    const fermer = () => {
+      fini = true; ret.textContent = ""; ch.forEach(x => { x.disabled = true; x.classList.remove("faux"); x.classList.add("juste"); }); $(".actions", d).remove();
+      if (p.bilan) d.insertAdjacentHTML("beforeend", `<div class="quiz-expl" role="status"><p>${p.bilan}</p></div>`);
+      ouvrir(n + 1);
+    };
+    $('[data-r="ok"]', d).onclick = () => {
+      if (fini) return;
+      const v = ch.map(x => lireNombre(x.value));
+      if (v.some(isNaN)) { ret.textContent = "Remplis toutes les cases avec des nombres."; return; }
+      const L = p.colonnes.length; let premier = -1;
+      ch.forEach((x, k) => { const ok = v[k] === p.lignes[+x.dataset.a].v[+x.dataset.b]; x.classList.toggle("faux", !ok); if (!ok && premier < 0) premier = +x.dataset.a; });
+      if (premier < 0) return fermer();
+      essais++; fautes++; const l = p.lignes[premier];
+      ret.textContent = l.nom + " : " + ((p.retour && p.retour(v.slice(premier * L, premier * L + L), l.nom, l.v)) || "au moins un nombre est faux. Recompte."); montrer(ret);
+      if (essais >= 3) $('[data-r="voir"]', d).hidden = false;
+    };
+    if ($('[data-r="aide"]', d)) $('[data-r="aide"]', d).onclick = ev => { aides++; $(".indices", d).insertAdjacentHTML("beforeend", `<div class="indice">${h(p.indices[ni++])}</div>`); if (ni >= p.indices.length) ev.target.hidden = true; };
+    $('[data-r="voir"]', d).onclick = () => { fautes += 3; ch.forEach(x => { x.value = p.lignes[+x.dataset.a].v[+x.dataset.b]; }); fermer(); };
+    if (n) d.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  const rediger = (d, o) => {
+    d.insertAdjacentHTML("beforeend", `<label for="pb-txt">Ta réponse</label><textarea id="pb-txt" class="reponse redaction" rows="8"></textarea><div class="actions"><button class="btn" id="pb-cmp">Comparer avec une réponse possible</button></div><p class="muet" id="pb-min"></p><div id="pb-suite"></div>`);
+    const t = $("#pb-txt", d), b = $("#pb-cmp", d); t.value = S.codes[cle] || "";
+    const maj = () => { const n = t.value.trim().length; b.disabled = n < o.min; $("#pb-min", d).textContent = n < o.min ? "Rédige d'abord ta réponse : quelques phrases, avec tes calculs." : ""; };
+    t.oninput = () => { S.codes[cle] = t.value; sauver(); maj(); }; maj();
+    b.onclick = () => {
+      b.parentNode.remove();
+      $("#pb-suite", d).innerHTML = `<div class="modele prose"><h3>Une réponse possible</h3>${o.modele}</div><p>D'autres réponses sont justes si elles sont bien justifiées. Complète la tienne ci-dessus, puis coche.</p>${grilleCriteres(o.criteres)}<div class="actions"><button class="btn" id="pb-fin">J'ai terminé</button></div>`;
+      suivreCriteres(d, $("#pb-fin", d));
+      $("#pb-fin", d).onclick = ev => { ev.target.parentNode.remove(); bandeauSucces(z, c, i, fautes + aides === 0 ? 3 : fautes + aides <= 2 ? 2 : 1, e.expl); };
+    };
+    d.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  ouvrir(0);
+}
+
 /* Série de questions, éventuellement accompagnée d'une manipulation interactive. */
 function etapeQuiz(z, c, i, e) {
-  let n = 0, erreurs = 0; const N = e.questions.length;
+  let n = 0, erreurs = 0, jumelle = null; const N = e.questions.length;
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}${e.widget ? `<div class="widget"></div>` : ""}<div class="quiz-q"></div>`;
   const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme, codage: widgetCodage, numerisation: widgetNumerisation, table: widgetTable, reco: widgetReco, mdp: widgetMdp })[e.widget]($(".widget", z), e) : null;
   const zq = $(".quiz-q", z);
   const poser = () => {
-    const q = e.questions[n]; let rate = false, fait = false;
-    zq.innerHTML = `<p class="quiz-n">Question ${n + 1} sur ${N}</p><p class="quiz-txt">${h(q.q)}</p><div class="choix">${ordreChoix(q.choix).map(k => `<button data-k="${k}">${h(q.choix[k])}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
+    const q = jumelle || e.questions[n]; let rate = false, fait = false, essais = 0;
+    zq.innerHTML = `<p class="quiz-n">${jumelle ? "Pour vérifier : une question du même type" : `Question ${n + 1} sur ${N}`}</p>${q.doc || ""}<p class="quiz-txt" id="quiz-q">${h(q.q)}</p>${q.nombre !== undefined ? champNombre(q) : `<div class="choix">${ordreChoix(q.choix).map(k => `<button data-k="${k}">${h(q.choix[k])}</button>`).join("")}</div>`}<div class="retour-qcm" aria-live="polite"></div>`;
+    const rater = () => { if (!rate) { rate = true; if (!jumelle) erreurs++; } };
+    const reussi = vue => {
+      fait = true; $(".retour-qcm", zq).textContent = "";
+      const encore = !jumelle && rate && q.jumelle, dernier = n + 1 >= N && !encore;
+      if (!dernier) {
+        zq.insertAdjacentHTML("beforeend", `<div class="quiz-expl" role="status"><p><strong>${vue ? "Réponse :" : "Exact."}</strong> ${vue ? h(ecrireNombre(q)) + ". " : ""}${h(q.expl || "")}</p><button class="btn" id="suite">${encore ? "Réessayer sur un autre cas" : "Question suivante"}</button></div>`);
+        $("#suite", zq).onclick = () => { if (encore) jumelle = q.jumelle; else { jumelle = null; n++; } poser(); $(".quiz-n", zq).scrollIntoView({ block: "nearest" }); };
+        $("#suite", zq).focus({ preventScroll: true });
+      } else { bandeauSucces(zq, c, i, erreurs === 0 ? 3 : erreurs <= Math.ceil(N / 4) ? 2 : 1, (vue ? "Réponse : " + ecrireNombre(q) + ". " : "") + (q.expl || "")); if (widget) widget.reveler(); }
+    };
+    if (q.nombre !== undefined) {
+      const ch = $("#nb", zq), ret = $(".retour-qcm", zq);
+      const verifier = () => {
+        if (fait) return; const v = lireNombre(ch.value);
+        if (isNaN(v)) { ret.textContent = "Écris un nombre."; return; }
+        if (Math.abs(v - q.nombre) <= (q.tol || 1e-9)) { ch.disabled = true; $("#nb-ok", zq).disabled = true; $("#nb-voir", zq).hidden = true; ch.classList.add("juste"); reussi(false); return; }
+        rater(); essais++; ret.textContent = retourNombre(q, v); montrer(ret); if (essais >= 3) $("#nb-voir", zq).hidden = false; ch.select();
+      };
+      $("#nb-ok", zq).onclick = verifier; ch.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); verifier(); } };
+      $("#nb-voir", zq).onclick = () => { ch.value = String(q.nombre).replace(".", ","); ch.disabled = true; $("#nb-ok", zq).disabled = true; $("#nb-voir", zq).hidden = true; reussi(true); };
+      return;
+    }
     $$(".choix button", zq).forEach(b => b.onclick = () => {
-      if (fait) return;
-      if (+b.dataset.k === q.bon) {
-        fait = true; b.classList.add("bon"); $$(".choix button", zq).forEach(x => x.disabled = x !== b);
-        $(".retour-qcm", zq).textContent = "";
-        if (n + 1 < N) {
-          zq.insertAdjacentHTML("beforeend", `<div class="quiz-expl" role="status"><p><strong>Exact.</strong> ${h(q.expl || "")}</p><button class="btn" id="suite">Question suivante</button></div>`);
-          $("#suite", zq).onclick = () => { n++; poser(); $(".quiz-txt", zq).scrollIntoView({ block: "nearest" }); };
-          $("#suite", zq).focus({ preventScroll: true });
-        } else { bandeauSucces(zq, c, i, erreurs === 0 ? 3 : erreurs <= Math.ceil(N / 4) ? 2 : 1, q.expl); if (widget) widget.reveler(); }
-      } else { if (!rate) { rate = true; erreurs++; } b.classList.add("faux"); b.disabled = true; $(".retour-qcm", zq).textContent = "Ce n'est pas ça. Réessaie."; }
+      if (fait) return; const k = +b.dataset.k;
+      if (k === q.bon) { b.classList.add("bon"); $$(".choix button", zq).forEach(x => x.disabled = x !== b); reussi(false); }
+      else { rater(); b.classList.add("faux"); b.disabled = true; $(".retour-qcm", zq).textContent = (q.retours && q.retours[k]) || "Ce n'est pas ça. Réessaie."; montrer($(".retour-qcm", zq)); }
     });
   };
   poser();
