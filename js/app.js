@@ -395,7 +395,7 @@ function etapeLecon(z, c, i, e) {
 
 function etapeQcm(z, c, i, e) {
   let essais = 0, fini = false; const bons = e.bons || [e.bon];
-  z.innerHTML = `<h1>${h(e.titre || e.q)}</h1>${e.titre ? `<p class="prose question">${h(e.q)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}<div class="choix">${e.choix.map((x, k) => `<button data-k="${k}">${h(x)}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
+  z.innerHTML = `<h1>${h(e.titre || e.q)}</h1>${e.titre ? `<p class="prose question">${h(e.q)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}<div class="choix">${ordreChoix(e.choix).map(k => `<button data-k="${k}">${h(e.choix[k])}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
   $$(".choix button", z).forEach(b => b.onclick = () => {
     if (fini) return; essais++;
     const k = +b.dataset.k;
@@ -420,6 +420,16 @@ function etapePredire(z, c, i, e) {
   $("#voir", z).onclick = async () => { vu = true; const cons = $(".cons", z); cons.hidden = false; await executerInteractif(e.code, cons); };
 }
 
+/* Ordre d'affichage des choix d'une question, mélangé à chaque fois : la place ne doit pas donner la réponse.
+   On garde l'ordre écrit pour les nombres rangés et les réponses en oui ou non ; « les deux », « aucun », « autant »… restent à la fin. */
+function ordreChoix(choix) {
+  const ids = choix.map((x, k) => k), nb = choix.map(x => { const m = String(x).replace(/(\d)[\s\u00a0\u202f](?=\d{3})/g, "$1").replace(",", ".").match(/^\D{0,12}(-?\d+(?:\.\d+)?)/); return m ? +m[1] : NaN; });
+  const range = nb.every(x => !isNaN(x)) && (nb.every((x, k) => !k || x > nb[k - 1]) || nb.every((x, k) => !k || x < nb[k - 1]));
+  if (range || (choix.length === 2 && choix.every(x => /^(oui|non|vrai|faux)\b/i.test(x)))) return ids;
+  const fin = ids.filter(k => /^(les deux|les trois|aucune?\b|autant|toutes?\b|tous\b|ni l|on ne peut pas|impossible|pareil|la même)/i.test(choix[k])), t = ids.filter(k => !fin.includes(k));
+  for (let k = t.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [t[k], t[j]] = [t[j], t[k]]; }
+  return [...t, ...fin];
+}
 function melanger(lignes) {
   let g = lignes.join("").length * 7919 + 13; const alea = () => (g = (g * 1103515245 + 12345) % 2147483648) / 2147483648;
   const t = lignes.map((x, k) => k);
@@ -491,7 +501,7 @@ function etapeQuiz(z, c, i, e) {
   const zq = $(".quiz-q", z);
   const poser = () => {
     const q = e.questions[n]; let rate = false, fait = false;
-    zq.innerHTML = `<p class="quiz-n">Question ${n + 1} sur ${N}</p><p class="quiz-txt">${h(q.q)}</p><div class="choix">${q.choix.map((x, k) => `<button data-k="${k}">${h(x)}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
+    zq.innerHTML = `<p class="quiz-n">Question ${n + 1} sur ${N}</p><p class="quiz-txt">${h(q.q)}</p><div class="choix">${ordreChoix(q.choix).map(k => `<button data-k="${k}">${h(q.choix[k])}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
     $$(".choix button", zq).forEach(b => b.onclick = () => {
       if (fait) return;
       if (+b.dataset.k === q.bon) {
@@ -691,7 +701,7 @@ const CIBLES = { amis: x => x[1], et: x => x[0] && x[1], ou: x => x[0] || x[1] }
 function etapeAtelier(z, c, i, e) {
   let n = 0, rates = 0;
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}<div class="atelier-z"></div>`;
-  const za = $(".atelier-z", z), fr = v => String(Math.round(v * 100) / 100).replace(".", ",");
+  const za = $(".atelier-z", z), fr = v => String(Math.round(v * 100) / 100).replace(".", ",").replace("-", "−");
   const poser = () => {
     const o = e.objectifs[n], N = o.entrees.length, w = o.poids.slice(); let b = o.biais ? o.biais.val : 0; let seuil = o.seuilVar ? o.seuilVar.val : o.seuil || 0;
     const cas = Array.from({ length: 1 << N }, (_, k) => o.entrees.map((_, j) => (k >> (N - 1 - j)) & 1)).reverse();
@@ -766,9 +776,9 @@ function widgetArbre(z, e) {
   const decider = (F, p) => F.find(x => x.garde(p)).dec;
   const dessiner = () => {
     const F = feuilles(), err = F.reduce((a, x) => a + (x.dec === 0 ? x.nn : x.np), 0);
-    // zones : on colorie chaque case unité par la décision de sa feuille
+    // zones : une case autour de chaque point entier, de la couleur de sa feuille ; les bords tombent sur les traits de frontière
     let zones = "";
-    for (let a = 0; a < R.M; a++) for (let b = 0; b < R.M; b++) { const d = decider(F, [a + .5, b + .5]); if (d === 0) zones += `<rect class="zone-pos" x="${R.X(a)}" y="${R.Y(b + 1)}" width="${R.X(1) - R.X(0)}" height="${R.Y(0) - R.Y(1)}"/>`; }
+    for (let a = 0; a <= R.M; a++) for (let b = 0; b <= R.M; b++) if (decider(F, [a, b]) === 0) { const x0 = Math.max(0, a - .5), x1 = Math.min(R.M, a + .5), y0 = Math.max(0, b - .5), y1 = Math.min(R.M, b + .5); zones += `<rect class="zone-pos" x="${R.X(x0)}" y="${R.Y(y1)}" width="${R.X(x1) - R.X(x0)}" height="${R.Y(y0) - R.Y(y1)}"/>`; }
     const ligne = (st, lim) => st.d === 0 ? `<line class="frontiere" x1="${R.X(st.s - .5)}" y1="${R.Y(lim ? lim[2] : 0)}" x2="${R.X(st.s - .5)}" y2="${R.Y(lim ? lim[3] : R.M)}"/>` : `<line class="frontiere" x1="${R.X(lim ? lim[0] : 0)}" y1="${R.Y(st.s - .5)}" x2="${R.X(lim ? lim[1] : R.M)}" y2="${R.Y(st.s - .5)}"/>`;
     const zoneB = b => { const c = t.s - .5; return t.d === 0 ? (b === "oui" ? [c, R.M, 0, R.M] : [0, c, 0, R.M]) : (b === "oui" ? [0, R.M, c, R.M] : [0, R.M, 0, c]); };
     let traits = ligne(t); ["non", "oui"].forEach(b => { if (sous[b]) traits += ligne(sous[b], zoneB(b)); });
@@ -860,9 +870,9 @@ function widgetCodage(z, e) {
     <table class="donnees cod-t"><thead><tr><th>Caractère</th><th>Code</th><th>Octet (8 bits)</th></tr></thead><tbody></tbody></table><p class="cod-res" aria-live="polite"></p></div>`;
   const maj = () => {
     const t = $("#cod-t", z).value, c = [...t];
-    $("tbody", z).innerHTML = c.map(x => { const n = x.codePointAt(0); return n < 128 ? `<tr><td>${x === " " ? "espace" : h(x)}</td><td>${n}</td><td class="mono">${n.toString(2).padStart(8, "0")}</td></tr>` : `<tr><td>${h(x)}</td><td colspan="2">hors de la table ASCII : plusieurs octets dans le codage UTF-8</td></tr>`; }).join("");
-    const n = c.length;
-    $(".cod-res", z).textContent = n ? `${n} caractère${n > 1 ? "s" : ""} de la table ASCII : ${n} octet${n > 1 ? "s" : ""}, soit ${8 * n} bits.` : "";
+    $("tbody", z).innerHTML = c.map(x => { const n = x.codePointAt(0); return n < 128 ? `<tr><td>${x === " " ? "espace" : h(x)}</td><td>${n}</td><td class="mono">${n.toString(2).padStart(8, "0")}</td></tr>` : `<tr><td>${h(x)}</td><td colspan="2">hors de la table ASCII : ${new TextEncoder().encode(x).length} octets dans le codage UTF-8</td></tr>`; }).join("");
+    const n = c.length, oct = new TextEncoder().encode(t).length;   // les caractères hors ASCII prennent plusieurs octets
+    $(".cod-res", z).textContent = n ? `${n} caractère${n > 1 ? "s" : ""} : ${oct} octet${oct > 1 ? "s" : ""}, soit ${8 * oct} bits.` : "";
   };
   $("#cod-t", z).addEventListener("input", maj); maj();
   return { reveler() {} };
@@ -986,7 +996,9 @@ function etapeNeurone(z, c, i, e) {
   const dessiner = () => {
     const fautes = D.entrainement.map((p, k) => ((somme(p) > seuil ? 0 : 1) !== p[2] ? k : -1)).filter(k => k >= 0);
     let zones = "";
-    for (let a = 0; a < R.M * 2; a++) for (let b = 0; b < R.M * 2; b++) if (w[0] * (a + .5) / 2 + w[1] * (b + .5) / 2 > seuil) zones += `<rect class="zone-pos" x="${R.X(a / 2)}" y="${R.Y((b + 1) / 2)}" width="${(R.X(1) - R.X(0)) / 2 + .3}" height="${(R.Y(0) - R.Y(1)) / 2 + .3}"/>`;
+    const coins = [[0, 0], [R.M, 0], [R.M, R.M], [0, R.M]], ecart = p => somme(p) - seuil, poly = [];   // le carré, coupé par la droite s = seuil
+    coins.forEach((p, k) => { const q = coins[(k + 1) % 4], a = ecart(p), b = ecart(q); if (a > 0) poly.push(p); if ((a > 0) !== (b > 0)) poly.push([0, 1].map(j => p[j] + a / (a - b) * (q[j] - p[j]))); });
+    if (poly.length > 2) zones = `<polygon class="zone-pos" points="${poly.map(p => `${R.X(p[0])},${R.Y(p[1])}`).join(" ")}"/>`;
     $("svg", z).innerHTML = zones + R.fond + R.axes + R.points(D.entrainement, false, fautes);
     $(".knn-res", z).innerHTML = `<strong>${fautes.length} erreur${fautes.length > 1 ? "s" : ""}</strong> sur ${D.entrainement.length} exemples.` + (fautes.length ? `<br>Mal classés : ${fautes.slice(0, 4).map(k => { const p = D.entrainement[k]; return `(${p[0]} ; ${p[1]}), s = ${fr1(somme(p))}`; }).join(" ; ")}${fautes.length > 4 ? "…" : ""}` : "");
     return fautes.length;
@@ -1192,7 +1204,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#btn-theme").onclick = () => { S.theme = document.documentElement.dataset.theme === "sombre" ? "clair" : "sombre"; sauver(); appliquerTheme(); };
   const afficherEtat = e => { const p = $("#etat-python"); p.dataset.etat = e; p.textContent = { repos: "Python se chargera au premier exercice de code", chargement: "Python se prépare…", pret: "Python est prêt", echec: "Python indisponible" }[e]; };
   Moteur.surEtat(afficherEtat); afficherEtat(Moteur.etat());   // Python démarre à la demande : voir Moteur.preparer
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register(CONF.sw || "sw.js").catch(() => {});
   route();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dessinerSerpents);
 });

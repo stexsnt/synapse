@@ -19,6 +19,8 @@
   --texte: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, "Courier New", monospace;
 }
+/* Pas de ligatures dans le code : >= doit s'afficher comme il se tape. */
+code, pre, textarea, .mono, [class*="code"], .ed, .ed * { font-variant-ligatures: none; }
 [data-theme="sombre"] {
   --fond: #12142B; --carte: #1C1F42; --encre: #ECEBFA; --encre2: #B1B4D6; --trait: #33376A;
   --ecaille: #4FD1C5; --sur-ecaille: #062A2A; --ecaille-pale: #123B40;

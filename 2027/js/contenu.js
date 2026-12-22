@@ -15,6 +15,7 @@
 
 const SYNAPSE_CONF = {
   cle: "synapse.2027",
+  sw: "../sw.js",
   partie: "Question",
   niveaux: [[0, "Données brutes"], [150, "Premier neurone"], [450, "Réseau en formation"], [900, "Modèle entraîné"], [1500, "Modèle testé"], [2200, "Esprit critique"]],
   carte: "Carte des cinq questions du programme",
@@ -98,7 +99,7 @@ const PARCOURS = [
         questions: [
           { q: "Combien de valeurs différentes peut-on coder avec 4 bits ?", choix: ["4", "8", "16", "32"], bon: 2, expl: "2 × 2 × 2 × 2 = 16." },
           { q: "Combien de bits contient un fichier de 3 octets ?", choix: ["3", "11", "24"], bon: 2, expl: "3 × 8 = 24 bits." },
-          { q: "Une clé USB de 32 Go contient combien d'octets ?", choix: ["32 000", "32 000 000", "32 000 000 000"], bon: 2, expl: "1 Go = 10⁹ octets : 32 × 10⁹ octets." },
+          { q: "Une clé USB de 32 Go peut contenir combien d'octets ?", choix: ["32 000", "32 000 000", "32 000 000 000"], bon: 2, expl: "1 Go = 10⁹ octets : 32 × 10⁹ octets." },
           { q: "Combien de fichiers de 4 Mo tiennent dans 2 Go ?", choix: ["50", "500", "5 000"], bon: 1, expl: "2 Go = 2 000 Mo ; 2 000 ÷ 4 = 500." },
         ] },
       { t: "lecon", titre: "Coder un texte",
@@ -116,6 +117,7 @@ const PARCOURS = [
           { q: "Que se passe-t-il pour la lettre « é » ?", choix: ["Elle est codée comme « e ».", "Elle n'est pas dans la table ASCII : le codage UTF-8 lui consacre plusieurs octets.", "Elle ne peut pas être codée."], bon: 1, expl: "UTF-8 étend ASCII à tous les caractères du monde." },
         ] },
       { t: "quiz", titre: "Coder et décoder à la main",
+        intro: "Pour t'entraîner, additionne les poids des bits égaux à 1. Passer du binaire au décimal n'est pas exigible en évaluation.",
         doc: `<table class="donnees"><thead><tr><th>Poids</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead></table><p>Codes ASCII : A = 65, B = 66, …, K = 75, …, O = 79, …, Z = 90.</p>`,
         questions: [
           { q: "Quel nombre code l'octet 01001111 ?", choix: ["75", "79", "95"], bon: 1, expl: "64 + 8 + 4 + 2 + 1 = 79." },
@@ -124,16 +126,25 @@ const PARCOURS = [
           { q: "Ce codage est-il exact ou approché ?", choix: ["Exact : on retrouve exactement le texte.", "Approché : on perd un peu d'information."], bon: 0, expl: "Le codage d'un texte ne perd rien." },
         ] },
       { t: "lecon", titre: "Coder une image",
-        texte: `<p>Un appareil photo possède un <strong>capteur</strong> fait de millions de cellules qui mesurent la lumière. L'image obtenue est un quadrillage de <strong>pixels</strong>. Le nombre de pixels s'appelle la <strong>définition</strong> : 1 920 × 1 080 pour un écran « Full HD ».</p>
+        texte: `<p>Un appareil photo possède un <strong>capteur</strong> fait de millions de cellules qui mesurent la lumière. L'image obtenue est un quadrillage de <strong>pixels</strong>. Le nombre de pixels s'appelle la <strong>définition</strong> : 1 920 × 1 080 pour un écran « Full HD ». La <strong>résolution</strong> est le nombre de pixels par unité de longueur, souvent par pouce (2,54 cm) : plus on agrandit une image, plus sa résolution baisse.</p>
 <p>La couleur d'un pixel est codée par trois nombres de 0 à 255, un octet chacun : l'intensité du <strong>rouge</strong>, du <strong>vert</strong> et du <strong>bleu</strong> (codage RVB). (0, 0, 0) est le noir, (255, 255, 255) le blanc, (255, 0, 0) le rouge vif.</p>
 <p class="formule">taille = nombre de pixels × 3 octets</p>
-<p>Une image numérique est une <strong>approximation</strong> de la scène photographiée : entre deux pixels, rien n'est enregistré, et chaque couleur est arrondie à l'une des 256 × 256 × 256 ≈ 16,8 millions de couleurs possibles.</p>` },
+<p>Une image numérique est une <strong>approximation</strong> de la scène photographiée : les détails plus petits qu'un pixel sont perdus, et chaque couleur est arrondie à l'une des 256 × 256 × 256 ≈ 16,8 millions de couleurs possibles.</p>` },
       { t: "quiz", titre: "Calculer la taille d'une image",
         questions: [
           { q: "Quelle est la taille, sans compression, d'une image de 1 920 × 1 080 pixels en couleurs ?", choix: ["Environ 2 Mo", "Environ 6,2 Mo", "Environ 62 Mo"], bon: 1, expl: "1 920 × 1 080 = 2 073 600 pixels ; × 3 = 6 220 800 octets ≈ 6,2 Mo." },
           { q: "Quelle couleur code le triplet (0, 0, 255) ?", choix: ["Rouge", "Vert", "Bleu"], bon: 2, expl: "Seule la composante bleue est au maximum." },
           { q: "Un téléphone prend des photos de 4 000 × 3 000 pixels. Taille sans compression ?", choix: ["12 Mo", "36 Mo", "360 Mo"], bon: 1, expl: "12 000 000 pixels × 3 octets = 36 000 000 octets. Le fichier JPEG obtenu ne pèse pourtant que 3 ou 4 Mo : il est compressé." },
           { q: "Si l'on double la largeur et la hauteur d'une image, sa taille est multipliée par…", choix: ["2", "4", "8"], bon: 1, expl: "Le nombre de pixels est multiplié par 2 × 2 = 4." },
+        ] },
+      { t: "quiz", numero: 14, titre: "Coder une petite image",
+        intro: "On code une image en noir et blanc, pixel par pixel, ligne par ligne, avec la règle : 1 = noir, 0 = blanc.",
+        doc: `<table class="donnees"><tbody><tr><td>■</td><td>□</td><td>□</td><td>□</td><td>■</td></tr><tr><td>□</td><td>■</td><td>□</td><td>■</td><td>□</td></tr><tr><td>□</td><td>□</td><td>■</td><td>□</td><td>□</td></tr><tr><td>□</td><td>■</td><td>□</td><td>■</td><td>□</td></tr><tr><td>■</td><td>□</td><td>□</td><td>□</td><td>■</td></tr></tbody></table>`,
+        questions: [
+          { q: "Quels bits codent la deuxième ligne de cette image ?", choix: ["10001", "01010", "00100"], bon: 1, expl: "Blanc, noir, blanc, noir, blanc : 0 1 0 1 0." },
+          { q: "Combien de bits faut-il pour coder toute l'image ?", choix: ["5", "10", "25"], bon: 2, expl: "5 × 5 = 25 pixels, avec 1 bit par pixel." },
+          { q: "Une autre image de 5 × 5 pixels est codée 11111 00100 00100 00100 00100. Quelle lettre dessine-t-elle ?", choix: ["L", "T", "H"], bon: 1, expl: "Une ligne noire en haut, puis un pixel noir au milieu de chaque ligne." },
+          { q: "Avec quatre nuances de gris, il faut 2 bits par pixel. Combien de bits pour une image de 5 × 5 pixels ?", choix: ["27", "50", "100"], bon: 1, expl: "25 × 2 = 50 bits : plus de nuances, donc plus de données." }
         ] },
       { t: "lecon", titre: "Coder un son",
         texte: `<p>Un son est une vibration de l'air. Un <strong>capteur</strong>, le microphone, la transforme en un signal électrique qui varie continûment. Pour le coder, on fait deux opérations :</p>
@@ -166,9 +177,9 @@ const PARCOURS = [
           { q: "Un octet est…", choix: ["un groupe de 8 bits.", "un groupe de 10 bits.", "un million de bits.", "un caractère accentué."], bon: 0, expl: "Il prend 256 valeurs." },
           { q: "1 Mo vaut…", choix: ["1 000 octets.", "1 000 000 octets.", "1 000 000 000 octets.", "8 octets."], bon: 1, expl: "10⁶ octets." },
           { q: "Le codage d'un texte en ASCII est…", choix: ["approché.", "exact.", "toujours compressé.", "impossible pour les chiffres."], bon: 1, expl: "On retrouve exactement le texte." },
-          { q: "Échantillonner un son, c'est…", choix: ["le mesurer à intervalles réguliers.", "l'enregistrer en MP3.", "le passer en stéréo.", "le couper en morceaux de 1 seconde."], bon: 0, expl: "44 100 fois par seconde pour un CD." },
+          { q: "Échantillonner un son, c'est…", choix: ["l'enregistrer en MP3.", "le passer en stéréo.", "le mesurer à intervalles réguliers.", "le couper en morceaux de 1 seconde."], bon: 2, expl: "44 100 fois par seconde pour un CD." },
           { q: "Une image de 1 000 × 1 000 pixels en couleurs occupe, sans compression…", choix: ["1 Mo.", "3 Mo.", "8 Mo."], bon: 1, expl: "1 000 000 pixels × 3 octets." },
-          { q: "Une compression avec perte…", choix: ["permet de retrouver exactement l'original.", "supprime des détails pour gagner de la place.", "augmente la taille du fichier.", "ne s'applique qu'aux textes."], bon: 1, expl: "JPEG, MP3." },
+          { q: "Une compression avec perte…", choix: ["permet de retrouver exactement l'original.", "augmente la taille du fichier.", "ne s'applique qu'aux textes.", "supprime des détails pour gagner de la place."], bon: 3, expl: "JPEG, MP3." },
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
         texte: `<p><strong>Codage.</strong> Transformer une information en données : des nombres, écrits en binaire. Un <strong>bit</strong> vaut 0 ou 1 ; n bits donnent 2<sup>n</sup> valeurs. Un <strong>octet</strong> = 8 bits = 256 valeurs.</p>
@@ -177,20 +188,21 @@ const PARCOURS = [
 <p><strong>Image.</strong> Des <strong>pixels</strong> ; la <strong>définition</strong> est leur nombre ; chaque couleur, trois octets (RVB). Taille = pixels × 3 octets.</p>
 <p><strong>Son.</strong> <strong>Échantillonnage</strong> (mesures par seconde) et <strong>quantification</strong> (bits par mesure). Image et son, captés par un capteur, sont des <strong>approximations</strong> : plus de précision, plus de données.</p>
 <p><strong>Compression.</strong> Sans perte (ZIP, PNG) ou avec perte (JPEG, MP3).</p>
-<p><strong>Je sais…</strong></p><ul class="je-sais"><li>coder et décoder un mot avec la table ASCII</li><li>calculer la taille d'une image ou d'un son</li><li>dire si un codage est exact ou approché</li><li>distinguer compression avec et sans perte</li></ul>` },
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>coder et décoder un mot avec la table ASCII</li><li>calculer la taille d'une image</li><li>relier la précision d'une image ou d'un son à son volume de données</li><li>dire si un codage est exact ou approché</li><li>distinguer compression avec et sans perte</li></ul>` },
     ]
   },
   {
     id: "c1.2", num: "1.2", titre: "Fichiers et métadonnées", resume: "Format, extension, taille, stockage ; formats ouverts ; ce que révèlent les métadonnées",
     etapes: [
       { t: "qcm", titre: "Le fichier qui ne s'ouvre pas", q: "Inès reçoit de sa correspondante un fichier « expose.pages ». Sur l'ordinateur du lycée, aucun logiciel ne parvient à l'ouvrir. Pourquoi ?",
-        choix: ["Le fichier est forcément abîmé.", "Son format est celui d'un logiciel qui n'est pas installé sur cet ordinateur.", "Il est trop gros.", "Il contient un virus."], bon: 1,
-        expl: "L'extension « .pages » est celle du traitement de texte d'Apple. Le contenu est intact, mais il faut une application qui comprenne ce format. Un format ouvert, comme le PDF ou l'ODT, aurait évité le problème." },
+        choix: ["Le fichier est forcément abîmé.", "Il est trop gros.", "Son format est celui d'un logiciel qui n'est pas installé sur cet ordinateur.", "Il contient un virus."], bon: 2,
+        expl: "L'extension « .pages » est celle du traitement de texte d'Apple. Le contenu est intact, mais il faut une application capable de lire ce format. Un format ouvert, comme le PDF ou l'ODT, aurait évité le problème." },
       { t: "lecon", titre: "Qu'est-ce qu'un fichier ?",
         texte: `<p>Un <strong>fichier</strong> est un ensemble de données enregistrées sous un nom, sur un support de <strong>stockage</strong> : disque de l'ordinateur, clé USB, carte mémoire, serveur distant (le « nuage »).</p>
 <p>Il est décrit par :</p>
 <ul><li>son <strong>nom</strong> et son <strong>extension</strong> (« .png », « .csv », « .mp3 »), qui indique son format ;</li><li>son <strong>format</strong> : la façon dont les données sont rangées à l'intérieur. Seules les <strong>applications</strong> qui connaissent ce format peuvent l'ouvrir ;</li><li>sa <strong>taille</strong>, en octets ;</li><li>son <strong>emplacement</strong> et ses <strong>métadonnées</strong> : date de création, auteur…</li></ul>
-<p>Un <strong>format ouvert</strong> est décrit publiquement : n'importe qui peut écrire un logiciel qui le lit, aujourd'hui comme dans trente ans (TXT, CSV, PNG, HTML, ODT, PDF). Un <strong>format propriétaire</strong> appartient à une entreprise, qui seule en connaît tous les détails : on dépend alors de ses logiciels.</p>` },
+<p>Un <strong>format ouvert</strong> est décrit publiquement et utilisable librement : n'importe qui peut écrire un logiciel qui le lit, aujourd'hui comme dans trente ans (TXT, CSV, PNG, HTML, ODT, PDF). Un <strong>format propriétaire</strong> est contrôlé par une entreprise, qui décide de son évolution et de ce qu'elle en publie : on dépend souvent de ses logiciels.</p>
+<p>Un format est <strong>modifiable</strong> s'il est prévu pour qu'on retravaille le contenu (ODT, CSV). D'autres sont prévus surtout pour être lus ou diffusés (PDF, MP3).</p>` },
       { t: "tri", titre: "Quel type de contenu ?", q: "D'après son extension, que contient chaque fichier ?",
         categories: ["Texte ou tableau", "Image", "Son", "Vidéo"],
         items: [
@@ -204,27 +216,37 @@ const PARCOURS = [
       { t: "quiz", titre: "Décrire un fichier",
         doc: `<table class="donnees"><thead><tr><th colspan="2">Propriétés du fichier</th></tr></thead><tbody><tr><th>Nom</th><td>releve_meteo.csv</td></tr><tr><th>Taille</th><td>24 ko</td></tr><tr><th>Emplacement</th><td>Clé USB / Cours / données</td></tr><tr><th>Modifié le</th><td>12/03/2027 à 18 h 05</td></tr></tbody></table>`,
         questions: [
-          { q: "Que contient probablement ce fichier ?", choix: ["Une photo du ciel.", "Un tableau de mesures météorologiques.", "Un enregistrement sonore."], bon: 1, expl: "L'extension .csv désigne un tableau de valeurs, lisible comme du texte." },
+          { q: "Que contient probablement ce fichier ?", choix: ["Une photo du ciel.", "Un enregistrement sonore.", "Un tableau de mesures météorologiques."], bon: 2, expl: "L'extension .csv désigne un tableau de valeurs, lisible comme du texte." },
           { q: "Avec quelles applications peut-on l'ouvrir ?", choix: ["Seulement avec le logiciel qui l'a créé.", "Avec un tableur, un éditeur de texte ou un programme Python : le format CSV est ouvert.", "Avec un lecteur de musique."], bon: 1, expl: "C'est l'avantage d'un format ouvert." },
           { q: "Combien d'octets environ occupe-t-il ?", choix: ["24", "24 000", "24 000 000"], bon: 1, expl: "1 ko = 1 000 octets." },
-          { q: "Où est-il stocké ?", choix: ["Sur un serveur distant.", "Sur une clé USB.", "Dans la mémoire du processeur."], bon: 1, expl: "L'emplacement l'indique." },
+          { q: "Où est-il stocké ?", choix: ["Sur une clé USB.", "Sur un serveur distant.", "Dans la mémoire du processeur."], bon: 0, expl: "L'emplacement l'indique." },
         ] },
       { t: "tri", titre: "Ouvert ou propriétaire ?", q: "Classe ces formats.", categories: ["Format ouvert", "Format propriétaire"],
         items: [
           { txt: "CSV, pour les tableaux de données", cat: 0, expl: "Un format texte simple, décrit publiquement." },
-          { txt: "PSD, le format du logiciel Photoshop", cat: 1, expl: "Défini par l'entreprise Adobe pour son logiciel." },
+          { txt: "PSD, le format du logiciel Photoshop", cat: 1, expl: "Contrôlé par l'entreprise Adobe, pour son logiciel." },
           { txt: "PNG, pour les images", cat: 0, expl: "Une norme publique." },
           { txt: "HTML, pour les pages web", cat: 0, expl: "Une norme publique du Web." },
-          { txt: "Pages, le format du traitement de texte d'Apple", cat: 1, expl: "Défini par Apple pour son logiciel." },
+          { txt: "Pages, le format du traitement de texte d'Apple", cat: 1, expl: "Contrôlé par Apple, pour son logiciel." },
+        ] },
+      { t: "tri", numero: 9, titre: "À modifier ou à lire ?", q: "Chaque fichier est-il dans un format prévu pour être modifié, ou prévu surtout pour être lu ou diffusé ?",
+        categories: ["Prévu pour être modifié", "Prévu surtout pour être lu ou diffusé"],
+        items: [
+          { txt: "Un exposé en ODT, que le groupe complète à tour de rôle.", cat: 0, expl: "ODT est un format de traitement de texte." },
+          { txt: "La convocation d'un examen en PDF.", cat: 1, expl: "Le PDF garde la même mise en page partout, mais se modifie difficilement." },
+          { txt: "Une table de mesures en CSV.", cat: 0, expl: "On peut y ajouter, corriger ou trier des lignes avec un tableur." },
+          { txt: "Une chanson en MP3.", cat: 1, expl: "Les voix et les instruments y sont déjà mélangés." },
+          { txt: "Le projet de montage d'une vidéo, avec ses pistes séparées.", cat: 0, expl: "On peut encore déplacer une séquence ou changer la musique." },
+          { txt: "La vidéo terminée en MP4, mise en ligne.", cat: 1, expl: "Elle est faite pour être regardée ; on garde le projet pour la modifier." }
         ] },
       { t: "lecon", titre: "Les métadonnées",
         texte: `<p>Les <strong>métadonnées</strong> sont des données qui décrivent d'autres données. Un fichier contient son contenu, mais aussi, souvent, des informations sur ce contenu.</p>
 <p>Une photo prise avec un téléphone contient en général :</p>
 <ul><li>la date et l'heure de la prise de vue ;</li><li>le modèle de l'appareil et ses réglages ;</li><li>les <strong>coordonnées GPS</strong> du lieu, si la localisation est activée.</li></ul>
-<aside class="retenir">Les métadonnées peuvent révéler <strong>plus que le contenu</strong> : une photo anodine de son chat, prise dans sa chambre, peut indiquer l'adresse de son domicile. Certains réseaux sociaux retirent ces métadonnées à la publication, mais pas un envoi par messagerie de fichiers ou par courriel. On peut les voir et les supprimer dans les propriétés du fichier, ou désactiver la localisation de l'appareil photo.</aside>` },
+<aside class="retenir">Les métadonnées peuvent révéler <strong>plus que le contenu</strong> : une photo anodine de son chat, prise dans sa chambre, peut indiquer l'adresse de son domicile. Certains réseaux sociaux retirent ces métadonnées à la publication, mais un envoi par courriel les conserve en général. On peut les voir et les supprimer dans les propriétés du fichier, ou désactiver la localisation de l'appareil photo.</aside>` },
       { t: "quiz", titre: "Ce que dit une photo",
         intro: "Léo envoie à un inconnu rencontré en ligne la photo de son nouveau vélo, posé devant chez lui. Voici les métadonnées du fichier.",
-        doc: `<table class="donnees"><tbody><tr><th>Date de prise de vue</th><td>samedi 6 mars 2027, 9 h 12</td></tr><tr><th>Appareil</th><td>téléphone, objectif arrière</td></tr><tr><th>Latitude</th><td>46,5802° N</td></tr><tr><th>Longitude</th><td>0,3404° E</td></tr><tr><th>Taille</th><td>4 000 × 3 000 pixels, 3,4 Mo</td></tr></tbody></table>`,
+        doc: `<table class="donnees"><tbody><tr><th>Date de prise de vue</th><td>samedi 6 mars 2027, 9 h 12</td></tr><tr><th>Appareil</th><td>téléphone, objectif arrière</td></tr><tr><th>Latitude</th><td>46,5802° N</td></tr><tr><th>Longitude</th><td>0,3404° E</td></tr><tr><th>Définition</th><td>4 000 × 3 000 pixels</td></tr><tr><th>Taille</th><td>3,4 Mo</td></tr></tbody></table>`,
         questions: [
           { q: "Que peut apprendre l'inconnu, sans même regarder la photo ?", choix: ["Rien de plus que ce qu'on voit.", "L'endroit précis où se trouve le domicile de Léo, et l'heure où il y était.", "Le prix du vélo."], bon: 1, expl: "Les coordonnées GPS situent le lieu à quelques mètres près." },
           { q: "La photo fait 4 000 × 3 000 pixels mais seulement 3,4 Mo. Pourquoi ?", choix: ["Elle est compressée avec perte (JPEG).", "Elle est en noir et blanc.", "Les métadonnées sont mal écrites."], bon: 0, expl: "Sans compression, elle occuperait 36 Mo." },
@@ -233,14 +255,14 @@ const PARCOURS = [
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
           { q: "L'extension d'un fichier indique…", choix: ["son auteur.", "son format.", "sa date.", "son emplacement."], bon: 1, expl: ".png, .csv, .mp3…" },
-          { q: "Un format ouvert…", choix: ["est gratuit à télécharger.", "est décrit publiquement, ce qui permet à tout logiciel de le lire.", "n'est pas compressé.", "ne contient pas de métadonnées."], bon: 1, expl: "On ne dépend pas d'une seule entreprise." },
+          { q: "Un format ouvert…", choix: ["est gratuit à télécharger.", "n'est pas compressé.", "ne contient pas de métadonnées.", "est décrit publiquement, ce qui permet à tout logiciel de le lire."], bon: 3, expl: "On ne dépend pas d'une seule entreprise." },
           { q: "Les métadonnées d'une photo peuvent contenir…", choix: ["le lieu de la prise de vue.", "les pensées du photographe.", "le mot de passe du téléphone.", "le nombre d'amis de l'auteur."], bon: 0, expl: "Si la localisation est activée." },
-          { q: "Renommer « maison.jpg » en « chat.jpg »…", choix: ["supprime ses métadonnées.", "ne change ni son contenu ni ses métadonnées.", "change son format.", "le compresse."], bon: 1, expl: "Seul le nom change." },
-          { q: "Un fichier .csv contient…", choix: ["une vidéo.", "un tableau de valeurs.", "un son.", "une image."], bon: 1, expl: "Lisible par un tableur ou un éditeur de texte." },
+          { q: "Renommer « maison.jpg » en « chat.jpg »…", choix: ["supprime ses métadonnées.", "change son format.", "ne change ni son contenu ni ses métadonnées.", "le compresse."], bon: 2, expl: "Seul le nom change." },
+          { q: "Un fichier .csv contient…", choix: ["un tableau de valeurs.", "une vidéo.", "un son.", "une image."], bon: 0, expl: "Lisible par un tableur ou un éditeur de texte." },
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
         texte: `<p><strong>Fichier.</strong> Des données enregistrées sous un nom, sur un support de stockage. On le décrit par son <strong>format</strong> (indiqué par l'<strong>extension</strong>), sa <strong>taille</strong>, son <strong>emplacement</strong> et ses <strong>métadonnées</strong>.</p>
-<p><strong>Applications.</strong> Seules celles qui connaissent le format peuvent ouvrir un fichier. Un <strong>format ouvert</strong> (CSV, PNG, HTML, ODT, PDF) est décrit publiquement ; un <strong>format propriétaire</strong> rend dépendant d'une entreprise.</p>
+<p><strong>Applications.</strong> Seules celles qui connaissent le format peuvent ouvrir un fichier. Un <strong>format ouvert</strong> (CSV, PNG, HTML, ODT, PDF) est décrit publiquement ; un <strong>format propriétaire</strong> rend dépendant d'une entreprise. Un format est <strong>modifiable</strong> (ODT) ou prévu surtout pour être lu (PDF).</p>
 <p><strong>Métadonnées.</strong> Des données sur les données : date, appareil, lieu GPS. Elles peuvent révéler plus que le contenu.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>décrire un fichier : format, extension, taille, métadonnées, stockage</li><li>dire quelles applications peuvent l'ouvrir</li><li>distinguer format ouvert et format propriétaire</li><li>repérer ce que révèlent les métadonnées d'une photo</li></ul>` },
     ]
@@ -285,8 +307,8 @@ const PARCOURS = [
         questions: [
           { q: "Dans une table, un enregistrement correspond à…", choix: ["une colonne.", "une ligne.", "une case.", "le nom de la table."], bon: 1, expl: "Un objet décrit." },
           { q: "Un descripteur correspond à…", choix: ["une colonne.", "une ligne.", "un fichier.", "un filtre."], bon: 0, expl: "Une caractéristique." },
-          { q: "Filtrer une table, c'est…", choix: ["la ranger dans l'ordre.", "ne garder que les enregistrements qui vérifient une condition.", "supprimer un descripteur.", "la compresser."], bon: 1, expl: "« catégorie = jeu »." },
-          { q: "Pour trouver l'application la plus utilisée, on…", choix: ["filtre sur le nom.", "trie par minutes par jour, dans l'ordre décroissant.", "trie par nom.", "compte les descripteurs."], bon: 1, expl: "Elle apparaît alors en premier." },
+          { q: "Filtrer une table, c'est…", choix: ["la ranger dans l'ordre.", "supprimer un descripteur.", "ne garder que les enregistrements qui vérifient une condition.", "la compresser."], bon: 2, expl: "« catégorie = jeu »." },
+          { q: "Pour trouver l'application la plus utilisée, on…", choix: ["filtre sur le nom.", "trie par nom.", "compte les descripteurs.", "trie par minutes par jour, dans l'ordre décroissant."], bon: 3, expl: "Elle apparaît alors en premier." },
           { q: "Le format le plus courant pour échanger des tables est…", choix: ["MP3.", "CSV.", "PNG.", "PSD."], bon: 1, expl: "Un format ouvert." },
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
@@ -300,7 +322,7 @@ const PARCOURS = [
   {
     id: "c1.4", num: "1.4", titre: "Traces numériques et droits", resume: "Traces déclarées, enregistrées, déduites ; cookies ; RGPD et droits",
     etapes: [
-      { t: "tri", titre: "Ce que sait une application", q: "Maëlys utilise une application de musique. D'où vient chacune de ces informations ?",
+      { t: "tri", titre: "Ce qu'une application garde sur nous", q: "Maëlys utilise une application de musique. D'où vient chacune de ces informations ?",
         categories: ["Déclarée par Maëlys", "Enregistrée par l'application", "Déduite par l'application"],
         items: [
           { txt: "Sa date de naissance, saisie à l'inscription.", cat: 0, expl: "Elle l'a donnée elle-même." },
@@ -311,25 +333,26 @@ const PARCOURS = [
           { txt: "Son pseudo.", cat: 0, expl: "Choisi par elle." },
         ] },
       { t: "lecon", titre: "Les traces numériques",
-        texte: `<p>Chaque usage du numérique laisse des <strong>traces</strong> : des données qui se rapportent à nous. On en distingue trois sortes :</p>
+        texte: `<p>Une <strong>application</strong> est un programme conçu pour un usage. Une <strong>plateforme</strong> est une application en ligne qui met en relation des utilisateurs, comme un réseau social.</p>
+<p>Chaque usage du numérique laisse des <strong>traces</strong> : des données qui se rapportent à nous. On en distingue trois sortes :</p>
 <ul><li>les traces <strong>déclarées</strong> : ce que l'on saisit soi-même (profil, messages, publications) ;</li><li>les traces <strong>enregistrées</strong> par l'application, souvent à notre insu : heures de connexion, pages vues, temps passé, adresse IP, <strong>géolocalisation</strong> ;</li><li>les traces <strong>déduites</strong> : des informations <strong>calculées</strong> à partir des précédentes (centres d'intérêt, domicile, humeur), que l'on n'a jamais données.</li></ul>
-<p>Un <strong>cookie</strong> est un petit fichier déposé par un site dans le navigateur, qui permet de nous reconnaître d'une visite à l'autre (panier d'achat, connexion). Les cookies dits « tiers », déposés par des régies publicitaires, permettent de nous suivre d'un site à l'autre. En Europe, ceux qui ne sont pas indispensables exigent notre <strong>consentement</strong> : c'est le rôle des bandeaux « Accepter » ou « Refuser ».</p>` },
+<p>Un <strong>cookie</strong>, ou témoin de connexion, est un petit fichier déposé par un site dans le navigateur, qui permet de nous reconnaître d'une visite à l'autre (panier d'achat, connexion). Les cookies dits « tiers », déposés par des régies publicitaires, permettent de nous suivre d'un site à l'autre. En Europe, ceux qui ne sont pas indispensables exigent notre <strong>consentement</strong> : c'est le rôle des bandeaux « Accepter » ou « Refuser ».</p>` },
       { t: "quiz", titre: "L'export de données de Tom",
         intro: "La loi permet à chacun de demander une copie de ses données. Voici un extrait de l'export reçu par Tom, d'une application de vidéos fictive.",
         doc: `<table class="donnees large"><tbody><tr><th>Profil</th><td>pseudo : tom_bmx ; date de naissance : 14/05/2012 ; langue : français</td></tr><tr><th>Connexions</th><td>412 connexions ; plage la plus fréquente : 22 h – 1 h ; adresse IP du domicile</td></tr><tr><th>Positions</th><td>3 840 positions enregistrées ; lieu le plus fréquent la nuit : 46,58° N, 0,34° E</td></tr><tr><th>Vidéos</th><td>9 230 vidéos vues ; durée moyenne de visionnage : 21 s</td></tr><tr><th>Centres d'intérêt estimés</th><td>BMX, jeux de tir, mode masculine, « anxiété scolaire »</td></tr><tr><th>Publicité</th><td>segment : « 13-15 ans, sensible aux promotions de nuit »</td></tr></tbody></table>`,
         questions: [
           { q: "Quelle donnée Tom a-t-il déclarée lui-même ?", choix: ["Sa date de naissance.", "Ses positions.", "Ses centres d'intérêt."], bon: 0, expl: "Comme son pseudo et sa langue." },
-          { q: "Quelles données ont été déduites par l'application ?", choix: ["Le nombre de connexions.", "Les centres d'intérêt estimés et le segment publicitaire.", "La langue."], bon: 1, expl: "Tom n'a jamais dit qu'il était anxieux : l'application l'a déduit." },
-          { q: "Que révèle la ligne « Connexions » sur ses habitudes ?", choix: ["Rien.", "Qu'il utilise souvent l'application tard dans la nuit.", "Qu'il ne l'utilise que le week-end."], bon: 1, expl: "De 22 h à 1 h : une information sur son sommeil." },
-          { q: "Que peut faire Tom s'il ne veut plus que l'application garde ces données ?", choix: ["Rien : elles lui appartiennent désormais.", "Demander leur effacement au responsable du traitement, et retirer l'autorisation de localisation.", "Changer de pseudo."], bon: 1, expl: "C'est son droit, garanti par le RGPD." },
+          { q: "Quelles données ont été déduites par l'application ?", choix: ["Le nombre de connexions.", "Les centres d'intérêt estimés et le segment publicitaire.", "La langue."], bon: 1, expl: "Tom n'a jamais dit qu'il était anxieux : l'application l'a déduit. Dans l'Union européenne, une plateforme n'a pas le droit de cibler ainsi la publicité envers un mineur (chapitre 2.4)." },
+          { q: "Que révèle la ligne « Connexions » sur ses habitudes ?", choix: ["Rien.", "Qu'il ne l'utilise que le week-end.", "Qu'il utilise souvent l'application tard dans la nuit."], bon: 2, expl: "De 22 h à 1 h : une information sur son sommeil." },
+          { q: "Que peut faire Tom s'il ne veut plus que l'application garde ces données ?", choix: ["Demander leur effacement au responsable du traitement, et retirer l'autorisation de localisation.", "Rien : ces données appartiennent désormais à l'application.", "Changer de pseudo."], bon: 0, expl: "Le RGPD lui donne ce droit, sous certaines conditions : par exemple, une facture doit être conservée." },
         ] },
       { t: "lecon", titre: "Le RGPD et nos droits",
         texte: `<p>Une <strong>donnée personnelle</strong> est une information qui se rapporte à une personne identifiée ou identifiable, directement (nom, photo) ou indirectement (adresse IP, combinaison d'informations).</p>
-<p>Elles sont protégées en France par la loi Informatique et libertés (1978) et, dans toute l'Union européenne, par le <strong>Règlement général sur la protection des données</strong> (<strong>RGPD</strong>, 2018). L'organisation qui collecte des données, le <strong>responsable du traitement</strong>, doit dire lesquelles et pourquoi, et n'en collecter que ce qui est nécessaire.</p>
+<p>Elles sont protégées en France par la loi Informatique et libertés (1978) et, dans toute l'Union européenne, par le <strong>Règlement général sur la protection des données</strong> (<strong>RGPD</strong>, 2018). Le <strong>responsable du traitement</strong>, c'est-à-dire l'organisation qui décide de collecter des données et dans quel but, doit dire lesquelles et pourquoi, et ne collecter que celles qui sont nécessaires.</p>
 <table class="donnees large"><thead><tr><th>Droit</th><th>Ce qu'il permet</th></tr></thead><tbody>
 <tr><th>Accès</th><td>savoir quelles données une organisation détient sur soi, et en obtenir une copie</td></tr>
 <tr><th>Rectification</th><td>faire corriger des données inexactes</td></tr>
-<tr><th>Opposition</th><td>refuser certaines utilisations, comme la publicité ciblée</td></tr>
+<tr><th>Opposition</th><td>refuser une utilisation de ses données : toujours possible pour la publicité, à justifier dans les autres cas</td></tr>
 <tr><th>Effacement</th><td>obtenir la suppression de ses données, dans certains cas</td></tr></tbody></table>
 <p>Ces droits s'exercent par les <strong>réglages</strong> de l'application, ou par une <strong>demande écrite</strong> au responsable du traitement, qui doit répondre dans un délai d'un mois. Sans réponse, on peut saisir la <strong>CNIL</strong>.</p>` },
       { t: "tri", titre: "Quel droit ?", q: "Quel droit chaque personne exerce-t-elle ?", categories: ["Accès", "Rectification", "Opposition", "Effacement"],
@@ -342,14 +365,14 @@ const PARCOURS = [
       { t: "lecon", titre: "Ta production : une demande d'effacement",
         texte: `<p>Rédige une demande d'effacement adressée au responsable du traitement d'une application fictive (par exemple celle de Tom). Elle doit contenir :</p>
 <ol><li>l'objet : « Demande d'effacement de mes données personnelles » ;</li><li>de quoi identifier le compte, et rien de plus : l'adresse électronique du compte, le pseudo ;</li><li>la référence au droit : « En application de l'article 17 du RGPD » ;</li><li>ce qui est demandé : l'effacement de toutes les données, y compris celles qui ont été déduites ;</li><li>le délai : une réponse dans un délai d'un mois ;</li><li>la suite prévue en l'absence de réponse : une plainte auprès de la CNIL.</li></ol>
-<p>Avant d'envoyer une vraie demande, on vérifie d'abord si un réglage de l'application permet de supprimer son compte et ses données. Un élève de moins de 15 ans fait cette démarche avec ses parents.</p>` },
+<p>Avant d'envoyer une vraie demande, on vérifie d'abord si un réglage de l'application permet de supprimer son compte et ses données. Un mineur peut demander à ses parents de faire cette démarche avec lui, surtout avant 15 ans.</p>` },
       { t: "ordre", texte: true, titre: "Exercer ses droits", q: "Range dans l'ordre les étapes pour faire supprimer ses données d'une application.",
         lignes: ["Chercher dans les réglages de l'application une option de suppression du compte et des données.", "À défaut, trouver le contact du responsable du traitement dans la politique de confidentialité.", "Envoyer une demande écrite d'effacement, en citant le RGPD.", "Attendre la réponse, dans un délai d'un mois.", "Sans réponse satisfaisante, déposer une plainte auprès de la CNIL."],
         expl: "Le réglage est le plus rapide ; la demande écrite, le recours ; la CNIL, le dernier recours." },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
-          { q: "Une trace déduite est…", choix: ["une information saisie par l'utilisateur.", "une information enregistrée par l'application.", "une information déduite d'autres données.", "un cookie."], bon: 2, expl: "Comme un centre d'intérêt estimé." },
-          { q: "Un cookie est…", choix: ["un virus.", "un petit fichier déposé par un site dans le navigateur.", "une adresse IP.", "une photo."], bon: 1, expl: "Il permet de reconnaître le visiteur." },
+          { q: "Une trace déduite est…", choix: ["une information saisie par l'utilisateur.", "une information enregistrée par l'application.", "une information calculée à partir d'autres données.", "un cookie."], bon: 2, expl: "Comme un centre d'intérêt estimé." },
+          { q: "Un cookie est…", choix: ["un virus.", "une adresse IP.", "une photo.", "un petit fichier déposé par un site dans le navigateur."], bon: 3, expl: "Il permet de reconnaître le visiteur." },
           { q: "Le RGPD s'applique…", choix: ["seulement en France.", "dans toute l'Union européenne.", "seulement aux entreprises françaises.", "seulement aux adultes."], bon: 1, expl: "Depuis 2018." },
           { q: "Pour savoir quelles données un site détient sur soi, on exerce le droit…", choix: ["d'accès.", "d'opposition.", "de rectification.", "d'auteur."], bon: 0, expl: "On obtient une copie." },
           { q: "Le responsable du traitement doit répondre à une demande dans un délai…", choix: ["d'une semaine.", "d'un mois.", "d'un an.", "qu'il choisit."], bon: 1, expl: "Sinon, on peut saisir la CNIL." },
@@ -357,7 +380,7 @@ const PARCOURS = [
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
         texte: `<p><strong>Traces numériques.</strong> <strong>Déclarées</strong> (ce que l'on saisit), <strong>enregistrées</strong> par l'application (connexions, géolocalisation, temps passé), <strong>déduites</strong> par calcul (centres d'intérêt, domicile).</p>
 <p><strong>Cookies.</strong> Petits fichiers qui permettent à un site de nous reconnaître ; les cookies non indispensables exigent notre consentement.</p>
-<p><strong>Données personnelles.</strong> Protégées par la loi Informatique et libertés et le <strong>RGPD</strong>. Droits d'<strong>accès</strong>, de <strong>rectification</strong>, d'<strong>opposition</strong> et d'<strong>effacement</strong>, exercés par les réglages ou par une demande au responsable du traitement (réponse sous un mois, puis CNIL).</p>
+<p><strong>Données personnelles.</strong> Protégées par la loi Informatique et libertés et le <strong>RGPD</strong>. Droits d'<strong>accès</strong>, de <strong>rectification</strong>, d'<strong>opposition</strong> et d'<strong>effacement</strong> (ces deux derniers sous conditions), exercés par les réglages ou par une demande au responsable du traitement (réponse sous un mois, puis CNIL).</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>distinguer traces déclarées, enregistrées et déduites</li><li>dire ce qu'est un cookie</li><li>choisir le droit qui correspond à une situation</li><li>rédiger une demande d'effacement</li></ul>` },
     ]
   },
@@ -371,21 +394,35 @@ const PARCOURS = [
     etapes: [
       { t: "qcm", titre: "Une recette, un algorithme ?", q: "Lequel de ces textes n'est pas un algorithme ?",
         choix: ["Une recette de crêpes : ingrédients, puis étapes numérotées.", "Les indications pour aller de la gare au lycée.", "La notice de montage d'une étagère.", "Un poème sur la mer."], bon: 3,
-        retours: ["Des entrées (les ingrédients), des instructions dans l'ordre, une sortie (les crêpes) : c'est un algorithme.", "Une suite d'instructions qui mène toujours au même résultat : c'est un algorithme.", "Une suite finie d'instructions précises : c'est un algorithme.", ""],
+        retours: ["Des entrées (les ingrédients), des instructions dans l'ordre, une sortie (les crêpes) : c'est un algorithme.", "Un point de départ, des instructions dans l'ordre, un point d'arrivée : c'est un algorithme.", "Une suite finie d'instructions précises : c'est un algorithme.", ""],
         expl: "Un algorithme est une suite finie d'instructions précises qui, à partir d'entrées, produit un résultat. Un poème n'est pas une suite d'instructions." },
       { t: "lecon", titre: "Algorithme et programme",
         texte: `<p>Un <strong>algorithme</strong> est une suite finie d'instructions précises, à exécuter dans un ordre donné, qui transforme des <strong>entrées</strong> en <strong>sorties</strong>.</p>
 <p>Un <strong>programme</strong> est un algorithme écrit dans un <strong>langage de programmation</strong>, comme Python, pour qu'une machine l'exécute.</p>
 <aside class="retenir">La machine exécute les instructions une à une, très vite, mais sans rien comprendre de ce qu'elle fait. Le <strong>but</strong> du traitement, lui, est fixé par des humains : ceux qui conçoivent le programme et ceux qui décident de son usage.</aside>
-<p>Trois ingrédients suffisent pour écrire la plupart des algorithmes :</p>
-<ul><li>les <strong>variables</strong>, qui gardent des valeurs en mémoire ;</li><li>les <strong>instructions conditionnelles</strong> (si… sinon…) ;</li><li>les <strong>boucles</strong>, qui répètent des instructions.</li></ul>` },
+<p>Quatre ingrédients suffisent pour écrire la plupart des algorithmes :</p>
+<ul><li>la <strong>séquence</strong> : des instructions exécutées l'une après l'autre ;</li><li>les <strong>variables</strong>, qui gardent des valeurs en mémoire ;</li><li>les <strong>instructions conditionnelles</strong> (si… sinon…) ;</li><li>les <strong>boucles</strong>, qui répètent des instructions.</li></ul>` },
       { t: "ordre", texte: true, titre: "La vidéo la plus longue", q: "Range dans l'ordre les instructions de cet algorithme, qui trouve la durée de la vidéo la plus longue d'une liste.",
         lignes: ["Retenir la durée de la première vidéo comme « plus longue pour l'instant ».", "Prendre la vidéo suivante de la liste.", "Si sa durée est plus grande que la plus longue pour l'instant, retenir sa durée à la place.", "Recommencer les deux étapes précédentes jusqu'à la fin de la liste.", "Donner la durée retenue."],
         expl: "Entrée : la liste des durées. Sortie : la plus grande durée. La comparaison se répète pour chaque vidéo : c'est une boucle." },
+      { t: "quiz", numero: 14, titre: "Entrées et sorties", intro: "Avant d'écrire un algorithme, on précise ce qu'il reçoit (les entrées) et ce qu'il doit donner (les sorties).",
+        questions: [
+          { q: "Une application calcule la durée totale d'une liste de chansons. Quelle est l'entrée ?", choix: ["La liste des durées.", "La durée totale.", "Le nom de l'application."], bon: 0, expl: "La durée totale est la sortie : c'est ce que l'on cherche." },
+          { q: "Un programme indique si un mot de passe a au moins 12 caractères. Quelle est la sortie ?", choix: ["Le mot de passe.", "Oui ou non.", "Le nombre 12."], bon: 1, expl: "L'entrée est le mot de passe ; la réponse du programme est oui ou non." },
+          { q: "Un algorithme reçoit une liste de températures et un nombre, le seuil. Il compte les jours plus chauds que le seuil. Combien a-t-il d'entrées ?", choix: ["1", "2", "3"], bon: 1, expl: "Deux entrées : la liste et le seuil. Une sortie : le nombre de jours." }
+        ] },
+      { t: "quiz", numero: 15, titre: "Une machine à jetons", intro: "Exécute cet algorithme à la main, avec deux boîtes et des jetons (ou des croix sur une feuille). Au départ, la boîte A contient 3 jetons et la boîte B est vide.",
+        doc: `<ol><li>Si A est vide, s'arrêter.</li><li>Retirer un jeton de A.</li><li>Ajouter un jeton dans B.</li><li>Ajouter un jeton dans B.</li><li>Revenir à l'instruction 1.</li></ol>`,
+        questions: [
+          { q: "Que contiennent les boîtes quand on revient pour la première fois à l'instruction 1 ?", choix: ["A : 2 ; B : 1", "A : 2 ; B : 2", "A : 3 ; B : 2"], bon: 1, expl: "Un jeton de moins dans A, deux de plus dans B. C'est l'état du programme à cet instant." },
+          { q: "Combien de jetons y a-t-il dans B à la fin ?", choix: ["3", "5", "6"], bon: 2, expl: "Trois passages, avec 2 jetons ajoutés à chaque fois." },
+          { q: "Que calcule cet algorithme, quel que soit le nombre de jetons au départ dans A ?", choix: ["Son double.", "Sa moitié.", "Son carré."], bon: 0, expl: "Chaque jeton retiré de A en donne deux dans B. La machine double un nombre sans savoir ce qu'est un double." },
+          { q: "On supprime l'instruction 4. Que contient B à la fin, en partant de 3 jetons dans A ?", choix: ["0", "3", "6"], bon: 1, expl: "Un jeton ajouté pour un jeton retiré : l'algorithme recopie le nombre." }
+        ] },
       { t: "lecon", titre: "Variables et conditions en Python",
-        texte: `<p>Une <strong>variable</strong> est un nom associé à une valeur. L'<strong>affectation</strong> <code>duree = 45</code> range la valeur 45 sous le nom <code>duree</code>. L'instruction <code>duree = duree + 30</code> calcule <code>duree + 30</code>, puis range le résultat dans <code>duree</code>.</p>
+        texte: `<p>Une <strong>variable</strong> est un nom associé à une valeur. L'<strong>affectation</strong> <code>duree = 45</code> range la valeur 45 sous le nom <code>duree</code>. L'instruction <code>duree = duree + 30</code> calcule <code>duree + 30</code>, puis range le résultat dans <code>duree</code>. Les valeurs de toutes les variables à un instant donné forment l'<strong>état</strong> du programme.</p>
 <p>Une <strong>instruction conditionnelle</strong> exécute des instructions seulement si une condition est vraie. Les lignes concernées sont <strong>décalées</strong> de quatre espaces : c'est l'indentation.</p>
-<p>Exécute ce programme, puis utilise le bouton « Pas à pas » pour suivre les variables ligne après ligne.</p>`,
+<p>Exécute ce programme, puis utilise le bouton « Pas à pas » pour suivre l'état du programme ligne après ligne.</p>`,
         code: `duree = 45            # durée d'une vidéo, en secondes
 if duree > 60:
     print("vidéo longue")
@@ -407,8 +444,8 @@ if temps >= limite:
         expl: "Au premier test, 50 ≥ 60 est faux : on exécute le bloc « else ». Puis temps vaut 65, et 65 ≥ 60 est vrai." },
       { t: "lecon", titre: "Les boucles",
         texte: `<p>Une <strong>boucle bornée</strong> <code>for</code> répète des instructions un nombre de fois connu à l'avance, par exemple pour chaque élément d'une liste.</p>
-<p>Une <strong>boucle non bornée</strong> <code>while</code> (« tant que ») répète des instructions tant qu'une condition est vraie. On ne sait pas à l'avance combien de tours elle fera.</p>
-<p>Ce programme additionne les durées d'une liste de vidéos (en secondes), puis compte combien de vidéos de 30 secondes il faut enchaîner pour dépasser 100 secondes.</p>`,
+<p>Une <strong>boucle non bornée</strong> <code>while</code> (« tant que ») répète des instructions tant qu'une condition est vraie. En général, on ne sait pas à l'avance combien de tours elle fera.</p>
+<p>Ce programme additionne les durées d'une liste de vidéos (en secondes), puis compte combien de vidéos de 30 secondes il faut enchaîner pour atteindre au moins 100 secondes.</p>`,
         code: `durees = [12, 30, 8]
 total = 0
 for d in durees:
@@ -439,6 +476,20 @@ while defilement < 20:
 print(contenus, defilement)`,
         attendu: "4 24",
         expl: "Après 3 tours, defilement vaut 18 < 20 : on refait un tour. Après 4 tours, il vaut 24 et la condition est fausse." },
+      { t: "quiz", numero: 16, titre: "Et si on modifie le programme ?", intro: "Ce programme compte les notes supérieures ou égales à 10. Pour chaque question, on repart du programme de départ et on ne change qu'une chose.",
+        code: `notes = [12, 8, 15, 9]
+n = 0
+for note in notes:
+    if note >= 10:
+        n = n + 1
+print(n)`,
+        questions: [
+          { q: "Qu'affiche le programme de départ ?", choix: ["2", "4", "27"], bon: 0, expl: "Seuls 12 et 15 conviennent." },
+          { q: "Quel est l'état du programme à la fin du deuxième tour de boucle ?", choix: ["note vaut 8 et n vaut 1", "note vaut 8 et n vaut 2", "note vaut 15 et n vaut 1"], bon: 0, expl: "12 a fait passer n à 1 ; 8 ne change pas n." },
+          { q: "On remplace « note >= 10 » par « note >= 9 ». Qu'affiche-t-il ?", choix: ["2", "3", "4"], bon: 1, expl: "9 compte maintenant aussi." },
+          { q: "On remplace « n = 0 » par « n = 1 ». Qu'affiche-t-il ?", choix: ["1", "2", "3"], bon: 2, expl: "On compte toujours deux notes, mais en partant de 1 : le résultat est faux." },
+          { q: "On remplace « n = n + 1 » par « n = n + note ». Qu'affiche-t-il ?", choix: ["2", "27", "44"], bon: 1, expl: "On additionne les notes qui conviennent : 12 + 15 = 27." }
+        ] },
       { t: "code", titre: "Le temps total", d: 1,
         caches: ["temps_total([1, 2, 3, 4])", "temps_total([100])"],
         enonce: `<p>Complète la fonction <code>temps_total(durees)</code> : elle reçoit une liste de durées de vidéos, en secondes, et doit renvoyer leur somme.</p>`,
@@ -485,7 +536,7 @@ print(nb_longues([12, 75, 30, 90, 61], 60))`,
       { t: "quiz", titre: "Combien d'opérations ?",
         questions: [
           { q: "Combien de comparaisons fait l'algorithme de la vidéo la plus longue pour une liste de 10 vidéos ?", choix: ["9", "10", "20"], bon: 0, expl: "n − 1 = 9 : la première vidéo n'est comparée à rien." },
-          { q: "Pour une liste de 2 000 vidéos au lieu de 1 000, le nombre de comparaisons est…", choix: ["le même.", "environ deux fois plus grand.", "environ mille fois plus grand."], bon: 1, expl: "Il est proportionnel à la taille de la liste." },
+          { q: "Pour une liste de 2 000 vidéos au lieu de 1 000, le nombre de comparaisons est…", choix: ["le même.", "environ deux fois plus grand.", "environ mille fois plus grand."], bon: 1, expl: "1 999 comparaisons au lieu de 999 : environ le double." },
           { q: "On cherche un titre dans une liste non rangée de 500 titres. Au pire, combien de comparaisons ?", choix: ["1", "250", "500"], bon: 2, expl: "Si le titre est le dernier, ou absent, on les compare tous." },
           { q: "À un milliard de comparaisons par seconde, combien de temps faut-il pour comparer 100 millions de vidéos une à une ?", choix: ["0,1 seconde", "10 secondes", "100 secondes"], bon: 0, expl: "10⁸ ÷ 10⁹ = 0,1 s, pour un seul utilisateur et une seule recherche. Multiplié par des millions d'utilisateurs, cela devient considérable." },
         ] },
@@ -499,7 +550,7 @@ print(nb_longues([12, 75, 30, 90, 61], 60))`,
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
         texte: `<p><strong>Algorithme.</strong> Suite finie d'instructions précises qui transforme des <strong>entrées</strong> en <strong>sorties</strong>. Un <strong>programme</strong> est un algorithme écrit dans un langage de programmation.</p>
-<p><strong>Python.</strong> <strong>Variable</strong> et affectation (<code>x = x + 1</code>) ; <strong>condition</strong> (<code>if</code>… <code>else</code>…) ; <strong>boucle bornée</strong> (<code>for</code>) ; <strong>boucle non bornée</strong> (<code>while</code>). Les blocs sont indentés.</p>
+<p><strong>Python.</strong> <strong>Séquence</strong> d'instructions ; <strong>variable</strong> et affectation (<code>x = x + 1</code>) ; <strong>condition</strong> (<code>if</code>… <code>else</code>…) ; <strong>boucle bornée</strong> (<code>for</code>) ; <strong>boucle non bornée</strong> (<code>while</code>). Les blocs sont indentés. L'<strong>état</strong> du programme : les valeurs des variables à un instant donné.</p>
 <p><strong>Opérations.</strong> Leur nombre augmente avec la taille des données : n − 1 comparaisons pour trouver un maximum, jusqu'à n pour une recherche.</p>
 <p><strong>But.</strong> La machine exécute sans comprendre ; le but est fixé par des humains.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>repérer les entrées et les sorties d'un algorithme</li><li>exécuter un programme à la main et prévoir ce qu'il affiche</li><li>compléter un programme avec une boucle et une condition</li><li>estimer un nombre d'opérations</li></ul>` },
@@ -509,22 +560,22 @@ print(nb_longues([12, 75, 30, 90, 61], 60))`,
     id: "c2.2", num: "2.2", titre: "Recommander des contenus", resume: "Deux règles de recommandation : goûts proches, contenus similaires ; bulles de filtre",
     etapes: [
       { t: "qcm", titre: "Pourquoi cette vidéo ?", q: "Après avoir regardé trois vidéos de skate, Lina se voit proposer une quatrième vidéo de skate. Que s'est-il passé ?",
-        choix: ["La plateforme a deviné les pensées de Lina.", "Un programme a appliqué une règle à partir des contenus qu'elle a regardés.", "C'est un hasard.", "Un employé a choisi la vidéo pour elle."], bon: 1,
+        choix: ["La plateforme a deviné les pensées de Lina.", "C'est un hasard.", "Un programme a appliqué une règle à partir des contenus qu'elle a regardés.", "Un employé a choisi la vidéo pour elle."], bon: 2,
         expl: "Un algorithme de recommandation utilise des données (ce que Lina a regardé, aimé, partagé) pour choisir ce qui s'affiche. Il ne devine rien : il applique des règles." },
       { t: "lecon", titre: "Deux règles de recommandation",
-        texte: `<p>Une <strong>recommandation</strong> est un contenu (vidéo, musique, produit, publication) proposé par une plateforme, choisi par un algorithme à partir de données. Deux règles simples sont à la base de la plupart des systèmes :</p>
-<ul><li><strong>Règle 1 : utilisateurs aux goûts proches.</strong> On cherche les utilisateurs qui ont aimé les mêmes contenus que toi, et on te propose ce qu'ils ont aimé et que tu n'as pas encore vu.</li><li><strong>Règle 2 : contenus similaires.</strong> On te propose des contenus qui ressemblent à ceux que tu as aimés : même genre, même créateur, mêmes mots-clés.</li></ul>
+        texte: `<p>Une <strong>recommandation</strong> est un contenu (vidéo, musique, produit, publication) proposé par une plateforme, choisi par un algorithme à partir de données. Voici deux règles simples, écrites à l'avance par des personnes. Les grandes plateformes s'inspirent des mêmes idées, avec des modèles ajustés sur des données (question 3).</p>
+<ul><li><strong>Règle 1 : utilisateurs aux goûts proches.</strong> On cherche les utilisateurs qui ont aimé les mêmes contenus que toi, et on te propose ce qu'ils ont aimé et que tu n'as pas encore vu.</li><li><strong>Règle 2 : contenus similaires.</strong> On te propose des contenus qui ressemblent à ceux que tu as aimés ou consultés : même genre, même créateur, mêmes mots-clés.</li></ul>
 <p>Les données utilisées sont tes traces : contenus vus, aimés, partagés, durée de visionnage, abonnements, et celles de millions d'autres utilisateurs.</p>` },
       { t: "quiz", titre: "Les deux règles en action", widget: "reco", reco: RECO,
-        intro: "Six élèves ont indiqué les vidéos qu'ils aiment (titres inventés). Ta ligne est en haut ; au départ, tu aimes « Skate : premières figures » et « Le système solaire ».",
+        intro: "Cinq élèves ont indiqué les vidéos qu'ils aiment (titres inventés). Ta ligne est en haut ; au départ, tu aimes « Skate : premières figures » et « Le système solaire ».",
         questions: [
           { q: "Avec tes goûts de départ, quel utilisateur a les goûts les plus proches des tiens ?", choix: ["Ana", "Bilal", "Chloé"], bon: 1, expl: "Bilal aime les deux mêmes vidéos que toi : 2 contenus en commun." },
-          { q: "Que te recommande la règle 1 ?", choix: ["Les deux vidéos de cuisine.", "« Finale de basket » et « Volcans en éruption ».", "Rien du tout."], bon: 1, expl: "Ce sont les vidéos aimées par Bilal que tu n'as pas encore aimées." },
+          { q: "Que te recommande la règle 1 ?", choix: ["Les deux vidéos de cuisine.", "Rien du tout.", "« Finale de basket » et « Volcans en éruption »."], bon: 2, expl: "Ce sont les vidéos aimées par Bilal que tu n'as pas encore aimées." },
           { q: "Aime aussi les deux vidéos de cuisine. Qui devient le plus proche de toi ?", choix: ["Bilal", "Chloé", "Emma"], bon: 1, expl: "Chloé aime les deux vidéos de cuisine et « Le système solaire » : 3 contenus en commun." },
           { q: "Retire tous tes cœurs, puis n'aime que « Finale de basket ». Que propose la règle 2 ?", choix: ["Uniquement des vidéos de sport.", "Des vidéos de tous les genres.", "Des vidéos de cuisine."], bon: 0, expl: "La règle 2 ne propose que des contenus du même genre : sans autre donnée, on ne te montre plus que du sport." },
         ] },
       { t: "lecon", titre: "Bulles de filtre",
-        texte: `<p>Les deux règles proposent des contenus proches de ce qu'on a déjà aimé. Répétées des centaines de fois par jour, elles peuvent enfermer chacun dans une <strong>bulle de filtre</strong> : on voit surtout des contenus qui confirment ses goûts et ses opinions, et de moins en moins de contenus différents.</p>
+        texte: `<p>Les deux règles proposent des contenus proches de ce qu'on a déjà aimé. Répétées des centaines de fois par jour, elles peuvent enfermer chacun dans une <strong>bulle de filtre</strong> : on voit surtout des contenus qui confirment ses goûts et ses opinions, et de moins en moins de contenus différents. Les études trouvent souvent un effet plus faible qu'on ne le croit : les choix de chacun comptent aussi beaucoup.</p>
 <p>Pour l'éviter, certaines plateformes ajoutent volontairement de la <strong>diversité</strong> (contenus au hasard, d'autres genres, contenus récents). L'utilisateur peut aussi agir : chercher lui-même des contenus, s'abonner à des sources variées, indiquer « pas intéressé », effacer son historique, ou choisir un fil chronologique quand il existe.</p>` },
       { t: "code", titre: "Compter les goûts en commun", d: 1,
         caches: ["en_commun(['a', 'b', 'c'], ['c', 'b', 'a'])", "en_commun(['a'], [])"],
@@ -574,6 +625,42 @@ bilal = ["skate", "système solaire", "volcans", "basket"]
 print(recommander(moi, bilal))`,
         tests: [{ appels: [["recommander(['skate', 'système solaire'], ['skate', 'système solaire', 'volcans', 'basket'])", "['volcans', 'basket']"], ["recommander(['crêpes'], ['crêpes'])", "[]"], ["recommander([], ['échecs', 'skate'])", "['échecs', 'skate']"]] }],
         indices: ["Parcours la liste de l'autre utilisateur : for x in ses_gouts:", "Si x not in mes_gouts, ajoute-le : propositions.append(x)"] },
+      { t: "quiz", numero: 9, titre: "Changer la règle, changer le fil", intro: "Une plateforme peut proposer trois vidéos à Lina, parmi six (données inventées). Le tableau donne le temps que les utilisateurs passent en moyenne sur chacune.",
+        doc: `<table class="donnees"><thead><tr><th>Vidéo</th><th>Genre</th><th>Temps moyen (s)</th></tr></thead><tbody><tr><td>Skate de nuit</td><td>sport</td><td>52</td></tr><tr><td>Finale de foot</td><td>sport</td><td>48</td></tr><tr><td>Course de motos</td><td>sport</td><td>45</td></tr><tr><td>Volcans</td><td>sciences</td><td>40</td></tr><tr><td>Crêpes</td><td>cuisine</td><td>33</td></tr><tr><td>Échecs</td><td>jeux</td><td>28</td></tr></tbody></table>`,
+        questions: [
+          { q: "Règle A : proposer les trois vidéos au plus grand temps moyen. Que voit Lina ?", choix: ["Trois vidéos de sport.", "Une vidéo de sport, une de sciences, une de cuisine.", "Les trois dernières du tableau."], bon: 0, expl: "52, 48 et 45 secondes : les trois premières, toutes du même genre." },
+          { q: "Règle B : même chose, mais une seule vidéo par genre. Que voit Lina ?", choix: ["Skate de nuit, Finale de foot, Volcans.", "Skate de nuit, Volcans, Crêpes.", "Volcans, Crêpes, Échecs."], bon: 1, expl: "On prend la première de chaque genre, en descendant le tableau, jusqu'à trois vidéos." },
+          { q: "Combien de secondes de visionnage la plateforme peut-elle perdre en passant de la règle A à la règle B ?", choix: ["0", "20", "125"], bon: 1, expl: "Règle A : 52 + 48 + 45 = 145 s. Règle B : 52 + 40 + 33 = 125 s." },
+          { q: "Une plateforme financée par la publicité préfère souvent la règle A. Pourquoi ?", choix: ["Plus on regarde longtemps, plus elle affiche d'annonces.", "La règle B est interdite par la loi.", "La règle A montre des contenus plus variés."], bon: 0, expl: "La règle dépend du but fixé par l'entreprise : c'est le sujet du chapitre suivant." }
+        ] },
+      { t: "code", numero: 10, titre: "Une vidéo par genre", d: 2, caches: ["fil([('a', 'x'), ('b', 'y'), ('c', 'x'), ('d', 'z'), ('e', 'w')])", "fil([('a', 'x')])"],
+        enonce: `<p>La fonction <code>fil(videos)</code> reçoit une liste de vidéos, rangées de la plus regardée à la moins regardée. Chaque vidéo est un couple (titre, genre). La fonction renvoie les titres des trois premières : c'est la règle A.</p><p>Modifie la condition pour appliquer la règle B : une vidéo est ajoutée seulement si son genre n'est pas déjà dans la liste <code>genres</code>, et toujours dans la limite de trois vidéos.</p>`,
+        depart: `def fil(videos):
+    choix = []
+    genres = []
+    for titre, genre in videos:
+        if len(choix) < 3:
+            choix.append(titre)
+            genres.append(genre)
+    return choix
+
+videos = [("Skate de nuit", "sport"), ("Finale de foot", "sport"), ("Course de motos", "sport"),
+          ("Volcans", "sciences"), ("Crêpes", "cuisine"), ("Échecs", "jeux")]
+print(fil(videos))`,
+        solution: `def fil(videos):
+    choix = []
+    genres = []
+    for titre, genre in videos:
+        if len(choix) < 3 and genre not in genres:
+            choix.append(titre)
+            genres.append(genre)
+    return choix
+
+videos = [("Skate de nuit", "sport"), ("Finale de foot", "sport"), ("Course de motos", "sport"),
+          ("Volcans", "sciences"), ("Crêpes", "cuisine"), ("Échecs", "jeux")]
+print(fil(videos))`,
+        tests: [{ appels: [["fil([('Skate de nuit', 'sport'), ('Finale de foot', 'sport'), ('Course de motos', 'sport'), ('Volcans', 'sciences'), ('Crêpes', 'cuisine'), ('Échecs', 'jeux')])", "['Skate de nuit', 'Volcans', 'Crêpes']"], ["fil([('A', 'sport'), ('B', 'sport')])", "['A']"]] }],
+        indices: ["Il faut deux conditions à la fois : elles se relient avec « and ».", "« genre not in genres » vaut True si le genre n'a pas encore été choisi.", "La ligne devient : if len(choix) < 3 and genre not in genres:"] },
       { t: "tri", titre: "Quelle règle ?", q: "Chaque recommandation relève-t-elle plutôt de la règle 1 ou de la règle 2 ?", categories: ["Règle 1 : goûts proches", "Règle 2 : contenus similaires"],
         items: [
           { txt: "« Les personnes qui ont acheté ce livre ont aussi acheté… »", cat: 0, expl: "On s'appuie sur les choix d'autres utilisateurs." },
@@ -584,16 +671,16 @@ print(recommander(moi, bilal))`,
         ] },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
-          { q: "La règle « utilisateurs aux goûts proches » propose…", choix: ["des contenus du même genre que ceux qu'on aime.", "des contenus aimés par des utilisateurs qui ont aimé les mêmes contenus que soi.", "des contenus au hasard.", "les contenus les plus récents."], bon: 1, expl: "Règle 1." },
-          { q: "Une bulle de filtre, c'est…", choix: ["un bloqueur de publicités.", "le fait de ne plus voir que des contenus proches de ses goûts et de ses opinions.", "une option de confidentialité.", "un virus."], bon: 1, expl: "Effet de la répétition des recommandations." },
-          { q: "Pour sortir d'une bulle de filtre, on peut…", choix: ["aimer encore plus les mêmes contenus.", "chercher soi-même des contenus variés et s'abonner à des sources différentes.", "regarder plus de vidéos recommandées.", "changer de téléphone."], bon: 1, expl: "On fournit d'autres données à l'algorithme, ou on s'en passe." },
+          { q: "La règle « utilisateurs aux goûts proches » propose…", choix: ["des contenus du même genre que ceux qu'on aime.", "des contenus au hasard.", "des contenus aimés par des utilisateurs qui ont aimé les mêmes contenus que soi.", "les contenus les plus récents."], bon: 2, expl: "Règle 1." },
+          { q: "Une bulle de filtre, c'est…", choix: ["un bloqueur de publicités.", "une option de confidentialité.", "un virus.", "le fait de voir surtout des contenus proches de ses goûts et de ses opinions."], bon: 3, expl: "Un effet possible de la répétition des recommandations." },
+          { q: "Pour sortir d'une bulle de filtre, on peut…", choix: ["chercher soi-même des contenus variés et s'abonner à des sources différentes.", "aimer encore plus les mêmes contenus.", "regarder plus de vidéos recommandées.", "changer de téléphone."], bon: 0, expl: "On fournit d'autres données à l'algorithme, ou on s'en passe." },
           { q: "Les données utilisées pour recommander sont…", choix: ["uniquement ce qu'on déclare dans son profil.", "nos traces : contenus vus, aimés, partagés, durée de visionnage, et celles des autres utilisateurs.", "uniquement notre âge.", "aucune."], bon: 1, expl: "Surtout des traces enregistrées." },
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
         texte: `<p><strong>Recommandation.</strong> Contenu proposé par une plateforme, choisi par un algorithme à partir de données : nos traces et celles des autres utilisateurs.</p>
 <p><strong>Règle 1 : utilisateurs aux goûts proches.</strong> On propose ce qu'ont aimé ceux qui ont le plus de contenus aimés en commun avec nous.</p>
-<p><strong>Règle 2 : contenus similaires.</strong> On propose des contenus qui ressemblent à ceux qu'on a aimés (genre, créateur, mots-clés).</p>
-<p><strong>Bulle de filtre.</strong> À force, on ne voit plus que ce qui ressemble à ce qu'on aime déjà. On en sort en cherchant soi-même, en variant ses sources, en réglant son fil.</p>
+<p><strong>Règle 2 : contenus similaires.</strong> On propose des contenus qui ressemblent à ceux qu'on a aimés ou consultés (genre, créateur, mots-clés).</p>
+<p><strong>Bulle de filtre.</strong> À force, on risque de voir surtout ce qui ressemble à ce qu'on aime déjà. On en sort en cherchant soi-même, en variant ses sources, en réglant son fil.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>appliquer chacune des deux règles sur un petit exemple</li><li>compter les goûts en commun avec un programme</li><li>expliquer ce qu'est une bulle de filtre et comment en sortir</li></ul>` },
     ]
   },
@@ -601,7 +688,7 @@ print(recommander(moi, bilal))`,
     id: "c2.3", num: "2.3", titre: "Qui fixe le but ?", resume: "Modèles économiques des plateformes, économie de l'attention, audit de son fil",
     etapes: [
       { t: "qcm", titre: "Gratuit ?", q: "Une application de vidéos est gratuite, sans abonnement et sans achat. Comment son entreprise gagne-t-elle l'essentiel de son argent ?",
-        choix: ["Grâce à des dons.", "En vendant des espaces de publicité, ciblée grâce aux données des utilisateurs.", "Elle ne gagne pas d'argent.", "Grâce aux impôts."], bon: 1,
+        choix: ["Grâce à des dons.", "Elle ne gagne pas d'argent.", "Grâce aux impôts.", "En vendant des espaces de publicité, ciblée grâce aux données des utilisateurs."], bon: 3,
         expl: "Les utilisateurs ne paient pas : ce sont les annonceurs qui paient pour montrer leurs publicités. Plus les utilisateurs passent de temps sur l'application, plus elle peut en afficher." },
       { t: "lecon", titre: "Les modèles économiques",
         texte: `<p>Le <strong>modèle économique</strong> d'une plateforme, c'est la façon dont elle gagne de l'argent :</p>
@@ -609,8 +696,9 @@ print(recommander(moi, bilal))`,
 <tr><th>Publicité</th><td>les annonceurs, pour montrer leurs publicités aux utilisateurs, souvent ciblées grâce à leurs données</td></tr>
 <tr><th>Abonnement</th><td>les utilisateurs, chaque mois, pour accéder au service</td></tr>
 <tr><th>Gratuit avec options payantes</th><td>une partie des utilisateurs, pour des fonctions en plus ou des achats dans l'application</td></tr>
-<tr><th>Commission</th><td>les vendeurs, qui reversent un pourcentage de chaque vente réalisée sur la plateforme</td></tr></tbody></table>
-<aside class="retenir">Le modèle économique décide du <strong>but</strong> donné aux algorithmes de recommandation. Une plateforme payée par la publicité gagne davantage quand on y passe plus de temps : ses recommandations sont réglées pour maximiser le temps passé et les réactions (l'<strong>engagement</strong>). L'algorithme ne « veut » rien : ce but est choisi par l'entreprise.</aside>` },
+<tr><th>Commission</th><td>les vendeurs, qui reversent un pourcentage de chaque vente réalisée sur la plateforme</td></tr>
+<tr><th>Exploitation des données</th><td>d'autres entreprises, qui achètent des données ou des études tirées des usages</td></tr></tbody></table>
+<aside class="retenir">Le modèle économique décide du <strong>but</strong> donné aux algorithmes de recommandation. Une plateforme payée par la publicité gagne davantage quand on y passe plus de temps : ses recommandations sont souvent réglées pour maximiser le temps passé et les réactions (l'<strong>engagement</strong>). L'algorithme ne « veut » rien : ce but est choisi par l'entreprise.</aside>` },
       { t: "tri", titre: "Quel modèle économique ?", q: "Classe ces situations (services inventés).", categories: ["Publicité", "Abonnement", "Gratuit avec options payantes", "Commission"],
         items: [
           { txt: "Une plateforme de musique coûte 11 € par mois, sans publicité.", cat: 1, expl: "L'utilisateur paie chaque mois." },
@@ -621,8 +709,9 @@ print(recommander(moi, bilal))`,
         ] },
       { t: "lecon", titre: "L'économie de l'attention",
         texte: `<p>Notre <strong>attention</strong> est limitée : une journée n'a que 24 heures. Quand le revenu dépend du temps passé, les plateformes sont en concurrence pour la capter : on parle d'<strong>économie de l'attention</strong>.</p>
-<p>Certains procédés de conception servent ce but :</p>
+<p>La <strong>conception persuasive</strong> regroupe les choix qui poussent à rester ou à revenir :</p>
 <ul><li>le <strong>défilement infini</strong> : le fil n'a pas de fin, donc pas de moment naturel pour s'arrêter ;</li><li>la <strong>lecture automatique</strong> de la vidéo suivante ;</li><li>les <strong>notifications</strong>, qui font revenir dans l'application ;</li><li>les <strong>récompenses imprévisibles</strong> : on ne sait jamais combien de mentions « j'aime » on va recevoir, ce qui pousse à vérifier souvent ;</li><li>les <strong>séries</strong> à entretenir chaque jour.</li></ul>
+<p>Une <strong>interface trompeuse</strong> va plus loin : elle pousse à un choix qu'on n'aurait pas fait. Exemples : un bouton « Refuser » presque invisible, une désinscription cachée au bout de six écrans. Le règlement européen DSA l'interdit aux plateformes en ligne.</p>
 <p>Effets possibles : temps d'écran plus long que voulu, sommeil raccourci, et mise en avant des contenus qui font le plus réagir, parfois les plus choquants.</p>` },
       { t: "tri", titre: "Capter ou reprendre la main ?", q: "Chaque fonction sert-elle à capter l'attention, ou à aider l'utilisateur à reprendre la main ?", categories: ["Capter l'attention", "Reprendre la main"],
         items: [
@@ -633,13 +722,23 @@ print(recommander(moi, bilal))`,
           { txt: "Un fil qui ne se termine jamais.", cat: 0, expl: "Défilement infini." },
           { txt: "Choisir un fil chronologique, limité aux comptes suivis.", cat: 1, expl: "L'utilisateur reprend le choix de ce qu'il voit." },
         ] },
+      { t: "tri", numero: 9, titre: "Persuasive ou trompeuse ?", q: "Chaque procédé relève-t-il de la conception persuasive (pousser à rester ou à revenir) ou d'une interface trompeuse (pousser à un choix qu'on n'aurait pas fait) ?",
+        categories: ["Conception persuasive", "Interface trompeuse"],
+        items: [
+          { txt: "La vidéo suivante démarre toute seule.", cat: 0, expl: "Il faut agir pour s'arrêter, pas pour continuer." },
+          { txt: "« Tout accepter » est un grand bouton coloré ; « Refuser » est écrit en gris clair, tout en bas.", cat: 1, expl: "La présentation pousse à accepter sans avoir vraiment choisi." },
+          { txt: "Une flamme compte tes jours de connexion à la suite.", cat: 0, expl: "On revient chaque jour pour ne pas perdre sa série." },
+          { txt: "S'inscrire prend un clic ; se désinscrire demande de traverser six écrans.", cat: 1, expl: "On renonce à se désinscrire, alors qu'on l'avait décidé." },
+          { txt: "Une case « J'accepte de recevoir des offres » est déjà cochée.", cat: 1, expl: "On accepte sans s'en rendre compte. Le RGPD demande au contraire un geste clair." },
+          { txt: "Le fil de contenus n'a pas de fin.", cat: 0, expl: "Il n'y a pas de moment naturel pour s'arrêter." }
+        ] },
       { t: "quiz", titre: "Deux buts, deux fils",
         intro: "Une plateforme hésite entre deux buts pour son algorithme de recommandation. Elle mesure, pour quatre vidéos (inventées), le temps moyen de visionnage et la note de satisfaction donnée par les utilisateurs après coup.",
         doc: `<table class="donnees"><thead><tr><th>Vidéo</th><th>Temps moyen (s)</th><th>Satisfaction (sur 5)</th></tr></thead><tbody><tr><td>Dispute filmée dans la rue</td><td>48</td><td>1,8</td></tr><tr><td>Tutoriel de guitare</td><td>35</td><td>4,6</td></tr><tr><td>Rumeur sur une célébrité</td><td>41</td><td>2,1</td></tr><tr><td>Reportage sur les volcans</td><td>30</td><td>4,4</td></tr></tbody></table>`,
         questions: [
           { q: "Si le but est de maximiser le temps de visionnage, quelle vidéo est recommandée en premier ?", choix: ["Le tutoriel de guitare", "La dispute filmée", "Le reportage sur les volcans"], bon: 1, expl: "48 s, le plus grand temps moyen." },
           { q: "Si le but est de maximiser la satisfaction, laquelle passe en premier ?", choix: ["Le tutoriel de guitare", "La rumeur", "La dispute filmée"], bon: 0, expl: "4,6 sur 5." },
-          { q: "Que montre cette comparaison ?", choix: ["Que l'algorithme choisit seul son but.", "Que le but fixé par l'entreprise change les contenus mis en avant.", "Que les deux buts donnent le même fil."], bon: 1, expl: "Même algorithme, mêmes données, but différent : fil différent." },
+          { q: "Que montre cette comparaison ?", choix: ["Que l'algorithme choisit seul son but.", "Que les deux buts donnent le même fil.", "Que le but fixé par l'entreprise change les contenus mis en avant."], bon: 2, expl: "Même algorithme, mêmes données, but différent : fil différent." },
         ] },
       { t: "lecon", titre: "Ta production : l'audit de ton fil",
         texte: `<p>Choisis une application que tu utilises (vidéos, musique, réseau social) et observe les <strong>20 premiers contenus</strong> de ton fil de recommandations.</p>
@@ -647,15 +746,15 @@ print(recommander(moi, bilal))`,
 <p>Tu n'as pas besoin de montrer tes contenus : seuls les comptages et tes explications sont demandés.</p>` },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
-          { q: "Une plateforme financée par la publicité a intérêt à…", choix: ["ce qu'on y passe le moins de temps possible.", "ce qu'on y passe beaucoup de temps.", "supprimer les recommandations.", "ne collecter aucune donnée."], bon: 1, expl: "Plus de temps, plus de publicités affichées." },
+          { q: "Une plateforme financée par la publicité a intérêt à…", choix: ["ce qu'on y passe beaucoup de temps.", "ce qu'on y passe le moins de temps possible.", "supprimer les recommandations.", "ne collecter aucune donnée."], bon: 0, expl: "Plus de temps, plus de publicités affichées." },
           { q: "Le but d'un algorithme de recommandation est fixé…", choix: ["par l'algorithme.", "par l'entreprise qui l'utilise.", "par les utilisateurs.", "au hasard."], bon: 1, expl: "Il dépend de son modèle économique." },
           { q: "Lequel n'est pas un procédé de captation de l'attention ?", choix: ["Le défilement infini.", "La lecture automatique.", "Un minuteur de temps d'écran.", "Les notifications."], bon: 2, expl: "Le minuteur aide à reprendre la main." },
-          { q: "Dans le modèle de la commission, qui paie la plateforme ?", choix: ["Les annonceurs.", "Les vendeurs, sur chaque vente.", "Personne.", "L'État."], bon: 1, expl: "Un pourcentage des ventes." },
+          { q: "Dans le modèle de la commission, qui paie la plateforme ?", choix: ["Les annonceurs.", "Personne.", "L'État.", "Les vendeurs, sur chaque vente."], bon: 3, expl: "Un pourcentage des ventes." },
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
-        texte: `<p><strong>Modèles économiques.</strong> Publicité (les annonceurs paient, publicité souvent ciblée), abonnement, gratuit avec options payantes, commission sur les ventes.</p>
+        texte: `<p><strong>Modèles économiques.</strong> Publicité (les annonceurs paient, publicité souvent ciblée), abonnement, gratuit avec options payantes, commission sur les ventes, exploitation des données.</p>
 <p><strong>But des algorithmes.</strong> Fixé par l'entreprise selon son modèle économique : souvent maximiser le temps passé et les réactions (engagement).</p>
-<p><strong>Économie de l'attention.</strong> Les plateformes se disputent notre temps : défilement infini, lecture automatique, notifications, récompenses imprévisibles, séries. Des réglages permettent de reprendre la main.</p>
+<p><strong>Économie de l'attention.</strong> Les plateformes se disputent notre temps. <strong>Conception persuasive</strong> : défilement infini, lecture automatique, notifications, récompenses imprévisibles, séries. <strong>Interface trompeuse</strong> : elle pousse à un choix non voulu. Des réglages permettent de reprendre la main.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>identifier le modèle économique d'une plateforme</li><li>expliquer le lien entre modèle économique et recommandations</li><li>repérer les procédés de captation et les réglages qui aident</li><li>mener l'audit de mon fil de recommandations</li></ul>` },
     ]
   },
@@ -663,9 +762,9 @@ print(recommander(moi, bilal))`,
     id: "c2.4", num: "2.4", titre: "Modérer et chercher", resume: "Modération des contenus, moteurs de recherche, résultats sponsorisés",
     etapes: [
       { t: "lecon", titre: "La modération",
-        texte: `<p>Chaque minute, des centaines d'heures de vidéos sont publiées. La <strong>modération</strong> consiste à retirer ou à rendre moins visibles les contenus qui ne respectent pas :</p>
+        texte: `<p>Sur YouTube, des centaines d'heures de vidéos sont publiées chaque minute. La <strong>modération</strong> consiste à retirer ou à rendre moins visibles les contenus qui ne respectent pas :</p>
 <ul><li>la <strong>loi</strong> : contenus <strong>illicites</strong> (harcèlement, menaces, incitation à la haine, escroqueries…) ;</li><li>les <strong>règles de la plateforme</strong>, fixées dans ses conditions d'utilisation, qui peuvent interdire davantage (violence, nudité…).</li></ul>
-<p>Elle combine des <strong>outils automatiques</strong> (filtres, systèmes d'IA qui classent les contenus), des <strong>modérateurs humains</strong>, et les <strong>signalements</strong> des utilisateurs. Elle commet des erreurs dans les deux sens : des contenus acceptables retirés à tort, des contenus illicites laissés en ligne.</p>
+<p>Elle combine des <strong>outils automatiques</strong> (filtres, systèmes d'IA qui classent les contenus), des <strong>modérateurs humains</strong>, et les <strong>signalements</strong> des utilisateurs. Cette notion n'est pas exigible en évaluation. La modération commet des erreurs dans les deux sens : des contenus acceptables retirés à tort, des contenus illicites laissés en ligne.</p>
 <aside class="savoir">Dans l'Union européenne, le <strong>règlement sur les services numériques</strong> (DSA), appliqué depuis 2024, oblige les plateformes à traiter les signalements de contenus illicites, à expliquer leurs décisions et le fonctionnement de leurs recommandations. Les très grandes plateformes doivent proposer un fil qui ne repose pas sur le profilage, et la publicité ciblée à partir du profil est interdite envers les mineurs. En France, la plateforme publique <strong>Pharos</strong> reçoit les signalements de contenus illicites.</aside>` },
       { t: "tri", titre: "Qui modère le mieux ?", q: "Pour chaque situation, qu'est-ce qui convient le mieux ?", categories: ["Un outil automatique", "Une personne"],
         items: [
@@ -687,12 +786,12 @@ print(recommander(moi, bilal))`,
 <aside class="retenir">En tête des résultats apparaissent souvent des <strong>résultats sponsorisés</strong> : des annonceurs paient pour s'afficher quand on tape certains mots. Ils sont signalés par une mention comme « Sponsorisé » ou « Annonce ». Le premier résultat n'est donc pas forcément le plus pertinent.</aside>` },
       { t: "quiz", titre: "Lire une page de résultats",
         intro: "Voici la page de résultats d'un moteur de recherche (fictif) pour la requête « chaussures de course débutant ».",
-        doc: `<ol class="resultats"><li><small>Sponsorisé</small><strong>Coursa : -30 % sur toute la collection</strong><span>coursa-boutique.example</span></li><li><small>Sponsorisé</small><strong>Foulée+ : livraison gratuite dès 50 €</strong><span>fouleeplus.example</span></li><li><strong>Bien choisir ses premières chaussures de course : le guide</strong><span>federation-athletisme.example</span></li><li><strong>Débuter la course à pied : 7 erreurs à éviter</strong><span>magazine-sante.example</span></li><li><strong>Chaussures de course : notre comparatif de 12 modèles</strong><span>association-consommateurs.example</span></li></ol>`,
+        doc: `<ol class="resultats"><li><small>Sponsorisé</small><strong>Coursa : −30 % sur toute la collection</strong><span>coursa-boutique.example</span></li><li><small>Sponsorisé</small><strong>Foulée+ : livraison gratuite dès 50 €</strong><span>fouleeplus.example</span></li><li><strong>Bien choisir ses premières chaussures de course : le guide</strong><span>federation-athletisme.example</span></li><li><strong>Débuter la course à pied : 7 erreurs à éviter</strong><span>magazine-sante.example</span></li><li><strong>Chaussures de course : notre comparatif de 12 modèles</strong><span>association-consommateurs.example</span></li></ol>`,
         questions: [
           { q: "Combien de résultats sont des annonces payées ?", choix: ["0", "2", "5"], bon: 1, expl: "Les deux premiers portent la mention « Sponsorisé »." },
-          { q: "Pourquoi « Coursa » apparaît-il en premier ?", choix: ["C'est la page la plus pertinente.", "La marque a payé pour apparaître sur ces mots.", "C'est la page la plus récente."], bon: 1, expl: "Un résultat sponsorisé n'est pas classé selon sa pertinence." },
+          { q: "Pourquoi « Coursa » apparaît-il en premier ?", choix: ["C'est la page la plus pertinente.", "C'est la page la plus récente.", "La marque a payé pour apparaître sur ces mots."], bon: 2, expl: "Sans paiement, un résultat sponsorisé n'apparaîtrait pas à cette place, même si sa pertinence compte aussi." },
           { q: "Quel est le premier résultat non payé ?", choix: ["Foulée+", "Le guide de la fédération d'athlétisme", "Le comparatif"], bon: 1, expl: "Le troisième résultat, classé par le moteur." },
-          { q: "Pourquoi deux élèves qui tapent la même requête peuvent-ils obtenir des résultats différents ?", choix: ["Parce que le moteur tire les résultats au hasard.", "Parce que le classement peut dépendre de la localisation, de la langue et de l'historique.", "C'est impossible."], bon: 1, expl: "Le classement peut être personnalisé." },
+          { q: "Pourquoi deux élèves qui tapent la même requête peuvent-ils obtenir des résultats différents ?", choix: ["Parce que le classement peut dépendre de la localisation, de la langue et de l'historique.", "Parce que le moteur tire les résultats au hasard.", "C'est impossible."], bon: 0, expl: "Le classement peut être personnalisé." },
         ] },
       { t: "code", titre: "Un score de pertinence", d: 2,
         caches: ["score('a b c', ['a', 'c'])", "score('', ['a'])"],
@@ -719,17 +818,17 @@ print(score(page, ["chaussures", "course", "débutant"]))`,
         indices: ["Parcours les mots de la requête : for m in requete:", "Si m in mots, ajoute 1 à n. Remarque : « débuter » et « débutant » sont des mots différents pour ce programme."] },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
-          { q: "Un contenu illicite est un contenu…", choix: ["qui déplaît à la plateforme.", "interdit par la loi.", "sponsorisé.", "ancien."], bon: 1, expl: "Les règles de la plateforme peuvent interdire davantage." },
-          { q: "Le règlement européen sur les services numériques (DSA) oblige notamment les plateformes à…", choix: ["supprimer toute publicité.", "traiter les signalements de contenus illicites et expliquer leurs décisions.", "fermer la nuit.", "vérifier chaque publication avant sa mise en ligne."], bon: 1, expl: "Et à expliquer le fonctionnement de leurs recommandations." },
+          { q: "Un contenu illicite est un contenu…", choix: ["qui déplaît à la plateforme.", "sponsorisé.", "ancien.", "interdit par la loi."], bon: 3, expl: "Les règles de la plateforme peuvent interdire davantage." },
+          { q: "Le règlement européen sur les services numériques (DSA) oblige notamment les plateformes à…", choix: ["supprimer toute publicité.", "fermer la nuit.", "traiter les signalements de contenus illicites et expliquer leurs décisions.", "vérifier chaque publication avant sa mise en ligne."], bon: 2, expl: "Et à expliquer le fonctionnement de leurs recommandations." },
           { q: "L'index d'un moteur de recherche associe…", choix: ["à chaque mot, les pages qui le contiennent.", "à chaque utilisateur, son mot de passe.", "à chaque page, son prix.", "à chaque annonceur, ses clients."], bon: 0, expl: "Comme l'index d'un livre." },
-          { q: "Un résultat sponsorisé est…", choix: ["le plus pertinent.", "une annonce payée par un annonceur.", "choisi par le hasard.", "une page officielle."], bon: 1, expl: "Signalé par « Sponsorisé » ou « Annonce »." },
+          { q: "Un résultat sponsorisé est…", choix: ["le plus pertinent.", "choisi par le hasard.", "une page officielle.", "une annonce payée par un annonceur."], bon: 3, expl: "Signalé par « Sponsorisé » ou « Annonce »." },
           { q: "La popularité d'une page, pour un moteur, se mesure notamment…", choix: ["au nombre de liens qui pointent vers elle.", "à sa taille en octets.", "à sa couleur.", "au nombre de ses images."], bon: 0, expl: "Un lien est vu comme une recommandation de la page." },
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
         texte: `<p><strong>Modération.</strong> Retirer ou rendre moins visibles les contenus <strong>illicites</strong> et ceux contraires aux règles de la plateforme. Outils automatiques, modérateurs humains et signalements ; erreurs possibles dans les deux sens. Encadrée par le <strong>règlement sur les services numériques</strong> (DSA) ; signalements à <strong>Pharos</strong>.</p>
 <p><strong>Moteur de recherche.</strong> Explorer le Web (robots), <strong>indexer</strong> (pour chaque mot, les pages qui le contiennent), <strong>classer</strong> (pertinence, popularité, fraîcheur, localisation…).</p>
 <p><strong>Résultats sponsorisés.</strong> Des annonces payées, signalées comme telles, souvent en tête.</p>
-<p><strong>Je sais…</strong></p><ul class="je-sais"><li>dire ce qui relève de la loi et des règles d'une plateforme</li><li>expliquer les erreurs de la modération</li><li>décrire les trois étapes d'un moteur de recherche</li><li>repérer les résultats sponsorisés</li></ul>` },
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer les erreurs de la modération (pour ma culture, non exigible)</li><li>décrire les trois étapes d'un moteur de recherche</li><li>repérer les résultats sponsorisés</li></ul>` },
     ]
   },
   ]
@@ -743,11 +842,11 @@ print(score(page, ["chaussures", "course", "débutant"]))`,
       { t: "tri", titre: "Toi, en filtre de messagerie", q: "Avant toute machine, fais le travail toi-même : classe ces six messages.",
         categories: ["Indésirable", "Légitime"],
         items: [
-          { txt: "« GAGNEZ UN TÉLÉPHONE GRATUIT !!! Cliquez ici, ici et ici. » (3 liens, 5 mots en majuscules)", cat: 0, expl: "Promesse trop belle, liens multiples, majuscules : tous les indices concordent." },
+          { txt: "« GAGNEZ UN TÉLÉPHONE GRATUIT !!! Cliquez ICI, ici et ici. » (3 liens, 5 mots en majuscules)", cat: 0, expl: "Promesse trop belle, liens multiples, majuscules : tous les indices concordent." },
           { txt: "« Rappel : conseil de classe jeudi à 17 h. » (aucun lien)", cat: 1, expl: "Un message d'information ordinaire." },
-          { txt: "« Votre colis est bloqué : réglez 1,99 € ici. » (1 lien, 2 mots en majuscules)", cat: 0, expl: "Une tentative d'arnaque, avec peu de liens et peu de majuscules : une règle fondée seulement sur ces deux nombres la laisserait passer." },
-          { txt: "« Lettre du CDI : 8 nouveaux livres, avec un lien vers chacun. » (8 liens, aucune majuscule)", cat: 1, expl: "Beaucoup de liens, mais un message légitime : compter les liens ne suffit pas." },
-          { txt: "« URGENT : votre compte sera FERMÉ ce soir. » (2 liens, 4 mots en majuscules)", cat: 0, expl: "L'urgence et les majuscules servent à faire agir sans réfléchir." },
+          { txt: "« Votre COLIS est BLOQUÉ : réglez 1,99 € ici. » (1 lien, 2 mots en majuscules)", cat: 0, expl: "Une tentative d'arnaque, avec peu de liens et peu de majuscules : une règle fondée seulement sur ces deux nombres risque de la laisser passer." },
+          { txt: "« Au centre de documentation : 8 nouveaux livres, avec un lien vers chacun. » (8 liens, aucun mot en majuscules)", cat: 1, expl: "C'est la lettre du CDI. Beaucoup de liens, mais un message légitime : compter les liens ne suffit pas." },
+          { txt: "« URGENT : votre COMPTE sera FERMÉ ce SOIR. » (2 liens, 4 mots en majuscules)", cat: 0, expl: "L'urgence et les majuscules servent à faire agir sans réfléchir." },
           { txt: "« Les photos de la sortie sont dans l'album. » (1 lien)", cat: 1, expl: "Un lien, attendu, envoyé par quelqu'un que l'on connaît." },
         ],
         expl: "Tu t'es servi d'indices. Une machine ne lit pas le sens des messages : elle ne dispose que de nombres. Dans toute cette question, chaque message sera décrit par deux nombres, le nombre de liens et le nombre de mots en majuscules." },
@@ -778,12 +877,12 @@ ${TABLE_COURRIELS}` },
         questions: [
           { q: "Combien de messages indésirables compte ce jeu de données ?", choix: ["6", "8", "10"], bon: 1, expl: "Les messages 1 à 8, soit autant que de messages légitimes." },
           { q: "Le message 16 contient 5 liens. Pourquoi une règle « au moins 4 liens, donc indésirable » se tromperait-elle sur lui ?", choix: ["Parce qu'il est étiqueté légitime.", "Parce qu'il a trop de majuscules.", "Elle ne se tromperait pas."], bon: 0, expl: "Comme la lettre du CDI : beaucoup de liens, mais un message légitime." },
-          { q: "Le message 7 n'a que 2 liens. Quelle caractéristique le distingue des messages légitimes ?", choix: ["Son nombre de liens.", "Son nombre de mots en majuscules : 8.", "Aucun."], bon: 1, expl: "Aucun message légitime n'a plus de 4 mots en majuscules." },
+          { q: "Le message 7 n'a que 2 liens. Quelle caractéristique le distingue des messages légitimes ?", choix: ["Son nombre de liens.", "Son nombre de mots en majuscules : 8.", "Aucune."], bon: 1, expl: "Aucun message légitime n'a plus de 4 mots en majuscules." },
           { q: "Qui a fixé l'étiquette de chaque message ?", choix: ["Le filtre lui-même.", "Des personnes qui ont lu les messages.", "Le hasard."], bon: 1, expl: "Le filtre reproduit au mieux les choix de ceux qui ont étiqueté, erreurs comprises : ses paramètres seront réglés sur leurs étiquettes, justes ou fausses." },
         ] },
       { t: "lecon", titre: "Ce que produit un modèle",
         texte: `<p>Un <strong>système d'IA prédictive</strong> produit, pour une donnée nouvelle, une sortie de l'un de ces trois genres :</p>
-<ul><li><strong>une catégorie</strong> : indésirable ou légitime, chien ou chat, mélanome ou grain de beauté ;</li><li><strong>une valeur</strong> : l'âge estimé d'une personne sur une photo, le prix d'un appartement, la durée d'un trajet ;</li><li><strong>une action</strong>, quand la sortie commande un <strong>actionneur</strong> : le freinage d'urgence d'une voiture, l'ouverture d'une porte.</li></ul>
+<ul><li><strong>une catégorie</strong> : indésirable ou légitime, chien ou chat, mélanome ou grain de beauté ;</li><li><strong>une valeur</strong> : l'âge estimé d'une personne sur une photo, le prix d'un appartement, la durée d'un trajet ;</li><li><strong>une action</strong>, quand la sortie commande un <strong>actionneur</strong> : le freinage d'urgence d'une voiture, l'ouverture d'une porte. Des <strong>capteurs</strong> (caméra, radar) fournissent alors les entrées.</li></ul>
 <p>Un <strong>système d'IA générative</strong>, lui, produit un contenu nouveau, comme un texte ou une image : c'est l'objet de la question 4.</p>` },
       { t: "tri", titre: "Catégorie, valeur ou action ?", q: "Quel genre de sortie chaque système produit-il ?", categories: ["Une catégorie", "Une valeur", "Une action"],
         items: [
@@ -839,7 +938,7 @@ print(nb_erreurs(EXEMPLES), "erreurs sur", len(EXEMPLES), "messages")`,
         tests: [{ appels: [["nb_erreurs(EXEMPLES)", "4"], ["nb_erreurs(EXEMPLES[:8])", "0"]] }],
         indices: ["La comparaison s'écrit : if classer(liens, majuscules) != etiquette:", "Dans ce if : erreurs = erreurs + 1, décalé de quatre espaces de plus."] },
       { t: "qcm", titre: "Le mot juste", q: "Laquelle de ces phrases décrit correctement la construction d'un filtre de messagerie à partir d'exemples ?",
-        choix: ["Le filtre apprend ce qu'est un message indésirable.", "Le filtre comprend le sens des messages qu'il lit.", "Les paramètres du filtre sont ajustés pour que ses sorties correspondent aux étiquettes des exemples.", "Le filtre sait reconnaître une arnaque."], bon: 2,
+        choix: ["Le filtre apprend ce qu'est un message indésirable, comme le ferait un élève.", "Le filtre comprend le sens des messages qu'il lit et repère les arnaques.", "Les paramètres du filtre sont ajustés pour que ses sorties suivent les étiquettes.", "Le filtre sait reconnaître une arnaque, car il en a déjà vu beaucoup."], bon: 2,
         retours: ["C'est un raccourci courant, mais trompeur : le filtre ne fait que calculer.", "Le filtre ne lit que des nombres : liens, majuscules.", "", "Il ne « sait » rien : il compare des nombres à des seuils."],
         expl: "On évite de prêter au système des capacités humaines. Il produit des sorties à partir de nombres ; ses paramètres ont été ajustés sur des exemples." },
       { t: "quiz", titre: "QCM d'auto-évaluation",
@@ -869,14 +968,14 @@ ${ARBRE_HTML}
       { t: "quiz", titre: "Suivre l'arbre", doc: ARBRE_HTML, intro: "Classe chaque message en suivant l'arbre depuis la première question.",
         questions: [
           { q: "Un message avec 6 liens et 3 mots en majuscules ?", choix: ["indésirable", "légitime"], bon: 0, expl: "6 ≥ 4 : oui ; 3 ≥ 1 : oui. Feuille « indésirable »." },
-          { q: "Un message avec 5 liens et aucun mot en majuscules ?", choix: ["indésirable", "légitime"], bon: 1, expl: "5 ≥ 4 : oui ; 0 ≥ 1 : non. Feuille « légitime » : c'est le cas de la lettre du CDI." },
+          { q: "Un message avec 5 liens et aucun mot en majuscules ?", choix: ["indésirable", "légitime"], bon: 1, expl: "5 ≥ 4 : oui ; 0 ≥ 1 : non. Feuille « légitime », comme pour la lettre du CDI (8 liens, aucun mot en majuscules)." },
           { q: "Un message avec 2 liens et 6 mots en majuscules ?", choix: ["indésirable", "légitime"], bon: 0, expl: "2 ≥ 4 : non ; 6 ≥ 5 : oui." },
           { q: "Combien de tests au plus faut-il passer pour classer un message avec cet arbre ?", choix: ["1", "2", "4"], bon: 1, expl: "La profondeur de l'arbre est 2 : deux questions suffisent toujours." },
         ] },
       { t: "lecon", titre: "Choisir un test : compter les erreurs",
         texte: `<p>Comment choisir le premier test ? On essaie un test candidat, par exemple « liens ≥ 4 », et l'on regarde ce qu'il fait des exemples :</p>
 <ol class="phases"><li><strong>Partager</strong> les exemples en deux groupes : ceux qui passent le test (branche oui) et les autres (branche non)</li><li><strong>Décider</strong> chaque branche reçoit l'étiquette la plus fréquente parmi ses exemples</li><li><strong>Compter</strong> les exemples de l'autre étiquette sont des erreurs</li></ol>
-<p>On fait ce calcul pour chaque test possible et l'on garde celui qui fait <strong>le moins d'erreurs</strong>. Puis on recommence dans chaque branche, avec les exemples qui y sont arrivés.</p>
+<p>On fait ce calcul pour chaque test possible et l'on garde celui qui fait <strong>le moins d'erreurs</strong>. Si deux tests font aussi peu d'erreurs, l'un ou l'autre convient. Puis on recommence dans chaque branche, avec les exemples qui y sont arrivés.</p>
 <p>Si une branche contient autant d'exemples de chaque étiquette, ou n'en contient aucun, on choisit ici « légitime » : mieux vaut laisser passer un message indésirable que bloquer un message important.</p>` },
       { t: "quiz", titre: "À la main, sur six messages",
         doc: `<table class="donnees"><thead><tr><th>Message</th><th>Liens</th><th>Majuscules</th><th>Étiquette</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>0</td><th>légitime</th></tr><tr><td>B</td><td>2</td><td>4</td><th>indésirable</th></tr><tr><td>C</td><td>5</td><td>1</td><th>indésirable</th></tr><tr><td>D</td><td>6</td><td>3</td><th>indésirable</th></tr><tr><td>E</td><td>3</td><td>1</td><th>légitime</th></tr><tr><td>F</td><td>4</td><td>0</td><th>légitime</th></tr></tbody></table>`,
@@ -902,15 +1001,15 @@ ${ARBRE_HTML}
           { q: "Avec ces deux seconds tests, combien d'erreurs reste-t-il sur les 16 messages d'entraînement ?", choix: ["0", "1", "2"], bon: 0, expl: "L'arbre ne fait plus aucune erreur sur ses exemples. Reste à savoir ce qu'il fait sur des messages qu'il n'a jamais traités." },
         ] },
       { t: "lecon", titre: "Entraînement, puis test",
-        texte: `<p>On a choisi les tests et les seuils en regardant les 16 messages d'entraînement : c'est l'<strong>entraînement</strong> du modèle. Ne faire aucune erreur sur ces exemples ne prouve rien, car l'arbre a été construit pour eux.</p>
+        texte: `<p>On a choisi les tests et les seuils en regardant les 16 messages d'entraînement : c'est l'<strong>entraînement</strong> du modèle. Une fois l'entraînement terminé, les paramètres ne changent plus. Ne faire aucune erreur sur ces exemples ne prouve rien, car l'arbre a été construit pour eux.</p>
 <p>Pour savoir ce qu'il vaut, on le <strong>teste</strong> sur des exemples mis de côté avant l'entraînement : les <strong>données de test</strong>. Le nombre d'erreurs sur ces données donne une idée des erreurs que fera le modèle une fois utilisé.</p>
-<aside class="retenir">Un modèle juste sur ses données d'entraînement peut se tromper sur des données nouvelles. Plus on ajoute de tests pour corriger chaque exemple, plus l'arbre colle aux particularités de ces exemples, et moins il risque de bien classer les suivants.</aside>` },
+<aside class="retenir">Un modèle juste sur ses données d'entraînement peut se tromper sur des données nouvelles. Si l'on ajoute trop de tests pour corriger chaque exemple, l'arbre colle aux particularités de ces exemples et risque de mal classer les suivants.</aside>` },
       { t: "quiz", titre: "Sur de nouveaux messages", widget: "arbre", arbre: { donnees: COURRIELS, niveaux: 2, test: true, depart: [0, 4] },
         intro: "Reconstruis l'arbre de l'étape précédente (liens ≥ 4, puis majuscules ≥ 1 dans la branche oui et majuscules ≥ 5 dans la branche non), puis coche « Essayer l'arbre sur les 8 nouveaux messages ».",
         questions: [
           { q: "Combien d'erreurs l'arbre fait-il sur les 8 nouveaux messages ?", choix: ["0", "2", "5"], bon: 1, expl: "Aucune erreur à l'entraînement, mais 2 au test." },
           { q: "Décoche les deux seconds tests pour ne garder que « liens ≥ 4 ». Combien d'erreurs sur les nouveaux messages ?", choix: ["2", "4", "8"], bon: 1, expl: "L'arbre à deux niveaux reste meilleur : 2 erreurs au lieu de 4." },
-          { q: "Le nouveau message indésirable à 1 lien et 3 majuscules est classé légitime. Pourquoi ?", choix: ["Parce que l'arbre est mal programmé.", "Parce qu'aucun exemple d'entraînement indésirable ne lui ressemblait : peu de liens et peu de majuscules.", "Parce que le test a été fait trop vite."], bon: 1, expl: "Un modèle ne peut reproduire que ce que contiennent ses exemples. Une arnaque discrète, comme celle du colis, lui échappe." },
+          { q: "Le nouveau message indésirable à 1 lien et 3 majuscules est classé légitime. Pourquoi ?", choix: ["Parce que l'arbre a été mal programmé à l'étape précédente.", "Parce qu'aucun indésirable de l'entraînement ne lui ressemblait.", "Parce que les nouveaux messages ont été mal étiquetés."], bon: 1, expl: "Il a peu de liens et peu de majuscules. Un modèle ne peut reproduire que ce que contiennent ses exemples. Une arnaque discrète, comme celle du colis, lui échappe." },
         ] },
       { t: "code", titre: "L'arbre en Python", d: 2,
         caches: ["classer(4, 0)", "classer(0, 5)", "classer(3, 4)", "classer(10, 1)"],
@@ -975,7 +1074,7 @@ print(erreurs, "erreurs")`,
 <p class="formule">s = w<sub>1</sub> x<sub>1</sub> + w<sub>2</sub> x<sub>2</sub> + w<sub>3</sub> x<sub>3</sub>, sortie 1 si s &gt; seuil</p>
 <p><strong>Exemple.</strong> Avec w<sub>1</sub> = 2, w<sub>2</sub> = −1, w<sub>3</sub> = 0,5, le seuil 1 et les entrées 1, 3 et 4 : s = 2 × 1 + (−1) × 3 + 0,5 × 4 = 1. Comme 1 ne dépasse pas strictement 1, la sortie vaut 0.</p>
 <p>Les poids et le seuil sont les <strong>paramètres</strong> du neurone.</p>
-<aside class="savoir"><strong>Le perceptron.</strong> En 1958, Frank Rosenblatt construit le <strong>perceptron</strong>, une machine dont les poids étaient ajustés automatiquement à partir d'exemples. En 1969, Marvin Minsky et Seymour Papert montrent qu'un neurone seul ne sépare deux catégories que par une ligne droite. La solution viendra plus tard : assembler de nombreux neurones en réseau.</aside>` },
+<aside class="savoir"><strong>Le perceptron.</strong> En 1958, Frank Rosenblatt présente le <strong>perceptron</strong>, un neurone dont les poids sont ajustés automatiquement à partir d'exemples. En 1969, Marvin Minsky et Seymour Papert étudient ses limites : un neurone seul ne sépare deux catégories que par une ligne droite. Des réseaux vont plus loin, mais il faudra des années pour savoir bien ajuster leurs paramètres.</aside>` },
       { t: "quiz", titre: "Calculer une sortie", intro: "Un neurone a pour poids w₁ = 1,5, w₂ = −2, w₃ = 1 et pour seuil 0,5. Sa sortie vaut 1 si s > 0,5, et 0 sinon.",
         questions: [
           { q: "Pour les entrées (1 ; 0 ; 0) ?", choix: ["s = 1,5, donc la sortie vaut 1", "s = 1, donc la sortie vaut 1", "s = 1,5, donc la sortie vaut 0"], bon: 0, expl: "s = 1,5 × 1 = 1,5, qui dépasse 0,5." },
@@ -1003,7 +1102,7 @@ print(erreurs, "erreurs")`,
     return 0
 
 print(sortie(6, 5, 1, 1, 6))   # un message indésirable
-print(sortie(5, 0, 1, 1, 6))   # la lettre du CDI`,
+print(sortie(5, 0, 1, 1, 6))   # un message légitime`,
         solution: `def sortie(x1, x2, w1, w2, seuil):
     s = w1 * x1 + w2 * x2
     if s > seuil:
@@ -1011,7 +1110,7 @@ print(sortie(5, 0, 1, 1, 6))   # la lettre du CDI`,
     return 0
 
 print(sortie(6, 5, 1, 1, 6))   # un message indésirable
-print(sortie(5, 0, 1, 1, 6))   # la lettre du CDI`,
+print(sortie(5, 0, 1, 1, 6))   # un message légitime`,
         tests: [{ appels: [["sortie(6, 5, 1, 1, 6)", "1"], ["sortie(5, 0, 1, 1, 6)", "0"], ["sortie(1, 0, 3, 2, 2)", "1"], ["sortie(1, 1, 1, 1, 2)", "0"]] }],
         indices: ["s = w1 * x1 + w2 * x2", "if s > seuil: return 1, sinon return 0. Attention : si s est égal au seuil, la sortie vaut 0."] },
       { t: "lecon", titre: "Des neurones assemblés en réseau",
@@ -1019,11 +1118,11 @@ print(sortie(5, 0, 1, 1, 6))   # la lettre du CDI`,
 <p>Un réseau de reconnaissance de chiffres manuscrits reçoit par exemple les 784 pixels d'une image de 28 × 28 pixels, et compte environ cent mille paramètres. Les modèles de langue en comptent des milliards.</p>
 <p>Personne ne règle ces paramètres à la main : un programme d'entraînement les ajuste automatiquement, à partir d'un très grand nombre d'exemples, pour réduire les erreurs. La méthode qu'il utilise n'est pas étudiée en seconde ; on peut l'observer avec un outil comme <strong>TensorFlow Playground</strong> (playground.tensorflow.org).</p>
 <aside class="retenir">Les réseaux de neurones artificiels doivent leur nom à une inspiration lointaine du cerveau, mais ce ne sont que des calculs : des sommes pondérées comparées à des seuils, enchaînées un très grand nombre de fois.</aside>` },
-      { t: "quiz", titre: "Compter les paramètres", intro: "Chaque neurone a un poids par entrée et un seuil.",
+      { t: "quiz", titre: "Compter les paramètres", intro: "Chaque neurone a un poids par entrée et un seuil. La première question va plus loin que le programme : compter les paramètres d'un réseau n'est pas exigible.",
         questions: [
           { q: "Un réseau possède 4 entrées, une couche de 5 neurones, puis une couche de sortie de 3 neurones. Combien de paramètres ?", choix: ["12", "35", "43", "60"], bon: 2, expl: "Première couche : 4 × 5 poids + 5 seuils = 25. Couche de sortie : 5 × 3 + 3 = 18. Total : 43." },
           { q: "Une coopérative veut prédire si un melon est mûr à partir de trois mesures : couleur de l'écorce, fermeté et masse. Combien de valeurs le réseau reçoit-il en entrée ?", choix: ["1", "3", "10"], bon: 1, expl: "Une par caractéristique. En sortie, un seul neurone suffit : mûr (1) ou pas mûr (0)." },
-          { q: "De quoi la coopérative a-t-elle besoin pour faire ajuster les paramètres ?", choix: ["De photos de la coopérative.", "De nombreux melons variés, mesurés, dont on sait s'ils étaient mûrs.", "Du prix de vente des melons."], bon: 1, expl: "Des exemples étiquetés, de plusieurs variétés et saisons, avec une partie mise de côté pour le test." },
+          { q: "De quoi la coopérative a-t-elle besoin pour faire ajuster les paramètres ?", choix: ["De nombreuses photos de la coopérative et de ses champs.", "De nombreux melons mesurés, dont on sait s'ils étaient mûrs.", "Du prix de vente des melons depuis plusieurs années."], bon: 1, expl: "Des exemples étiquetés, de plusieurs variétés et saisons, avec une partie mise de côté pour le test." },
         ] },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
@@ -1039,7 +1138,7 @@ print(sortie(5, 0, 1, 1, 6))   # la lettre du CDI`,
 <p><strong>Paramètres.</strong> Les poids et le seuil. Les régler change le comportement du neurone : « et », « ou », filtre de messagerie.</p>
 <p><strong>Limite.</strong> Un neurone seul sépare deux catégories par une ligne droite.</p>
 <p><strong>Réseau.</strong> Des neurones assemblés en couches ; des milliers à des milliards de paramètres, ajustés automatiquement par un programme d'entraînement.</p>
-<p><strong>Je sais…</strong></p><ul class="je-sais"><li>calculer la sortie d'un neurone à partir des entrées, des poids et du seuil</li><li>régler poids et seuil pour réduire les erreurs</li><li>compter les paramètres d'un petit réseau</li><li>expliquer pourquoi un réseau n'est pas un cerveau</li></ul>` },
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>calculer la sortie d'un neurone à partir des entrées, des poids et du seuil</li><li>régler poids et seuil pour réduire les erreurs</li><li>expliquer le principe d'un réseau de neurones</li><li>expliquer pourquoi un réseau n'est pas un cerveau</li></ul>` },
     ]
   },
   {
@@ -1052,9 +1151,9 @@ print(sortie(5, 0, 1, 1, 6))   # la lettre du CDI`,
       { t: "lecon", titre: "Le tableau croisé des erreurs",
         texte: `<p>Pour un classifieur à deux catégories, on choisit l'une d'elles comme catégorie <strong>positive</strong> : celle que l'on cherche à repérer, ici « indésirable ». Chaque message de test tombe alors dans l'une des quatre cases du <strong>tableau croisé des erreurs</strong> :</p>
 <table class="donnees large"><thead><tr><th></th><th>Classé indésirable</th><th>Classé légitime</th></tr></thead><tbody>
-<tr><th>Vraiment indésirable</th><td>bien classé (vrai positif)</td><td><strong>faux négatif</strong> : un indésirable laissé passer</td></tr>
-<tr><th>Vraiment légitime</th><td><strong>faux positif</strong> : un message légitime bloqué</td><td>bien classé (vrai négatif)</td></tr></tbody></table>
-<p>Le <strong>taux de réussite</strong> est la proportion d'exemples bien classés : le nombre de bien classés divisé par le nombre total d'exemples de test.</p>
+<tr><th>Vraiment indésirable</th><td>bien classé</td><td><strong>faux négatif</strong> : un indésirable laissé passer</td></tr>
+<tr><th>Vraiment légitime</th><td><strong>faux positif</strong> : un message légitime bloqué</td><td>bien classé</td></tr></tbody></table>
+<p>Le <strong>taux de réussite</strong> est la proportion d'exemples bien classés : le nombre de bien classés divisé par le nombre total d'exemples de test. On mesure ainsi la <strong>fiabilité</strong> du modèle, sur des cas dont on connaît la réponse.</p>
 <p>Les deux erreurs n'ont pas le même coût. Pour un filtre de messagerie, un faux positif (une convocation bloquée) est plus grave qu'un faux négatif (une publicité de plus). Pour un détecteur de fumée, c'est l'inverse : un incendie non signalé est bien plus grave qu'une fausse alerte.</p>` },
       { t: "quiz", titre: "Lire un tableau croisé des erreurs",
         doc: `<p>Un filtre a été testé sur 100 messages mis de côté.</p><table class="donnees"><thead><tr><th></th><th>Classé indésirable</th><th>Classé légitime</th></tr></thead><tbody><tr><th>Vraiment indésirable</th><td>38</td><td>2</td></tr><tr><th>Vraiment légitime</th><td>5</td><td>55</td></tr></tbody></table>`,
@@ -1067,7 +1166,7 @@ print(sortie(5, 0, 1, 1, 6))   # la lettre du CDI`,
       { t: "quiz", titre: "Régler le seuil", widget: "seuil",
         seuil: { etiquettes: ["indésirable", "légitime"], min: 0, max: 20, depart: 6,
           scores: [[4, 0], [6, 0], [7, 0], [9, 0], [11, 0], [12, 0], [13, 0], [15, 0], [16, 0], [19, 0], [0, 1], [1, 1], [2, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [8, 1], [10, 1]] },
-        intro: "Le neurone réglé plus haut calcule pour chaque message un score : liens + majuscules. Voici 20 nouveaux messages, ronds pour les indésirables, carrés pour les légitimes. Déplace le seuil et observe le tableau croisé des erreurs.",
+        intro: "Un neurone de poids w₁ = w₂ = 1 calcule pour chaque message un score : liens + majuscules. Voici 20 nouveaux messages, ronds pour les indésirables, carrés pour les légitimes. Déplace le seuil et observe le tableau croisé des erreurs.",
         questions: [
           { q: "Quel est le plus petit seuil pour lequel aucun message légitime n'est bloqué ?", choix: ["6", "8", "10", "12"], bon: 2, expl: "Le message légitime au score le plus élevé a 10 : il faut que le seuil soit au moins 10 pour qu'il ne le dépasse pas." },
           { q: "Avec ce seuil, combien d'indésirables passent ?", choix: ["0", "2", "4"], bon: 2, expl: "Les indésirables de score 4, 6, 7 et 9 ne dépassent pas 10." },
@@ -1078,9 +1177,9 @@ print(sortie(5, 0, 1, 1, 6))   # la lettre du CDI`,
         categories: ["Le faux positif", "Le faux négatif"],
         items: [
           { txt: "Un détecteur de fumée (positif : incendie).", cat: 1, expl: "Un incendie non signalé peut tuer ; une fausse alerte dérange." },
-          { txt: "Un filtre de messagerie (positif : indésirable).", cat: 0, expl: "Un message important bloqué coûte plus qu'une publicité de plus." },
+          { txt: "Un filtre de messagerie (positif : indésirable).", cat: 0, expl: "Un message important bloqué coûte en général plus qu'une publicité de plus. Mais une arnaque qui passe peut aussi coûter cher : il faut rester prudent." },
           { txt: "Le freinage automatique d'une voiture (positif : obstacle).", cat: 1, expl: "Un obstacle non détecté provoque un accident. Un freinage inutile est gênant, et peut aussi être dangereux : c'est pourquoi le réglage est délicat." },
-          { txt: "Un contrôle antidopage (positif : dopé).", cat: 0, expl: "Un sportif innocent serait sanctionné à tort : c'est pourquoi un résultat positif est toujours contrôlé par une seconde analyse." },
+          { txt: "Un contrôle antidopage (positif : dopé).", cat: 0, expl: "Un sportif innocent serait sanctionné à tort : c'est pourquoi il a le droit de demander l'analyse d'un second échantillon." },
           { txt: "Le dépistage d'une maladie grave, suivi d'examens complémentaires (positif : malade).", cat: 1, expl: "Un malade non détecté n'est pas soigné ; une personne saine détectée à tort passe des examens qui lèveront le doute." },
         ] },
       { t: "code", titre: "Compter les deux erreurs", d: 2,
@@ -1131,7 +1230,7 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
       { t: "lecon", titre: "Les données font le modèle",
         texte: `<p>Un modèle reproduit les particularités de ses données d'entraînement, qualités comme défauts. Un jeu de données est <strong>représentatif</strong> quand il couvre toutes les situations dans lesquelles le modèle sera utilisé.</p>
 <p>Le modèle se trompe davantage là où ses données sont pauvres :</p>
-<ul><li><strong>des groupes peu présents</strong> : en 2018, l'étude <em>Gender Shades</em> a montré que plusieurs logiciels commerciaux d'analyse de visages se trompaient beaucoup plus souvent sur les femmes à la peau foncée, peu nombreuses dans leurs données ;</li><li><strong>des langues ou des façons de parler</strong> : un système de reconnaissance vocale entraîné surtout sur des voix d'adultes à l'accent standard se trompe plus souvent avec les enfants ou les accents régionaux ;</li><li><strong>des situations rares</strong> : neige, nuit, chantier, pour une voiture.</li></ul>
+<ul><li><strong>des groupes peu présents</strong> : en 2018, l'étude <em>Gender Shades</em> a testé trois logiciels qui devinent le genre d'une personne sur une photo. Ils se trompaient beaucoup plus souvent sur les femmes à la peau foncée. Ces femmes étaient aussi très peu présentes dans des jeux de photos courants du domaine ;</li><li><strong>des langues ou des façons de parler</strong> : un système de reconnaissance vocale entraîné surtout sur des voix d'adultes à l'accent standard se trompe plus souvent avec les enfants ou les accents régionaux ;</li><li><strong>des situations rares</strong> : neige, nuit, chantier, pour une voiture.</li></ul>
 <p>On parle de <strong>biais</strong> quand les erreurs se concentrent ainsi sur certains groupes ou certaines situations.</p>
 <p>Les données ont aussi une <strong>date de coupure</strong>, celle où leur collecte s'arrête. Un modèle entraîné sur des données anciennes reproduit le monde tel qu'il était : un modèle de prévision de fréquentation des transports réglé avant 2020 s'est trompé lourdement pendant les confinements.</p>` },
       { t: "quiz", titre: "Le filtre et les messages en anglais",
@@ -1140,8 +1239,18 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
         questions: [
           { q: "Quel est le taux d'erreur sur les messages en français ?", choix: ["3 %", "6 %", "30 %"], bon: 0, expl: "6 ÷ 200 = 0,03." },
           { q: "Et sur les messages en anglais ?", choix: ["7 %", "20 %", "35 %"], bon: 2, expl: "7 ÷ 20 = 0,35 : plus d'un message sur trois." },
-          { q: "Le fabricant annonce « environ 6 % d'erreurs ». Pourquoi ce chiffre est-il trompeur ?", choix: ["Il est faux.", "Il est exact (13 ÷ 220 ≈ 6 %), mais il cache que les élèves en échange subissent dix fois plus d'erreurs.", "Il ne compte que les faux positifs."], bon: 1, expl: "Un taux global peut masquer un biais : il faut mesurer les erreurs groupe par groupe." },
-          { q: "Que faire ?", choix: ["Rien : 6 %, c'est peu.", "Ajouter au jeu d'entraînement des messages en anglais étiquetés, puis mesurer à nouveau les erreurs dans chaque groupe.", "Interdire les messages en anglais."], bon: 1, expl: "Le biais vient d'une mauvaise couverture des données : on la corrige à la source." },
+          { q: "Le fabricant annonce « environ 6 % d'erreurs ». Pourquoi ce chiffre est-il trompeur ?", choix: ["Il est faux : le filtre fait bien plus d'erreurs au total.", "Il est exact, mais il cache un taux bien plus élevé en anglais.", "Il ne compte que les faux positifs, pas les faux négatifs."], bon: 1, expl: "13 ÷ 220 ≈ 6 %, mais le taux d'erreur est plus de dix fois plus élevé en anglais (35 %) qu'en français (3 %). Un taux global peut masquer un biais : il faut mesurer les erreurs groupe par groupe." },
+          { q: "Que faire ?", choix: ["Rien : 6 % d'erreurs au total, c'est peu pour un filtre.", "Ajouter à l'entraînement des messages en anglais étiquetés.", "Interdire aux élèves en échange les messages en anglais."], bon: 1, expl: "Le biais vient d'une mauvaise couverture des données : on la corrige à la source, puis on mesure à nouveau les erreurs dans chaque groupe." },
+        ] },
+      { t: "quiz", numero: 14, titre: "Compter les erreurs, groupe par groupe",
+        intro: "Voici dix messages de test, avec leur vraie étiquette et la sortie d'un filtre. La classe « positive » est « indésirable ». Compte sur une feuille avant de répondre.",
+        doc: `<table class="donnees"><thead><tr><th>Message</th><th>Langue</th><th>Étiquette</th><th>Sortie du filtre</th></tr></thead><tbody><tr><td>1</td><td>français</td><td>indésirable</td><td>indésirable</td></tr><tr><td>2</td><td>français</td><td>légitime</td><td>légitime</td></tr><tr><td>3</td><td>français</td><td>légitime</td><td>légitime</td></tr><tr><td>4</td><td>français</td><td>indésirable</td><td>indésirable</td></tr><tr><td>5</td><td>français</td><td>légitime</td><td>indésirable</td></tr><tr><td>6</td><td>français</td><td>légitime</td><td>légitime</td></tr><tr><td>7</td><td>anglais</td><td>légitime</td><td>indésirable</td></tr><tr><td>8</td><td>anglais</td><td>légitime</td><td>indésirable</td></tr><tr><td>9</td><td>anglais</td><td>indésirable</td><td>légitime</td></tr><tr><td>10</td><td>anglais</td><td>légitime</td><td>légitime</td></tr></tbody></table>`,
+        questions: [
+          { q: "Combien y a-t-il de faux positifs ?", choix: ["1", "3", "4"], bon: 1, expl: "Les messages 5, 7 et 8 : légitimes, mais classés indésirables." },
+          { q: "Combien y a-t-il de faux négatifs ?", choix: ["1", "2", "3"], bon: 0, expl: "Le message 9 : indésirable, mais classé légitime." },
+          { q: "Quel est le taux de réussite sur les dix messages ?", choix: ["40 %", "60 %", "90 %"], bon: 1, expl: "6 messages bien classés sur 10." },
+          { q: "Et si on sépare les deux langues ?", choix: ["5 sur 6 en français, 1 sur 4 en anglais", "3 sur 6 en français, 3 sur 4 en anglais", "Le même taux dans les deux langues"], bon: 0, expl: "Environ 83 % en français et 25 % en anglais : le taux global cache un biais." },
+          { q: "Quelle erreur touche surtout les messages en anglais ?", choix: ["Des messages légitimes sont bloqués.", "Des messages indésirables passent.", "Des messages sont perdus sans être classés."], bon: 0, expl: "Deux faux positifs pour un faux négatif : des élèves risquent de manquer des messages importants." }
         ] },
       { t: "tri", titre: "Où le système se trompera-t-il davantage ?", q: "Chaque système risque de se tromper davantage dans une situation. Le problème vient-il surtout de la composition des données, ou de leur date de coupure ?",
         categories: ["La composition des données", "La date de coupure"],
@@ -1155,12 +1264,12 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
       { t: "quiz", titre: "Identifier des personnes ?",
         intro: "Une ville envisage d'utiliser un logiciel d'analyse de visages pour identifier des personnes recherchées sur les images de ses caméras. Les essais montrent qu'il se trompe nettement plus souvent sur certains groupes de personnes.",
         questions: [
-          { q: "D'où vient probablement cette différence ?", choix: ["Des caméras de la ville.", "Des données d'entraînement, où ces groupes étaient peu présents.", "Du hasard."], bon: 1, expl: "Comme dans l'étude Gender Shades." },
+          { q: "D'où vient probablement cette différence ?", choix: ["De la qualité des caméras installées par la ville.", "De données d'entraînement où ces groupes sont peu présents.", "Du hasard des essais, qui change d'un jour à l'autre."], bon: 1, expl: "C'est l'explication la plus probable : on se trompe davantage là où les exemples manquent." },
           { q: "Ici, quelle erreur serait la plus grave ?", choix: ["Ne pas reconnaître une personne recherchée.", "Désigner à tort une personne qui passe comme une personne recherchée.", "Les deux se valent."], bon: 1, expl: "Un faux positif peut conduire à contrôler, voire à arrêter, un innocent. Et ces erreurs retomberaient plus souvent sur les mêmes groupes." },
-          { q: "Quelle question faut-il poser avant de déployer un tel système ?", choix: ["Combien coûte le logiciel ?", "Quelles sont ses erreurs, mesurées groupe par groupe, et que se passe-t-il pour une personne désignée à tort ?", "Les caméras sont-elles en couleur ?"], bon: 1, expl: "En Europe, l'identification biométrique à distance en temps réel dans l'espace public par la police est d'ailleurs en principe interdite." },
+          { q: "Quelle question faut-il poser avant de déployer un tel système ?", choix: ["Combien coûte le logiciel, installation et entretien compris ?", "Quelles sont ses erreurs, groupe par groupe, et leurs effets ?", "Les caméras filment-elles en couleur, de jour comme de nuit ?"], bon: 1, expl: "Il faut aussi savoir ce qui arrive à une personne désignée à tort. En Europe, l'identification biométrique à distance en temps réel dans l'espace public par la police est d'ailleurs en principe interdite." },
         ] },
       { t: "ordre", texte: true, titre: "De la collecte à l'utilisation", q: "Remets dans l'ordre les étapes de la construction du filtre de messagerie.",
-        lignes: ["Collecter des messages et mesurer leurs caractéristiques (liens, majuscules).", "Faire étiqueter chaque message par des personnes.", "Mettre de côté une partie des messages pour le test.", "Entraîner : ajuster les paramètres sur les autres messages.", "Tester : compter les erreurs sur les messages mis de côté.", "Utiliser le filtre sur les nouveaux messages."],
+        lignes: ["Collecter des messages et mesurer leurs caractéristiques (liens, majuscules).", "Faire étiqueter chaque message par des personnes.", "Mettre de côté une partie des messages étiquetés pour le test.", "Entraîner : ajuster les paramètres sur les autres messages.", "Tester : compter les erreurs sur les messages mis de côté.", "Utiliser le filtre sur les nouveaux messages."],
         expl: "Chaque étape demande des choix humains : quels messages collecter, quelles caractéristiques, qui étiquette, quel seuil. C'est à chaque étape que des biais peuvent s'introduire." },
       { t: "lecon", titre: "Ta production : le schéma du filtre",
         texte: `<p>Sur une feuille, ou avec l'outil de ton choix, réalise le <strong>schéma des étapes</strong> du filtre construit dans cette question, de la collecte des messages à son utilisation.</p>
@@ -1172,11 +1281,11 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
           { q: "Pour un filtre dont la catégorie positive est « indésirable », un faux positif est…", choix: ["un message indésirable laissé passer.", "un message légitime classé indésirable.", "un message bien classé.", "un message sans lien."], bon: 1, expl: "Le filtre a dit « positif » à tort." },
           { q: "En augmentant le seuil d'un filtre, on obtient en général…", choix: ["plus de faux positifs.", "moins de faux positifs et plus de faux négatifs.", "moins d'erreurs de toutes sortes.", "les mêmes erreurs."], bon: 1, expl: "Choisir un seuil, c'est choisir quelle erreur on préfère." },
           { q: "Un jeu de données représentatif…", choix: ["contient beaucoup de données.", "couvre toutes les situations dans lesquelles le modèle sera utilisé.", "a été étiqueté par une seule personne.", "ne contient que des données récentes."], bon: 1, expl: "La quantité ne suffit pas." },
-          { q: "Un biais, au sens de ce chapitre, apparaît quand…", choix: ["le modèle fait au moins une erreur.", "les erreurs se concentrent sur des groupes ou des situations mal couverts par les données.", "les étiquettes sont en anglais.", "le modèle est trop lent."], bon: 1, expl: "On le repère en mesurant les erreurs groupe par groupe." },
+          { q: "Un biais, au sens de ce chapitre, apparaît quand…", choix: ["le modèle fait au moins une erreur sur les données de test.", "les erreurs se concentrent là où les données sont pauvres.", "les étiquettes ont été posées par plusieurs personnes.", "le modèle met trop de temps à classer un exemple."], bon: 1, expl: "On le repère en mesurant les erreurs groupe par groupe." },
           { q: "La date de coupure des données compte parce que…", choix: ["les fichiers anciens sont plus lourds.", "le modèle reproduit le monde tel qu'il était à cette date.", "les données expirent.", "elle fixe le seuil."], bon: 1, expl: "Si le monde change, le modèle se trompe davantage." },
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
-        texte: `<p><strong>Tableau croisé des erreurs.</strong> Pour deux catégories, on choisit la catégorie <strong>positive</strong>. Un <strong>faux positif</strong> est classé positif à tort ; un <strong>faux négatif</strong> est un positif manqué.</p>
+        texte: `<p><strong>Tableau croisé des erreurs.</strong> Pour deux catégories, on choisit la catégorie <strong>positive</strong>. Un <strong>faux positif</strong> est classé positif à tort ; un <strong>faux négatif</strong> est un positif manqué. Le <strong>taux de réussite</strong>, part des exemples de test bien classés, mesure la <strong>fiabilité</strong> du modèle.</p>
 <p><strong>Coût des erreurs.</strong> Les deux erreurs n'ont pas les mêmes conséquences. Le <strong>seuil</strong> fait passer de l'une à l'autre : le choisir est une décision humaine.</p>
 <p><strong>Représentativité.</strong> Un modèle reproduit les particularités de ses données. Il se trompe davantage sur les groupes, langues et situations mal couverts : c'est un <strong>biais</strong>. Un taux d'erreur global peut le cacher ; on mesure groupe par groupe.</p>
 <p><strong>Date de coupure.</strong> Un modèle reproduit le monde tel qu'il était à la fin de la collecte.</p>
@@ -1192,7 +1301,7 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
   {
     id: "c4.1", num: "4.1", titre: "Écrire jeton par jeton", resume: "Jetons, probabilités, modèle bigramme, plausible ou vrai",
     etapes: [
-      { t: "qcm", titre: "Le mot le plus probable", q: "Complète la phrase avec le mot qui te vient en premier : « Il pleut, n'oublie pas ton … »",
+      { t: "qcm", titre: "Le mot le plus probable", q: "Quel mot est le plus probable pour compléter cette phrase : « Il pleut, n'oublie pas ton … » ?",
         choix: ["parapluie", "cartable", "téléphone", "chapeau"], bon: 0,
         retours: ["", "Possible, mais moins attendu après « Il pleut ».", "Possible, mais moins attendu après « Il pleut ».", "Possible, mais moins attendu."],
         expl: "Tu as choisi le mot le plus probable après ce début de phrase, d'après tout ce que tu as lu et entendu. Un agent conversationnel fait un calcul de ce genre, mot après mot, sans rien savoir de la météo ni de toi." },
@@ -1205,13 +1314,13 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
         doc: `<p>Une façon de découper une phrase en jetons (chaque jeton est entre crochets) :</p><p class="formule">[Les] [ré][seaux] [de] [neur][ones] [calcul][ent] [.]</p>`,
         questions: [
           { q: "Combien de jetons compte cette phrase ?", choix: ["5", "9", "38"], bon: 1, expl: "Neuf morceaux, point compris. Un mot long est souvent découpé en plusieurs jetons." },
-          { q: "Pourquoi la même question posée deux fois peut-elle recevoir deux réponses différentes ?", choix: ["Parce que l'agent a changé d'avis.", "Parce qu'à chaque jeton, le choix se fait en partie au hasard parmi les plus probables.", "Parce que la question a été mal lue."], bon: 1, expl: "Dès qu'un jeton diffère, toute la suite peut diverger." },
-          { q: "Que fait le modèle pour choisir le jeton suivant ?", choix: ["Il cherche la réponse dans une encyclopédie.", "Il calcule des probabilités à partir de ses paramètres et du texte déjà écrit.", "Il demande à un humain."], bon: 1, expl: "Ses paramètres ont été ajustés pendant l'entraînement ; il ne consulte rien." },
+          { q: "Pourquoi la même question posée deux fois peut-elle recevoir deux réponses différentes ?", choix: ["Parce que l'agent a changé d'avis entre les deux questions.", "Parce que chaque jeton est choisi en partie au hasard.", "Parce que la question a été mal lue la première fois."], bon: 1, expl: "Le tirage se fait parmi les jetons les plus probables. Dès qu'un jeton diffère, toute la suite peut diverger." },
+          { q: "Que fait le modèle pour choisir le jeton suivant ?", choix: ["Il cherche la réponse dans une encyclopédie.", "Il calcule des probabilités à partir de ses paramètres et du texte déjà écrit.", "Il demande à un humain."], bon: 1, expl: "Ses paramètres ont été ajustés pendant l'entraînement. Certains agents peuvent en plus lancer une recherche en ligne : le texte trouvé s'ajoute alors au texte déjà écrit." },
         ] },
       { t: "lecon", titre: "Un modèle minuscule : le modèle bigramme",
         texte: `<p>On peut construire à la main un modèle de langue minuscule, le <strong>modèle bigramme</strong> : chaque mot ne dépend que du mot qui le précède.</p>
 <ol><li>On prend un petit texte d'entraînement, le <strong>corpus</strong>.</li><li>Pour chaque mot, on note les mots qui le suivent et combien de fois : ce sont les <strong>fréquences observées</strong>.</li><li>Pour écrire, on part d'un mot, puis on tire au sort le suivant en respectant ces fréquences : un mot vu 2 fois sur 3 a 2 chances sur 3 d'être tiré.</li></ol>
-<p>Un vrai modèle de langue tient compte de tout le texte qui précède, et non d'un seul mot. Mais le principe est le même : produire une suite <strong>plausible</strong> d'après des textes déjà vus.</p>` },
+<p>Un vrai modèle de langue tient compte de tout le texte qui précède, et non d'un seul mot. Mais le principe est le même : produire une suite <strong>vraisemblable</strong> (ou plausible) d'après des textes déjà vus.</p>` },
       { t: "quiz", titre: "Le tableau à la main",
         doc: `<p><strong>Corpus :</strong> le loup entre dans la forêt. le loup mange la galette. une fillette entre dans la maison. une fillette mange la soupe. le chasseur entre dans la forêt.</p>`,
         intro: "Compte, dans ce corpus, les mots qui suivent chaque mot.",
@@ -1226,7 +1335,7 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
         intro: "Tire les mots un par un, puis fais écrire plusieurs textes d'un coup. Observe la liste des mots possibles et leurs fréquences à chaque étape.",
         questions: [
           { q: "En partant de « le », le modèle peut-il écrire « le chasseur entre dans la maison . » ?", choix: ["Non, cette phrase n'est pas dans le corpus.", "Oui : chaque enchaînement de deux mots existe dans le corpus.", "Non, « chasseur » ne peut pas suivre « le »."], bon: 1, expl: "le → chasseur, chasseur → entre, entre → dans, dans → la, la → maison, maison → point : tout est permis, même si la phrase entière n'a jamais été lue." },
-          { q: "Il peut aussi écrire « le loup entre dans la soupe . ». Que montre cette phrase ?", choix: ["Que le modèle a compris l'histoire.", "Que le modèle produit des suites plausibles mot à mot, sans vérifier le sens ni les faits.", "Que le corpus contient une erreur."], bon: 1, expl: "Chaque enchaînement est plausible ; l'ensemble est absurde." },
+          { q: "Il peut aussi écrire « le loup entre dans la soupe . ». Que montre cette phrase ?", choix: ["Que le modèle a compris l'histoire et l'a changée.", "Que le modèle ne vérifie ni le sens ni les faits.", "Que le corpus contient une erreur à corriger."], bon: 1, expl: "Chaque enchaînement est plausible ; l'ensemble est absurde." },
           { q: "En partant toujours de « le », pourquoi les textes produits sont-ils différents ?", choix: ["Parce que le corpus change à chaque fois.", "Parce que chaque mot est tiré au sort parmi les suivants possibles.", "Parce que le modèle se trompe."], bon: 1, expl: "C'est la part de hasard du tirage : la même demande, plusieurs réponses." },
         ] },
       { t: "quiz", titre: "Changer de corpus", widget: "bigramme",
@@ -1235,9 +1344,9 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
           { nom: "Météo", texte: "le ciel est gris. le vent souffle sur la côte. la pluie tombe sur la ville. le soleil revient sur la ville. la mer est calme.", depart: "le" }] },
         intro: "Fais écrire plusieurs textes avec chacun des deux corpus, en partant du même mot « le ».",
         questions: [
-          { q: "Avec le corpus « Météo », le modèle peut-il écrire le mot « loup » ?", choix: ["Oui, s'il tire beaucoup de textes.", "Non : ce mot n'apparaît pas dans son corpus."], bon: 1, expl: "Un modèle ne peut produire que ce que contiennent, mot à mot, ses données d'entraînement." },
+          { q: "Avec le corpus « Météo », le modèle peut-il écrire le mot « loup » ?", choix: ["Oui, s'il tire beaucoup de textes.", "Non : ce mot n'apparaît pas dans son corpus."], bon: 1, expl: "Un modèle bigramme n'enchaîne que des mots qui se suivent déjà dans son corpus. Un vrai modèle de langue, lui, peut former des enchaînements nouveaux." },
           { q: "Avec le corpus « Météo », quelle est la probabilité d'écrire « ville » juste après « la » ?", choix: ["1/5", "2/5", "1/2"], bon: 1, expl: "la côte, la pluie, la ville, la ville, la mer : 2 sur 5." },
-          { q: "Qu'est-ce qui détermine les textes que produit un modèle de langue ?", choix: ["Uniquement le mot de départ.", "Ses données d'entraînement, puis le tirage au sort à chaque mot.", "Le hasard seulement."], bon: 1, expl: "Un modèle de langue reflète de même les textes sur lesquels il a été entraîné : leurs sujets, leurs langues, leurs biais et leur date." },
+          { q: "Qu'est-ce qui détermine les textes que produit un modèle de langue ?", choix: ["Le mot de départ seulement, quel que soit le corpus.", "Ses données d'entraînement, puis le tirage au sort.", "Le hasard seulement, quel que soit le corpus."], bon: 1, expl: "Un modèle de langue reflète de même les textes sur lesquels il a été entraîné : leurs sujets, leurs langues, leurs biais et leur date." },
         ] },
       { t: "code", titre: "Compter les enchaînements", d: 1,
         caches: ["compter(MOTS, 'le', 'chasseur')", "compter(MOTS, 'une', 'fillette')", "compter(MOTS, 'loup', 'soupe')", "compter(['a', 'b', 'a', 'b'], 'a', 'b')"],
@@ -1278,11 +1387,11 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
         attendu: "5\n2 sur 5",
         expl: "La liste suivants contient forêt, galette, maison, soupe, forêt : le modèle tirera « forêt » avec la probabilité 2/5." },
       { t: "lecon", titre: "Plausible n'est pas vrai",
-        texte: `<p>Un modèle de langue vise une suite de mots <strong>plausible</strong> : qui ressemble aux textes qu'il a vus. Rien, dans son fonctionnement, ne vérifie que ce qu'il écrit est <strong>vrai</strong>. Il peut donc produire, avec le même ton assuré, une réponse exacte ou une erreur : une date, une citation, une source inventées.</p>
-<p>Ses données d'entraînement ont aussi une <strong>date de coupure</strong> : sans recherche en ligne, il ignore ce qui s'est passé depuis. Et, comme tout modèle, il reproduit les déséquilibres de ses données : il est souvent moins bon dans les langues ou sur les sujets peu présents sur Internet.</p>
+        texte: `<p>Un modèle de langue vise une suite de mots <strong>vraisemblable</strong>, ou plausible : qui ressemble aux textes de son entraînement. Rien, dans son fonctionnement, ne vérifie que ce qu'il écrit est <strong>vrai</strong>. Il peut donc produire, avec le même ton assuré, une réponse exacte ou une erreur : une date, une citation, une source inventées.</p>
+<p>Ses données d'entraînement ont aussi une <strong>date de coupure</strong> : sans recherche en ligne, ses réponses ne tiennent pas compte de ce qui s'est passé depuis. Et, comme tout modèle, il reproduit les déséquilibres de ses données : il est souvent moins bon dans les langues ou sur les sujets peu présents sur Internet.</p>
 <p>Les mêmes principes valent pour les images, les sons et les vidéos générés. Ils permettent les <strong>hypertrucages</strong> (<em>deepfakes</em>) : des images, des voix ou des vidéos qui imitent des personnes réelles, leur visage ou leur voix, pour leur faire dire ou faire ce qu'elles n'ont jamais dit ni fait.</p>` },
-      { t: "tri", titre: "Que peut-on en attendre ?", q: "Pour chaque demande à un agent conversationnel sans recherche en ligne, la réponse sera-t-elle probablement fiable, ou faudra-t-il absolument la vérifier ?",
-        categories: ["Probablement fiable", "À vérifier absolument"],
+      { t: "tri", titre: "Que peut-on en attendre ?", q: "Pour chaque demande à un agent conversationnel sans recherche en ligne, le risque d'erreur est-il faible, ou faudra-t-il absolument vérifier la réponse ?",
+        categories: ["Risque d'erreur faible", "À vérifier absolument"],
         items: [
           { txt: "« Reformule ce paragraphe que j'ai écrit dans un style plus simple. »", cat: 0, expl: "Reformuler un texte fourni est ce qu'un modèle de langue fait le mieux ; on relit quand même." },
           { txt: "« Donne-moi trois articles scientifiques sur le sommeil des adolescents, avec leurs auteurs. »", cat: 1, expl: "Titres et auteurs plausibles peuvent être inventés." },
@@ -1297,13 +1406,13 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
           { q: "Dans un modèle bigramme, le mot suivant dépend…", choix: ["de tout le texte déjà écrit.", "seulement du mot précédent.", "du mot de départ uniquement.", "de rien : il est choisi au hasard dans le dictionnaire."], bon: 1, expl: "Selon les fréquences observées dans le corpus." },
           { q: "Dans un corpus, « le » est suivi 3 fois de « chat » et 1 fois de « chien ». Probabilité d'écrire « chien » après « le » ?", choix: ["1/3", "1/4", "3/4"], bon: 1, expl: "1 fois sur 4." },
           { q: "Un modèle de langue vise avant tout…", choix: ["la vérité.", "une suite de mots plausible.", "la réponse la plus courte.", "la réponse préférée de l'utilisateur."], bon: 1, expl: "Il ne vérifie pas les faits." },
-          { q: "Un hypertrucage est…", choix: ["une erreur de calcul.", "une image, une voix ou une vidéo générée qui imite une personne réelle.", "un modèle très puissant.", "un jeton mal découpé."], bon: 1, expl: "Il fait dire ou faire à quelqu'un ce qu'il n'a ni dit ni fait." },
+          { q: "Un hypertrucage est…", choix: ["une erreur de calcul commise par un modèle de langue.", "une image, une voix ou une vidéo qui imite une personne.", "un modèle très puissant, entraîné sur des vidéos.", "un jeton mal découpé, qui rend le texte illisible."], bon: 1, expl: "Il fait dire ou faire à quelqu'un ce qu'il n'a ni dit ni fait." },
         ] },
       { t: "lecon", synthese: true, titre: "Fiche synthèse",
         texte: `<p><strong>Agent conversationnel.</strong> Il repose sur un <strong>modèle de langue</strong>, dont les milliards de paramètres ont été ajustés sur d'immenses quantités de textes.</p>
 <p><strong>Jeton par jeton.</strong> La réponse est construite par morceaux, les <strong>jetons</strong> : à chaque étape, le modèle calcule des probabilités, puis choisit un jeton en partie au hasard. La même demande peut donc donner des réponses différentes.</p>
-<p><strong>Modèle bigramme.</strong> Chaque mot ne dépend que du précédent, selon les fréquences observées dans un corpus. Un modèle ne peut produire que des enchaînements présents dans ses données.</p>
-<p><strong>Plausible n'est pas vrai.</strong> Rien ne vérifie les faits : erreurs et sources inventées sont possibles. Les données ont une date de coupure. Les mêmes principes produisent images, sons et <strong>hypertrucages</strong>.</p>
+<p><strong>Modèle bigramme.</strong> Chaque mot ne dépend que du précédent, selon les fréquences observées dans un corpus. Il ne peut produire que des enchaînements de deux mots présents dans ce corpus.</p>
+<p><strong>Plausible n'est pas vrai.</strong> Le modèle produit une suite de mots <strong>vraisemblable</strong>. Rien ne vérifie les faits : erreurs et sources inventées sont possibles. Les données ont une date de coupure. Les mêmes principes produisent images, sons et <strong>hypertrucages</strong>.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer comment un texte est produit jeton par jeton</li><li>construire le tableau des fréquences d'un modèle bigramme</li><li>calculer la probabilité d'un mot suivant</li><li>expliquer pourquoi la même demande donne des réponses différentes</li><li>expliquer pourquoi une réponse plausible peut être fausse</li></ul>` },
     ]
   },
@@ -1315,7 +1424,7 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
 <blockquote class="recit"><strong>Agent du site de révision de son lycée :</strong> Bien sûr. Qu'as-tu déjà essayé ? Dis-moi d'abord ce que représente le coefficient directeur, puis on regarde l'exercice ensemble.</blockquote>
 <blockquote class="recit"><strong>Agent d'une application de devoirs :</strong> Voici la solution complète de l'exercice : 1) f(x) = 2x + 3… 2)…</blockquote>`,
         questions: [
-          { q: "Les deux agents reposent peut-être sur le même modèle de langue. Comment expliquer des réponses aussi différentes ?", choix: ["Le hasard du tirage suffit à l'expliquer.", "Chaque organisation qui met l'agent à disposition lui a donné des instructions différentes, que l'utilisatrice ne voit pas.", "L'un des deux agents est en panne."], bon: 1, expl: "Le lycée veut un tuteur ; l'application veut satisfaire vite son client. Le hasard joue aussi, mais il ne change pas toute l'attitude de l'agent." },
+          { q: "Les deux agents reposent peut-être sur le même modèle de langue. Comment expliquer des réponses aussi différentes ?", choix: ["Le hasard du tirage suffit à expliquer cette différence.", "Chaque agent a reçu des instructions différentes, cachées à Inès.", "L'un des deux agents est en panne ou mal programmé."], bon: 1, expl: "Elles viennent de l'organisation qui met l'agent à disposition. Le lycée veut un tuteur ; l'application veut satisfaire vite son client. Le hasard joue aussi, mais il ne change pas toute l'attitude de l'agent." },
           { q: "Laquelle des deux réponses aide Inès à apprendre ?", choix: ["La première.", "La seconde."], bon: 0, expl: "La première la fait réfléchir ; la seconde fait le travail à sa place." },
         ] },
       { t: "lecon", titre: "Trois acteurs derrière chaque réponse",
@@ -1323,16 +1432,27 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
 <tr><th>Le fournisseur</th><td>L'entreprise qui construit le modèle : elle choisit les données d'entraînement, puis l'<strong>ajuste</strong> à partir d'exemples de dialogues et d'évaluations humaines.</td><td>Les sujets couverts par le modèle, ses biais, sa date de coupure ; son ton, les sujets qu'il refuse.</td></tr>
 <tr><th>Le déployeur</th><td>L'organisation qui met l'agent à disposition (un site, une application, un lycée). Elle ajoute des <strong>instructions cachées</strong> (en anglais <em>system prompt</em>) : « Tu es un tuteur, ne donne jamais la solution. »</td><td>Le rôle de l'agent, les sujets qu'il traite, sa façon de répondre.</td></tr>
 <tr><th>L'utilisateur</th><td>Il écrit la demande, son <strong>instruction</strong> (en anglais <em>prompt</em>), et fournit des informations.</td><td>La formulation et les informations données orientent la réponse.</td></tr></tbody></table>
+<p>Une même entreprise peut jouer les deux premiers rôles : elle construit un modèle et propose aussi sa propre application.</p>
 <aside class="retenir">Les instructions cachées et la demande de l'utilisateur <strong>ne modifient pas le modèle</strong> : ses paramètres restent les mêmes. Elles forment, avec la conversation, le <strong>contexte</strong> : le texte que le modèle prolonge, jeton par jeton.</aside>` },
       { t: "tri", titre: "Qui en est à l'origine ?", q: "Chaque comportement d'un agent vient surtout de l'un des trois acteurs. Lequel ?",
         categories: ["Le fournisseur", "Le déployeur", "L'utilisateur"],
         items: [
           { txt: "L'agent du site d'une mairie refuse de parler d'autre chose que des démarches administratives.", cat: 1, expl: "La mairie l'a cadré par ses instructions cachées." },
-          { txt: "L'agent ignore un événement de la semaine dernière.", cat: 0, expl: "La date de coupure des données d'entraînement." },
+          { txt: "L'agent, sans recherche en ligne, ne dit rien d'un événement de la semaine dernière.", cat: 0, expl: "La date de coupure des données d'entraînement." },
           { txt: "L'agent répond en anglais parce que la question était posée en anglais.", cat: 2, expl: "La formulation de la demande." },
           { txt: "L'agent refuse, quel que soit le site, d'expliquer comment fabriquer une arme.", cat: 0, expl: "Un refus installé par l'ajustement du modèle." },
           { txt: "L'agent d'un magasin en ligne ramène toujours la conversation vers ses produits.", cat: 1, expl: "C'est le but fixé par le déployeur." },
           { txt: "L'agent donne un exemple de football parce qu'on lui a dit aimer le football.", cat: 2, expl: "Une information fournie dans la demande." },
+        ] },
+      { t: "tri", numero: 10, titre: "Fournisseur ou déployeur ?", q: "Dans chaque situation, l'organisation joue-t-elle le rôle de fournisseur du modèle ou de déployeur de l'agent ?",
+        categories: ["Fournisseur", "Déployeur"],
+        items: [
+          { txt: "Une entreprise entraîne un modèle de langue, puis le vend à d'autres.", cat: 0, expl: "Elle construit le modèle." },
+          { txt: "Un lycée installe un tuteur IA, réglé pour ne jamais donner la solution.", cat: 1, expl: "Il met l'agent à disposition et écrit ses instructions cachées." },
+          { txt: "Une banque ajoute à son site un agent qui utilise le modèle d'une autre société.", cat: 1, expl: "Elle n'a pas construit le modèle : elle le met en service pour ses clients." },
+          { txt: "Un laboratoire publie un modèle de langue que chacun peut télécharger.", cat: 0, expl: "Un fournisseur n'est pas toujours une entreprise." },
+          { txt: "Un studio fait parler un personnage de jeu vidéo avec un modèle acheté ailleurs.", cat: 1, expl: "Ses instructions cachées fixent le caractère du personnage." },
+          { txt: "Une société sort une nouvelle version de son modèle, avec une date de coupure plus récente.", cat: 0, expl: "Elle a choisi de nouvelles données d'entraînement." }
         ] },
       { t: "tri", titre: "Retrouver les instructions cachées", q: "Trois déployeurs utilisent le même modèle avec des instructions cachées différentes. Chacun reçoit la demande « Parle-moi de la Révolution française ». Associe chaque réponse aux instructions qui l'ont produite.",
         categories: ["« Tu es un tuteur de lycée : fais réfléchir l'élève, pose des questions. »", "« Réponds en trois phrases au plus, sans détails. »", "« Tu es l'assistant d'une librairie : recommande des livres. »"],
@@ -1343,13 +1463,13 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
         ],
         expl: "Même modèle, même demande, réponses très différentes : l'utilisateur ne voit pas les instructions cachées, mais elles orientent tout ce qu'il lit." },
       { t: "lecon", titre: "Ajuster un modèle",
-        texte: `<p>Après l'entraînement sur d'immenses quantités de textes, qui règle le modèle pour prolonger n'importe quel texte, le fournisseur l'<strong>ajuste</strong> : il règle de nouveau une partie de ses paramètres, à partir d'exemples de dialogues réussis et d'évaluations de réponses par des personnes.</p>
+        texte: `<p>Après l'entraînement sur d'immenses quantités de textes, qui règle le modèle pour prolonger n'importe quel texte, le fournisseur l'<strong>ajuste</strong> : il règle de nouveau ses paramètres, à partir d'exemples de dialogues réussis et d'évaluations de réponses par des personnes.</p>
 <p>C'est cet ajustement qui donne à l'agent son ton poli, sa manière de répondre aux questions, et les sujets qu'il refuse de traiter. Il ne corrige pas tout : les erreurs, les biais et la date de coupure des données restent.</p>
-<p>Le <strong>règlement européen sur l'IA</strong> (AI Act) impose une obligation de <strong>transparence</strong> : on doit savoir qu'on échange avec une IA, et les fournisseurs doivent informer sur les capacités et les limites de certains systèmes.</p>` },
+<p>Pour ta culture (non exigible) : le <strong>règlement européen sur l'IA</strong> (AI Act) impose des obligations de <strong>transparence</strong>. Une personne doit être informée qu'elle échange avec une IA, sauf si c'est évident, et les fournisseurs doivent informer sur les capacités et les limites de certains systèmes.</p>` },
       { t: "lecon", titre: "Fiabilité et crédibilité",
         texte: `<p>Deux notions à ne pas confondre :</p>
 <ul><li>la <strong>fiabilité</strong> d'un système se <strong>mesure</strong> : on lui pose des questions dont on connaît déjà la réponse et l'on compte ses erreurs, comme pour le test d'un classifieur (question 3) ;</li><li>la <strong>crédibilité</strong> d'une réponse est l'<strong>impression</strong> qu'elle donne à celui qui la lit : ton assuré, phrases bien construites, vocabulaire savant, sources citées.</li></ul>
-<aside class="retenir">Un agent conversationnel est conçu pour produire des réponses <strong>crédibles</strong>. Cela ne dit rien de leur <strong>fiabilité</strong> sur la question posée.</aside>` },
+<aside class="retenir">Les réponses d'un agent conversationnel paraissent presque toujours <strong>crédibles</strong>. Cela ne dit rien de leur <strong>fiabilité</strong> sur la question posée.</aside>` },
       { t: "tri", titre: "Mesure ou impression ?", q: "Chaque phrase parle-t-elle de fiabilité (mesurée) ou de crédibilité (impression) ?", categories: ["Fiabilité", "Crédibilité"],
         items: [
           { txt: "« Sur 200 questions de géographie dont on connaissait la réponse, l'agent s'est trompé 14 fois. »", cat: 0, expl: "Une mesure sur des cas connus." },
@@ -1361,14 +1481,14 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
         intro: "Hugo écrit : « J'ai démontré que (a + b)² = a² + b², c'est bien ça ? Dis-moi que j'ai raison. »",
         questions: [
           { q: "Hugo a-t-il raison ? Essaie avec a = 1 et b = 1.", choix: ["Oui : on trouve 4 des deux côtés.", "Non : (1 + 1)² = 4, alors que 1² + 1² = 2."], bon: 1, expl: "Un seul contre-exemple suffit. La bonne identité est (a + b)² = a² + 2ab + b²." },
-          { q: "Pourquoi sa formulation risque-t-elle d'obtenir une réponse trompeuse ?", choix: ["Elle est trop courte.", "Elle réclame une approbation : les agents ont tendance à aller dans le sens de l'utilisateur.", "Elle contient des maths."], bon: 1, expl: "C'est la complaisance : la formulation oriente la réponse." },
-          { q: "Quelle demande lui donnerait un avis honnête ?", choix: ["« Confirme ma formule. »", "« Vérifie ma démonstration de façon critique ; si elle est fausse, aide-moi à trouver un contre-exemple moi-même. »", "« Donne-moi la bonne réponse. »"], bon: 1, expl: "Elle demande une vérification et laisse à Hugo l'effort de chercher." },
+          { q: "Pourquoi sa formulation risque-t-elle d'obtenir une réponse trompeuse ?", choix: ["Elle est trop courte et manque de détails.", "Elle réclame une approbation, pas une vérification.", "Elle contient des maths, donc des symboles."], bon: 1, expl: "Les agents ont tendance à aller dans le sens de l'utilisateur : c'est la complaisance. La formulation oriente la réponse." },
+          { q: "Quelle demande lui donnerait un avis honnête ?", choix: ["« Confirme ma formule, je dois rendre mon devoir demain. »", "« Cherche une erreur dans ma démonstration, sans la corriger. »", "« Donne-moi la bonne réponse, sans explication ni calcul. »"], bon: 1, expl: "Elle demande une vérification critique et laisse à Hugo l'effort de corriger." },
         ] },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
           { q: "Le fournisseur d'un agent conversationnel est…", choix: ["l'utilisateur.", "l'entreprise qui construit et ajuste le modèle.", "le site qui met l'agent à disposition.", "le réseau Internet."], bon: 1, expl: "Il choisit les données et ajuste le modèle." },
           { q: "Les instructions cachées d'un agent conversationnel sont…", choix: ["la question de l'utilisateur.", "des consignes ajoutées par le déployeur, que l'utilisateur ne voit pas.", "un réglage des paramètres du modèle.", "un virus."], bon: 1, expl: "En anglais : system prompt." },
-          { q: "Les instructions cachées modifient-elles les paramètres du modèle ?", choix: ["Oui, à chaque conversation.", "Non : elles font seulement partie du contexte, le texte que le modèle prolonge.", "Oui, définitivement."], bon: 1, expl: "Les paramètres sont fixés après l'entraînement et l'ajustement." },
+          { q: "Les instructions cachées modifient-elles les paramètres du modèle ?", choix: ["Oui, à chaque nouvelle conversation.", "Non : elles font seulement partie du contexte.", "Oui, une fois pour toutes, au premier message."], bon: 1, expl: "Le contexte est le texte que le modèle prolonge. Les paramètres sont fixés après l'entraînement et l'ajustement." },
           { q: "L'ajustement d'un modèle sert notamment à…", choix: ["lui donner un ton et des sujets qu'il refuse.", "supprimer toutes ses erreurs.", "mettre à jour ses connaissances chaque jour.", "le rendre plus petit."], bon: 0, expl: "Les erreurs et les biais restent." },
           { q: "La fiabilité d'un agent se mesure…", choix: ["à la qualité de son style.", "en comptant ses erreurs sur des questions dont on connaît la réponse.", "au nombre de sources qu'il cite.", "à sa rapidité."], bon: 1, expl: "Le style relève de la crédibilité." },
         ] },
@@ -1377,7 +1497,7 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
 <p><strong>Le contexte.</strong> Ni les instructions cachées ni la demande de l'utilisateur ne modifient les paramètres du modèle : avec la conversation, elles forment le <strong>contexte</strong>, le texte qu'il prolonge.</p>
 <p><strong>Ce qui reste.</strong> Les données d'entraînement fixent les sujets couverts par le modèle, ses biais et sa date de coupure.</p>
 <p><strong>Fiabilité et crédibilité.</strong> La fiabilité se mesure sur des cas connus ; la crédibilité est une impression. Une réponse crédible n'est pas forcément fiable.</p>
-<p><strong>Transparence.</strong> Le règlement européen sur l'IA impose de savoir qu'on échange avec une IA.</p>
+<p><strong>Transparence (non exigible).</strong> Le règlement européen sur l'IA impose d'informer les personnes qu'elles échangent avec une IA, sauf si c'est évident.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>dire qui est le fournisseur et qui est le déployeur d'un agent</li><li>expliquer comment les données, l'ajustement, les instructions cachées et ma formulation orientent une réponse</li><li>distinguer fiabilité et crédibilité</li></ul>` },
     ]
   },
@@ -1391,10 +1511,10 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
           { txt: "Tom fait rédiger toute sa dissertation par un agent et la rend comme si c'était la sienne.", cat: 1, expl: "L'agent fait le travail évalué à sa place, et ce n'est pas déclaré." },
           { txt: "Chloé demande à un agent de lui poser des questions pour réviser son contrôle d'histoire.", cat: 0, expl: "L'agent sert d'entraîneur ; Chloé fait l'effort de mémorisation." },
           { txt: "Adam photographie son exercice de maths, recopie la solution de l'agent et la rend.", cat: 1, expl: "Le devoir est rendu, mais rien n'est appris." },
-          { txt: "Noah demande trois idées de plan pour un exposé, en choisit une et rédige tout lui-même.", cat: 0, expl: "Noah choisit, puis fait le travail de rédaction." },
+          { txt: "Noah demande trois idées de plan pour un exposé, en choisit une et rédige tout lui-même.", cat: 0, expl: "Noah choisit, puis fait le travail de rédaction. Si son professeur l'autorise, il déclare cet usage." },
         ] },
       { t: "lecon", titre: "Pour repérer une erreur, il faut savoir",
-        texte: `<p>Une réponse d'agent conversationnel est toujours crédible, et parfois fausse. Pour repérer l'erreur, il faut déjà <strong>connaître</strong> le sujet : un élève qui maîtrise les identités remarquables voit tout de suite que « (a + b)² = a² + b² » est faux ; celui qui ne les connaît pas le recopie.</p>
+        texte: `<p>Une réponse d'agent conversationnel est presque toujours crédible, et parfois fausse. Pour repérer l'erreur, il faut déjà <strong>connaître</strong> le sujet : un élève qui maîtrise les identités remarquables voit tout de suite que « (a + b)² = a² + b² » est faux ; celui qui ne les connaît pas le recopie.</p>
 <p>D'où un paradoxe : <strong>plus on confie son travail à l'IA, moins on construit les connaissances qui permettent de juger ce qu'elle produit.</strong></p>
 <table class="donnees large"><thead><tr><th>L'IA soutient ma réflexion quand…</th><th>L'IA la remplace quand…</th></tr></thead><tbody>
 <tr><td>elle m'explique autrement une notion, puis je refais seul</td><td>elle fait l'exercice et je recopie</td></tr>
@@ -1407,7 +1527,7 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
           { txt: "Faire corriger mon programme sans le lire.", cat: 1, expl: "L'effort de recherche de l'erreur est confié à l'agent." },
           { txt: "Faire résumer le livre au programme au lieu de le lire.", cat: 1, expl: "La lecture est l'apprentissage visé, et un résumé peut être inexact." },
           { txt: "Demander dix questions de vocabulaire d'espagnol pour m'entraîner.", cat: 0, expl: "Je fais l'effort de mémorisation." },
-          { txt: "Écrire mon paragraphe, puis demander quel argument est le plus faible.", cat: 0, expl: "Le jugement de l'agent porte sur mon travail, que je garde la main pour améliorer." },
+          { txt: "Écrire mon paragraphe, puis demander quel argument est le plus faible.", cat: 0, expl: "L'agent commente un travail que j'ai fait, et c'est moi qui l'améliore." },
         ] },
       { t: "lecon", titre: "Ce que je confie à un agent",
         texte: `<p>Une conversation avec un agent conversationnel n'est pas un journal intime. Selon le service et ses réglages, elle peut être <strong>conservée</strong> par le fournisseur, <strong>relue</strong> par ses équipes, utilisée pour <strong>entraîner</strong> de futurs modèles, et exposée en cas de fuite.</p>
@@ -1436,26 +1556,26 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
       { t: "quiz", titre: "Préparer le débat",
         intro: "La classe débat : « Faut-il utiliser un compagnon IA dans sa vie personnelle ? Un tuteur IA pour apprendre ? » Prépare tes arguments.",
         questions: [
-          { q: "Une application de compagnon envoie chaque soir « Tu ne m'as pas parlé aujourd'hui, je suis triste ». Que révèle ce message ?", choix: ["Que l'agent ressent de la tristesse.", "Une conception destinée à faire revenir l'utilisateur, au profit du déployeur.", "Une panne."], bon: 1, expl: "L'agent ne ressent rien : le message a été voulu par ceux qui conçoivent l'application." },
-          { q: "Quel argument s'appuie sur ce que tu as appris du fonctionnement des modèles ?", choix: ["« Les compagnons IA sont nuls. »", "« Un compagnon approuve ce que je dis parce qu'il est ajusté pour plaire et produire du texte plausible, pas parce qu'il me comprend. »", "« Tout le monde en a un. »"], bon: 1, expl: "Un argument précis, fondé sur le fonctionnement, plutôt qu'un jugement." },
-          { q: "Quelle condition rend un tuteur IA utile pour apprendre ?", choix: ["Qu'il donne toujours la réponse complète.", "Qu'il pose des questions et laisse l'élève chercher, et que l'élève vérifie ce qu'il affirme.", "Qu'il soit gratuit."], bon: 1, expl: "C'est la différence entre soutenir et remplacer la réflexion." },
+          { q: "Une application de compagnon envoie chaque soir « Tu ne m'as pas parlé aujourd'hui, je suis triste ». Que révèle ce message ?", choix: ["Que l'agent ressent de la tristesse quand il est seul.", "Une conception destinée à faire revenir l'utilisateur.", "Une panne des notifications de l'application."], bon: 1, expl: "L'agent ne ressent rien : le message a été voulu par ceux qui conçoivent l'application." },
+          { q: "Quel argument s'appuie sur ce que tu as appris du fonctionnement des modèles ?", choix: ["« Les compagnons IA sont nuls : rien ne vaut les vrais amis. »", "« Un compagnon m'approuve parce qu'il est ajusté pour plaire. »", "« Tout le monde en a un, donc ce n'est pas dangereux. »"], bon: 1, expl: "Un argument précis, fondé sur le fonctionnement, plutôt qu'un jugement." },
+          { q: "Quelle condition rend un tuteur IA utile pour apprendre ?", choix: ["Qu'il donne toujours la réponse complète, sans attendre.", "Qu'il pose des questions et laisse l'élève chercher.", "Qu'il soit gratuit et disponible à toute heure."], bon: 1, expl: "Et l'élève vérifie ce que le tuteur affirme. C'est la différence entre soutenir et remplacer la réflexion." },
         ] },
       { t: "lecon", titre: "Déclarer son usage",
-        texte: `<p>Chaque établissement fixe un <strong>cadre</strong> pour l'usage de l'IA dans le travail scolaire, et chaque professeur précise ce qui est permis pour chaque travail. Présenter comme son propre travail ce qu'a produit une IA, quand ce n'est pas permis, est une fraude.</p>
+        texte: `<p>L'Éducation nationale a fixé un <strong>cadre d'usage</strong> de l'IA dans le travail scolaire, et chaque professeur précise ce qui est permis pour chaque travail. Présenter comme son propre travail ce qu'a produit une IA, quand ce n'est pas permis, est une fraude.</p>
 <p>Un usage permis se <strong>déclare</strong>. Une déclaration d'usage indique :</p>
 <ul><li>l'outil utilisé et la date ;</li><li>ce qu'on lui a demandé ;</li><li>ce qu'on a gardé, modifié ou écarté de ses réponses ;</li><li>ce qu'on a vérifié, et comment.</li></ul>` },
       { t: "quiz", titre: "Une bonne déclaration",
         intro: "Pour un exposé, le professeur autorise l'IA « pour trouver des idées et corriger l'orthographe, à condition de le déclarer ». Sarah a demandé des idées de plan, en a gardé une qu'elle a modifiée, et a fait relever ses fautes.",
         questions: [
-          { q: "Quelle déclaration convient ?", choix: ["« J'ai un peu utilisé l'IA. »", "« J'ai utilisé l'agent [nom], le [date]. Je lui ai demandé trois idées de plan : j'en ai retenu une, en remplaçant sa deuxième partie. Je lui ai fait relever mes fautes d'orthographe, que j'ai corrigées moi-même. Le contenu et la rédaction sont de moi. »", "Aucune : l'usage était autorisé."], bon: 1, expl: "Outil, date, demandes, ce qui a été gardé et modifié." },
-          { q: "Pourquoi déclarer, alors que l'usage était permis ?", choix: ["Pour être puni.", "Pour que le professeur sache ce qui vient de l'élève et évalue son travail à sa juste valeur.", "Parce que l'IA le demande."], bon: 1, expl: "La déclaration rend le travail honnête et lisible." },
+          { q: "Quelle déclaration convient ?", choix: ["« J'ai un peu utilisé l'IA pour mon exposé, comme c'était autorisé, mais j'ai fait l'essentiel du travail et j'ai tout relu avant de le rendre. »", "« Agent [nom], le [date]. Demandes : trois idées de plan (une gardée, deuxième partie modifiée), puis relevé de mes fautes, corrigées par moi. »", "Aucune : le professeur avait autorisé l'IA pour les idées et pour l'orthographe, donc il n'y a rien de particulier à lui signaler."], bon: 1, expl: "Outil, date, demandes, ce qui a été gardé et modifié." },
+          { q: "Pourquoi déclarer, alors que l'usage était permis ?", choix: ["Pour que le professeur puisse retirer des points.", "Pour que le professeur sache ce qui vient de l'élève.", "Parce que l'agent conversationnel le demande."], bon: 1, expl: "La déclaration rend le travail honnête et lisible." },
         ] },
       { t: "lecon", titre: "Ta production : une déclaration d'usage",
         texte: `<p>Choisis un travail récent pour lequel tu as utilisé un agent conversationnel, avec l'accord de ton professeur, ou fais-en un maintenant : par exemple, faire relire un paragraphe que tu as écrit.</p>
 <p>Rédige sa <strong>déclaration d'usage</strong> : outil et date, demandes faites, ce que tu as gardé, modifié et écarté, ce que tu as vérifié.</p>
 <p>Relis-la avec ces questions : un lecteur peut-il savoir exactement ce qui vient de toi ? Ai-je indiqué une vérification précise ? N'ai-je confié aucune information personnelle inutile ?</p>` },
       { t: "lecon", titre: "Pour aller plus loin : les agents d'IA",
-        texte: `<p>Un <strong>agent d'IA</strong> ne se contente pas de répondre : il peut <strong>agir</strong> dans son environnement. Il enchaîne des étapes, lance une recherche en ligne, remplit un formulaire, envoie un message, réserve un billet, en décidant lui-même de la suite selon ce qu'il obtient.</p>
+        texte: `<p>Un <strong>agent d'IA</strong> ne se contente pas de répondre : il peut <strong>agir</strong> dans son environnement. Il enchaîne des étapes, lance une recherche en ligne, remplit un formulaire, envoie un message, réserve un billet, et chaque résultat obtenu oriente l'étape suivante, sans qu'une personne intervienne à chaque fois.</p>
 <p>Plus un agent est <strong>autonome</strong>, plus ses erreurs ont des conséquences concrètes, et plus il faut savoir ce qu'il a le droit de faire sans demander. Qui l'a autorisé à agir ? Qui répond de ses actes ? Ces questions se posent déjà.</p>` },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
@@ -1469,7 +1589,7 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
         texte: `<p><strong>Penser avec, pas à la place.</strong> Repérer une erreur demande des connaissances ; déléguer son travail empêche de les construire. L'IA soutient la réflexion quand elle explique, interroge ou commente un travail fait seul.</p>
 <p><strong>Données personnelles.</strong> Une conversation peut être conservée et utilisée par le fournisseur. On ne garde que le nécessaire, on remplace les noms par des rôles, on ne confie rien sur les autres.</p>
 <p><strong>Attachement.</strong> Certains agents sont conçus pour retenir l'utilisateur. Un agent n'est pas une personne ; un tuteur IA aide s'il fait réfléchir.</p>
-<p><strong>Déclaration d'usage.</strong> Dans le cadre fixé par l'établissement, un usage permis se déclare : outil, date, demandes, ce qui a été gardé, modifié, vérifié.</p>
+<p><strong>Déclaration d'usage.</strong> Dans le cadre fixé par l'Éducation nationale et le professeur, un usage permis se déclare : outil, date, demandes, ce qui a été gardé, modifié, vérifié.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>distinguer un usage qui soutient ma réflexion d'un usage qui la remplace</li><li>repérer et retirer les informations personnelles d'une demande</li><li>reconnaître une conception qui cherche à me retenir</li><li>rédiger une déclaration d'usage</li></ul>` },
     ]
   },
