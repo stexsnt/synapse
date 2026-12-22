@@ -539,6 +539,11 @@ dialog.projection form { margin-top: 1.2rem; }
 .arbre-res p { margin: .5rem 0 0; }
 .arbre-t { font-size: .9rem; margin: 0; }
 .arbre-t td, .arbre-t th { padding: .3rem .45rem; }
+.mot-court { display: none; text-decoration: none; }
+@media (max-width: 520px) {
+  .arbre-t .mot-long { display: none; } .arbre-t .mot-court { display: inline; }
+  .arbre-t td, .arbre-t th { padding: .3rem .3rem; }
+}
 .seuil-w { padding: 1rem; border-radius: 16px; background: var(--carte); border: 2px solid var(--trait); }
 .seuil-axe { position: relative; height: 7.5rem; margin: .6rem .6rem 1.6rem; border-bottom: 2px solid var(--encre); }
 .seuil-axe i { position: absolute; width: .95rem; height: .95rem; margin-left: -.475rem; }

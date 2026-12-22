@@ -865,7 +865,8 @@ function widgetArbre(z, e) {
     let fautesTest = [], errT = 0, fp = 0, fn = 0;
     if (voirTest) D.test.forEach((p, k) => { const d = decider(F, p); if (d !== p[2]) { fautesTest.push(k); errT++; if (d === 0) fp++; else fn++; } });
     $("svg", z).innerHTML = zones + R.fond + traits + R.axes + R.points(D.entrainement, false) + (voirTest ? R.points(D.test, true, fautesTest) : "");
-    $(".arbre-res", z).innerHTML = `<div class="defile"><table class="donnees arbre-t"><thead><tr><th>Branche</th><th>${h(D.etiquettes[0])}s</th><th>${h(D.etiquettes[1])}s</th><th>Décision</th><th>Erreurs</th></tr></thead><tbody>${F.map(x => `<tr><td>${h(x.chemin)}</td><td>${x.np}</td><td>${x.nn}</td><td>${h(D.etiquettes[x.dec])}</td><td>${x.dec === 0 ? x.nn : x.np}</td></tr>`).join("")}</tbody></table></div>
+    const court = (m, fin) => `<span class="mot-long">${h(m + fin)}</span><abbr class="mot-court" title="${h(m + fin)}">${h(m.slice(0, 5))}.</abbr>`;
+    $(".arbre-res", z).innerHTML = `<div class="defile"><table class="donnees arbre-t"><thead><tr><th>Branche</th><th>${court(D.etiquettes[0], "s")}</th><th>${court(D.etiquettes[1], "s")}</th><th>Décision</th><th>Erreurs</th></tr></thead><tbody>${F.map(x => `<tr><td>${h(x.chemin)}</td><td>${x.np}</td><td>${x.nn}</td><td>${court(D.etiquettes[x.dec], "")}</td><td>${x.dec === 0 ? x.nn : x.np}</td></tr>`).join("")}</tbody></table></div>
       <p><strong>${err} erreur${err > 1 ? "s" : ""}</strong> sur les ${D.entrainement.length} exemples d'entraînement.${voirTest ? `<br><strong>${errT} erreur${errT > 1 ? "s" : ""}</strong> sur les ${D.test.length} nouveaux messages (entourés en rouge s'ils sont mal classés).` : ""}</p>`;
   };
   z.addEventListener("change", ev => {
