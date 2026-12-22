@@ -1012,7 +1012,7 @@ ${ARBRE_HTML}
         questions: [
           { q: "Combien d'erreurs l'arbre fait-il sur les 8 nouveaux messages ?", choix: ["0", "2", "5"], bon: 1, expl: "Aucune erreur à l'entraînement, mais 2 au test." },
           { q: "Décoche les deux seconds tests pour ne garder que « liens ≥ 4 ». Combien d'erreurs sur les nouveaux messages ?", choix: ["2", "4", "8"], bon: 1, expl: "L'arbre à deux niveaux reste meilleur : 2 erreurs au lieu de 4." },
-          { q: "Le nouveau message indésirable à 1 lien et 3 majuscules est classé légitime. Pourquoi ?", choix: ["Parce que l'arbre a été mal programmé à l'étape précédente.", "Parce qu'aucun indésirable de l'entraînement ne lui ressemblait.", "Parce que les nouveaux messages ont été mal étiquetés."], bon: 1, expl: "Il a peu de liens et peu de majuscules. Un modèle ne peut reproduire que ce que contiennent ses exemples. Une arnaque discrète, comme celle du colis, lui échappe." },
+          { q: "Le nouveau message indésirable à 1 lien et 3 majuscules est classé légitime. Pourquoi ?", choix: ["Parce que l'arbre a été mal programmé à l'étape précédente.", "Parce qu'aucun indésirable de l'entraînement ne lui ressemblait.", "Parce que les nouveaux messages ont été mal étiquetés."], bon: 1, expl: "Il a peu de liens et peu de majuscules. Un modèle peut classer des messages nouveaux, mais il se trompe davantage quand ils ressemblent peu à ses exemples. Une arnaque discrète, comme celle du colis, lui échappe." },
         ] },
       { t: "code", titre: "L'arbre en Python", d: 2,
         caches: ["classer(4, 0)", "classer(0, 5)", "classer(3, 4)", "classer(10, 1)"],
