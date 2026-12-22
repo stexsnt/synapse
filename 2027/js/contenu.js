@@ -31,10 +31,13 @@ const COURRIELS = {
   etiquettes: ["indésirable", "légitime"],
   entrainement: [[6, 5, 0], [8, 7, 0], [5, 2, 0], [9, 4, 0], [4, 6, 0], [7, 1, 0], [2, 8, 0], [10, 9, 0],
                  [0, 0, 1], [1, 2, 1], [2, 1, 1], [3, 3, 1], [0, 4, 1], [1, 1, 1], [3, 0, 1], [5, 0, 1]],
-  test: [[6, 0, 1], [4, 2, 1], [1, 3, 0], [7, 6, 0], [3, 9, 0], [2, 2, 1], [0, 1, 1], [8, 3, 0]]
+  test: [[6, 0, 1], [4, 2, 1], [1, 3, 0], [7, 6, 0], [3, 9, 0], [3, 1, 1], [0, 3, 1], [8, 3, 0]]
 };
 const TABLE_COURRIELS = `<table class="donnees"><thead><tr><th>Message</th><th>Liens</th><th>Mots en majuscules</th><th>Étiquette</th></tr></thead><tbody>${
   COURRIELS.entrainement.map((p, k) => `<tr><td>${k + 1}</td><td>${p[0]}</td><td>${p[1]}</td><th>${COURRIELS.etiquettes[p[2]]}</th></tr>`).join("")}</tbody></table>`;
+
+const TABLE_TEST = `<table class="donnees"><thead><tr><th>Nouveau message</th><th>Liens</th><th>Mots en majuscules</th><th>Étiquette</th></tr></thead><tbody>${
+  COURRIELS.test.map((p, k) => `<tr><td>${"ABCDEFGH"[k]}</td><td>${p[0]}</td><td>${p[1]}</td><th>${COURRIELS.etiquettes[p[2]]}</th></tr>`).join("")}</tbody></table>`;
 
 const EXEMPLES_PY = `# Messages d'entraînement : (nombre de liens, mots en majuscules, étiquette)
 EXEMPLES = [
@@ -45,7 +48,7 @@ EXEMPLES = [
 `;
 const TEST_PY = `# Nouveaux messages, mis de côté pour le test
 TEST = [(6, 0, "légitime"), (4, 2, "légitime"), (1, 3, "indésirable"), (7, 6, "indésirable"),
-        (3, 9, "indésirable"), (2, 2, "légitime"), (0, 1, "légitime"), (8, 3, "indésirable")]
+        (3, 9, "indésirable"), (3, 1, "légitime"), (0, 3, "légitime"), (8, 3, "indésirable")]
 `;
 const ARBRE_PY = `def classer(liens, majuscules):
     if liens >= 4:
@@ -1039,6 +1042,15 @@ for (liens, majuscules, etiquette) in TEST:
 print(erreurs, "erreurs")`,
         attendu: "Erreur : 4 2\nErreur : 1 3\n2 erreurs",
         expl: "Le programme parcourt les 8 messages de test et affiche ceux que l'arbre classe mal : un message légitime à 4 liens et 2 majuscules, et l'indésirable discret à 1 lien et 3 majuscules." },
+      { t: "quiz", numero: 13, titre: "Règle écrite ou arbre ?", doc: TABLE_TEST,
+        intro: "Au chapitre 3.1, une règle écrite à la main classait un message « indésirable » s'il avait au moins 3 liens ou au moins 3 mots en majuscules. Applique-la aux 8 nouveaux messages, puis compare avec l'arbre.",
+        questions: [
+          { q: "Quels messages légitimes la règle écrite bloque-t-elle à tort ?", choix: ["A et B seulement", "A, B, F et G", "C, D, E et H"], bon: 1, expl: "A, B et F ont au moins 3 liens ; G a 3 mots en majuscules." },
+          { q: "Combien d'erreurs la règle écrite fait-elle en tout sur ces 8 messages ?", choix: ["2", "4", "6"], bon: 1, expl: "Elle classe bien les quatre indésirables, mais bloque les quatre messages légitimes." },
+          { q: "Sur les mêmes messages, l'arbre fait 2 erreurs. Lequel des deux filtres retenir ?", choix: ["La règle écrite", "L'arbre", "Les deux se valent"], bon: 1, expl: "2 erreurs au lieu de 4. Sur les 16 messages d'entraînement aussi, l'arbre faisait mieux : 0 erreur au lieu de 4." },
+          { q: "Pourquoi l'arbre fait-il mieux ici ?", choix: ["Ses seuils ont été choisis à partir de messages étiquetés.", "Il comprend le sens des messages, contrairement à la règle.", "Un arbre fait toujours moins d'erreurs qu'une règle écrite."], bon: 0, expl: "Les seuils de la règle venaient d'une intuition. Une règle écrite bien choisie peut aussi être très bonne." },
+          { q: "Peut-on affirmer que l'arbre sera meilleur sur tous les messages à venir ?", choix: ["Oui, puisqu'il a gagné deux fois.", "Non : 8 messages de test, c'est trop peu pour en être sûr.", "Oui, car ses paramètres ne changent plus."], bon: 1, expl: "Il faudrait un test sur bien plus de messages, variés et récents." }
+        ] },
       { t: "quiz", titre: "QCM d'auto-évaluation",
         questions: [
           { q: "Dans un arbre de décision, chaque test compare…", choix: ["deux exemples entre eux.", "une caractéristique à un seuil.", "une étiquette à une autre.", "deux modèles."], bon: 1, expl: "« liens ≥ 4 », par exemple." },
