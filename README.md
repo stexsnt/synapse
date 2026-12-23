@@ -14,6 +14,8 @@ qui doit succéder à SNT en seconde, organisé en cinq questions autour du parc
 https://stexsnt.github.io/synapse/2027/. Depuis le 23 décembre 2026, le portail et les autres sites renvoient vers elle.
 
 - L'ancienne version (SNT), à la racine du dépôt, reste en ligne sans évolution ; son pied de page renvoie vers la version 2027, qui ne pointe plus vers elle.
+- « À programmer sur Mue » : onze chapitres renvoient, dans leur bilan, au parcours IA & Informatique de Mue (`SUR_MUE` dans `2027/js/contenu.js`).
+  Le numéro d'étape compte à partir de 0 : à revoir si une étape est insérée au milieu d'un chapitre de Mue.
 - `2027/prof.html` : espace professeur propre à cette version. Les codes des élèves commencent par `SYN2` (réglage `prefixe` de
   `SYNAPSE_CONF`), ceux de l'ancienne version par `SYN1` : chaque espace ne lit que les siens et garde ses classes à part.
   `2027/js/preparer.js` y construit le tableau « Préparer une séance » à partir du contenu.

@@ -13,6 +13,22 @@
      quiz avec widget "seuil" (seuil: { scores: [[score, 0 | 1]], etiquettes, min, max, depart })
    ============================================================ */
 
+/* « À programmer sur Mue » : proposé au bilan des chapitres qui ont un prolongement dans le parcours IA & Informatique de Mue.
+   Chapitre de Synapse : [chapitre/étape de Mue (l'étape compte à partir de 0), ce qu'on y fait]. */
+const SUR_MUE = {
+  "c1.1": ["i1/0", "Coder une image et un message, repérer une erreur de transmission."],
+  "c1.2": ["i2/0", "Éclaircir une image, en réduire la précision, calculer combien de photos tiennent sur une clé."],
+  "c1.3": ["i2/7", "Filtrer une table de stations de vélos et trouver la plus remplie."],
+  "c2.2": ["i3/0", "Trouver l'utilisateur le plus proche, puis écrire la recommandation complète."],
+  "c2.4": ["i3/4", "Compter les comparaisons d'une recherche et construire un index."],
+  "c3.1": ["i4/0", "Une montre qui détecte les chutes : le programme cherche lui-même le meilleur seuil."],
+  "c3.2": ["i4/3", "Faire chercher au programme le premier test d'un arbre."],
+  "c3.3": ["i4/6", "Programmer un neurone à plusieurs entrées."],
+  "c3.4": ["i4/5", "Faire passer à un modèle son « vrai examen », puis compter fausses alertes et chutes manquées."],
+  "c4.1": ["i5/0", "Apprendre les enchaînements de mots d'une recette, puis écrire des phrases au hasard."],
+  "c5.3": ["i6/0", "Calculer la durée d'une attaque, casser le chiffre de César, repérer un faux expéditeur."]
+};
+
 const SYNAPSE_CONF = {
   cle: "synapse.2027",
   prefixe: "SYN2",

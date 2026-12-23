@@ -1095,6 +1095,13 @@ function etapeNeurone(z, c, i, e) {
   dessiner();
 }
 
+/* Lien vers le prolongement en Python sur Mue (version 2027 : SUR_MUE dans contenu.js). */
+function surMue(c) {
+  const m = typeof SUR_MUE !== "undefined" && SUR_MUE[c.id];
+  return m ? `<aside class="sur-mue"><p class="sur-mue-titre">À programmer sur Mue</p><p>${h(m[1])}</p><p class="muet">Facultatif. À faire si tu connais déjà les fonctions et les boucles en Python.</p>
+    <a href="https://stexsnt.github.io/python-lycee/#/c/${m[0]}" target="_blank" rel="noopener">Ouvrir l'exercice sur Mue</a></aside>` : "";
+}
+
 function vueFin(c, parc) {
   const a = avancement(c), s = etoilesChap(c);
   const tous = PARCOURS.flatMap(p => p.chapitres).filter(dispo), suite = tous[tous.indexOf(c) + 1];
@@ -1103,6 +1110,7 @@ function vueFin(c, parc) {
     ${a.fini ? `<h1>Chapitre terminé : un neurone de plus s'allume.</h1><p class="bilan-etoiles">${s.n} / ${s.max} <span class="etoiles">★</span></p><p class="prose">${s.n === s.max ? "Toutes les étoiles : rien à redire." : "Pour gagner les étoiles manquantes, refais les étapes concernées un autre jour, de mémoire et du premier coup."}</p>`
       : `<h1>Il reste ${a.n - a.f} étape${a.n - a.f > 1 ? "s" : ""} dans ce chapitre.</h1>`}
     <ol class="recap">${c.etapes.map((e, i) => { const f = S.faits[idEtape(c, i)]; return `<li class="${f ? "fait" : ""}"><a href="#/c/${c.id}/${i}">${h(e.titre || NOMS_ETAPES[e.t])}</a>${f ? (e.t === "lecon" ? `<span class="muet">lue</span>` : etoilesHtml(f.e)) : `<span class="muet">à faire</span>`}</li>`; }).join("")}</ol>
+    ${surMue(c)}
     <div class="actions fin">${a.fini && suite ? `<a class="btn" href="#/c/${suite.id}/0">Chapitre suivant : ${h(suite.titre)}</a>` : !a.fini ? `<a class="btn" href="#/c/${c.id}/${premierAFaire(c)}">Reprendre le chapitre</a>` : ""}<a class="btn secondaire" href="#/">Retour au parcours</a></div>
   </article>`;
 }

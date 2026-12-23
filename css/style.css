@@ -83,6 +83,10 @@ main { max-width: 1120px; margin: 0 auto; padding: clamp(1.2rem, 3vw, 2.5rem) cl
 .btn.danger { color: var(--corail); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .9rem 0; }
 .actions.fin { margin-top: 2rem; }
+.sur-mue { margin-top: 1.8rem; padding: 1rem 1.2rem; border: 2px solid var(--trait); border-left: 6px solid #12805C; border-radius: 12px; background: var(--carte); max-width: 42rem; }
+.sur-mue p { margin: 0 0 .4rem; }
+.sur-mue-titre { font-weight: 700; font-size: 1.15rem; }
+.sur-mue a { font-weight: 700; }
 
 /* Éditeur et console */
 .ed { display: flex; border: 1px solid var(--ed-bord); background: var(--ed-fond); border-radius: 14px; overflow: hidden; font: 15px/1.6 var(--mono); }
