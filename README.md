@@ -13,7 +13,7 @@ Le Conseil supérieur des programmes a publié le 11 décembre 2026 un projet de
 qui doit succéder à SNT en seconde, organisé en cinq questions autour du parcours des données. Le dossier `2027/` en est l'adaptation, à l'adresse
 https://stexsnt.github.io/synapse/2027/. Depuis le 23 décembre 2026, le portail et les autres sites renvoient vers elle.
 
-- L'ancienne version (SNT), à la racine du dépôt, reste en ligne sans évolution ; chaque version renvoie à l'autre en pied de page.
+- L'ancienne version (SNT), à la racine du dépôt, reste en ligne sans évolution ; son pied de page renvoie vers la version 2027, qui ne pointe plus vers elle.
 - `2027/prof.html` : espace professeur propre à cette version. Les codes des élèves commencent par `SYN2` (réglage `prefixe` de
   `SYNAPSE_CONF`), ceux de l'ancienne version par `SYN1` : chaque espace ne lit que les siens et garde ses classes à part.
   `2027/js/preparer.js` y construit le tableau « Préparer une séance » à partir du contenu.

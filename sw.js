@@ -5,7 +5,7 @@
      et cache en secours quand il n'y a pas de connexion.
    À l'installation, seuls les fichiers absents du cache sont téléchargés.
    Si Pyodide est mis à jour, changer CACHE_PY ci-dessous, dans les quatre sites. */
-const CACHE = "synapse-v22", CACHE_PY = "pyodide-314";
+const CACHE = "synapse-v23", CACHE_PY = "pyodide-314";
 const BASE = ["./", "2027/", "2027/index.html", "2027/js/contenu.js", "2027/js/lexique.js", "2027/presentation.html", "2027/prof.html", "2027/js/preparer.js", "2027/manifest.webmanifest", "index.html", "prof.html", "css/style.css", "js/contenu.js", "js/lexique.js", "js/moteur.js", "js/bilan.js", "js/app.js", "js/prof.js", "js/confort.js", "js/prof-plus.js", "js/qrcode.min.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png", "polices/sora-latin-700-normal.woff2", "polices/sora-latin-800-normal.woff2", "polices/atkinson-hyperlegible-latin-400-normal.woff2", "polices/atkinson-hyperlegible-latin-400-italic.woff2", "polices/atkinson-hyperlegible-latin-700-normal.woff2", "polices/jetbrains-mono-latin-400-normal.woff2", "polices/jetbrains-mono-latin-700-normal.woff2"];
 const PY = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"].map(f => "/pyodide/" + f);
 const remplir = (nom, liste) => caches.open(nom).then(c => Promise.all(liste.map(u => c.match(u).then(h => h || c.add(u).catch(() => {}))))).catch(() => {});
