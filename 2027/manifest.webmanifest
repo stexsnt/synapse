@@ -1,0 +1,25 @@
+{
+  "name": "Synapse 2027, IA et informatique en seconde",
+  "short_name": "Synapse 2027",
+  "description": "Dix-neuf chapitres pour comprendre les données et l'intelligence artificielle en seconde.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F4FB",
+  "theme_color": "#F5F4FB",
+  "icons": [
+    {
+      "src": "../icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -7,15 +7,18 @@ aucune donnée transmise. Le moteur est celui du site Mue (stexsnt/python-lycee)
 
 Les évaluations du livret et leurs corrigés ne sont volontairement pas publiés sur le site.
 
-## Version pilote du programme 2027 (dossier `2027/`)
+## Synapse 2027 (dossier `2027/`), la version mise en avant
 
 Le Conseil supérieur des programmes a publié le 11 décembre 2026 un projet de programme pour l'enseignement d'intelligence artificielle et informatique,
-qui doit succéder à SNT en seconde, organisé en cinq
-questions autour du parcours des données. Le dossier `2027/` en est une version pilote, en ligne à l'adresse
-https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
+qui doit succéder à SNT en seconde, organisé en cinq questions autour du parcours des données. Le dossier `2027/` en est l'adaptation, à l'adresse
+https://stexsnt.github.io/synapse/2027/. Depuis le 23 décembre 2026, le portail et les autres sites renvoient vers elle.
 
-- Les deux sites restent en parallèle : le site principal pour le programme actuel, `2027/` pour la rentrée 2027.
-  Le site principal y renvoie discrètement (pied de page et espace professeur), sans lien sur l'accueil.
+- L'ancienne version (SNT), à la racine du dépôt, reste en ligne sans évolution ; chaque version renvoie à l'autre en pied de page.
+- `2027/prof.html` : espace professeur propre à cette version. Les codes des élèves commencent par `SYN2` (réglage `prefixe` de
+  `SYNAPSE_CONF`), ceux de l'ancienne version par `SYN1` : chaque espace ne lit que les siens et garde ses classes à part.
+  `2027/js/preparer.js` y construit le tableau « Préparer une séance » à partir du contenu.
+- `2027/documents/guide-prise-en-main.pdf` : guide de prise en main, sans aucun corrigé, produit par `gen27.js` comme le guide complet.
+- 19 chapitres, 230 étapes, un problème par chapitre (étape `probleme` : tableaux vérifiés, puis texte à rédiger).
 - Question 3 rédigée (chapitres 3.1 à 3.4) : règles écrites et paramètres ajustés, arbre de décision,
   neurone (somme pondérée et seuil), tableau d'erreurs et biais.
 - Question 4 rédigée (chapitres 4.1 à 4.3) : génération jeton par jeton et modèle bigramme, fournisseur,
@@ -33,8 +36,6 @@ https://stexsnt.github.io/synapse/2027/, sans effet sur le site principal.
 - Les cinq questions sont rédigées.
 - `2027/documents/livret-eleve.pdf` : livret de l'élève de cette version (sans réponses), lié depuis l'accueil 2027.
   Le guide de l'enseignant, avec toutes les réponses, et les évaluations ne sont pas publiés.
-- À faire avant la rentrée 2027 : un espace professeur propre à cette version (les codes élèves actuels sont
-  lus par rapport aux chapitres du site principal).
 - `2027/js/contenu.js` et `2027/js/lexique.js` contiennent le contenu ; le moteur (`js/app.js`, `js/moteur.js`,
   `js/bilan.js`, `css/style.css`) est celui du site principal, réglé par la constante `SYNAPSE_CONF`.
 - La progression est enregistrée sous une clé distincte (`synapse.2027`) : elle ne se mélange pas à celle du site principal.

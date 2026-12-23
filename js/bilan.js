@@ -7,7 +7,9 @@ function niveau(xp) {
 }
 
 const SEL_BILAN = "synapse-2026-neurones";
-const RE_BILAN = /SYN1\.[A-Za-z0-9_-]+\.[a-z0-9]+/g;
+// Préfixe des codes : SYN1 pour le site principal, SYN2 pour la version 2027 (SYNAPSE_CONF.prefixe).
+const PREFIXE_BILAN = (typeof SYNAPSE_CONF !== "undefined" && SYNAPSE_CONF.prefixe) || "SYN1";
+const RE_BILAN = new RegExp(PREFIXE_BILAN + "\\.[A-Za-z0-9_-]+\\.[a-z0-9]+", "g");
 function hacher(s) {
   let h = 0x811c9dc5;
   for (const c of unescape(encodeURIComponent(s))) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
@@ -41,10 +43,10 @@ function coderBilan(etat, date) {
     if (/[1-3]/.test(s)) f[c.id] = s;
   });
   const corps = versB64(JSON.stringify({ p: etat.pseudo, c: normClasse(etat.classe) || undefined, d: date, x: etat.xp, s: etat.serie.n, f }));
-  return `SYN1.${corps}.${hacher(corps + SEL_BILAN)}`;
+  return `${PREFIXE_BILAN}.${corps}.${hacher(corps + SEL_BILAN)}`;
 }
 function decoderBilan(code) {
-  const m = String(code).match(/^SYN1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/);
-  if (!m || hacher(m[1] + SEL_BILAN) !== m[2]) return null;
-  try { const o = JSON.parse(depuisB64(m[1])); return o && typeof o.f === "object" && typeof o.x === "number" ? o : null; } catch (e) { return null; }
+  const m = String(code).match(/^(SYN\d)\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/);
+  if (!m || m[1] !== PREFIXE_BILAN || hacher(m[2] + SEL_BILAN) !== m[3]) return null;
+  try { const o = JSON.parse(depuisB64(m[2])); return o && typeof o.f === "object" && typeof o.x === "number" ? o : null; } catch (e) { return null; }
 }

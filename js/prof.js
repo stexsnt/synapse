@@ -1,8 +1,8 @@
 "use strict";
 /* Espace professeur : plusieurs classes, tout est calculé et conservé dans ce navigateur. Rien n'est envoyé.
-   Fichier identique sur Mue et Synapse : le site est reconnu au préfixe des codes. */
+   Le site est reconnu au préfixe des codes : SYN1 (site principal) ou SYN2 (version 2027). Chacun garde ses classes à part. */
 const PREFIXE = RE_BILAN.source.slice(0, 4);
-const SITE = PREFIXE === "SYN1" ? "synapse" : "mue";
+const SITE = PREFIXE === "SYN2" ? "synapse-2027" : "synapse", NOM_SITE = PREFIXE === "SYN2" ? "Synapse 2027" : "Synapse";
 const CLE_V1 = SITE + ".prof.v1", CLE = SITE + ".prof.v2", SANS = "";
 const $ = (s, r = document) => r.querySelector(s);
 const h = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -72,7 +72,7 @@ function manquants(cl) {
 
 /* ---------- Affichage ---------- */
 const selFiltre = () => `<label for="filtre" class="en-ligne">Afficher</label>
-  <select id="filtre">${[["tous", "Tous les chapitres"], ...PARCOURS.filter(p => CHAPS.some(x => x.parc === p.id)).map(p => [p.id, p.titre]), ...(DEFIS.etapes.length ? [["defis", "Défis"]] : [])].map(([v, t]) => `<option value="${v}" ${v === filtre ? "selected" : ""}>${h(t)}</option>`).join("")}</select>`;
+  <select id="filtre">${[["tous", "Tous les chapitres"], ...PARCOURS.filter(p => CHAPS.some(x => x.parc === p.id)).map((p, k) => [p.id, typeof SYNAPSE_CONF !== "undefined" ? `${SYNAPSE_CONF.partie} ${k + 1}` : p.titre]), ...(DEFIS.etapes.length ? [["defis", "Défis"]] : [])].map(([v, t]) => `<option value="${v}" ${v === filtre ? "selected" : ""}>${h(t)}</option>`).join("")}</select>`;
 const selChap = () => `<div class="actions"><label for="chap" class="en-ligne">Chapitre</label><select id="chap">${CHAPS.map((x, k) => `<option value="${k}">${h(x.nom)}${x.titre ? " : " + h(x.titre) : ""}</option>`).join("")}</select></div><div id="detail"></div>`;
 const caseChap = pc => `<td class="${pc >= 80 ? "plein" : pc >= 30 ? "partiel" : "vide"}">${pc} %</td>`;
 
@@ -161,7 +161,8 @@ const dire = t => { $("#etat").textContent = t; };
 function recevoir() {
   const texte = $("#codes").value; if (!texte.trim()) return;
   const r = ajouter(texte, $("#defaut").value);
-  if (!r.lus) return dire(`Aucun code reconnu dans ce texte. Un code commence par ${PREFIXE}.`);
+  if (!r.lus) return dire(PREFIXE === "SYN2" && /SYN1\./.test(texte) ? "Ces codes viennent de l'ancienne version de Synapse. Ils se lisent dans son propre espace professeur, dont le lien est en bas de la page."
+    : `Aucun code reconnu dans ce texte. Un code commence par ${PREFIXE}.`);
   const detail = Object.entries(r.par).map(([cl, n]) => `${nomClasse(cl)} : ${n}`).join(", ");
   dire(`${pluriel(r.lus, "code")} lu${r.lus > 1 ? "s" : ""} (${detail}). ${r.nouveau} ${r.nouveau > 1 ? "nouveaux élèves" : "nouvel élève"}, ${pluriel(r.maj, "mise")} à jour${r.connu ? `, ${r.connu} déjà connu${r.connu > 1 ? "s" : ""} ou plus ancien${r.connu > 1 ? "s" : ""}` : ""}${r.invalide ? `, ${pluriel(r.invalide, "invalide")} (incomplet ou modifié)` : ""}.`);
   $("#codes").value = "";
@@ -193,7 +194,7 @@ function restaurer(fichier) {
         Object.values(K.eleves || {}).forEach(e => { [e.a, e.c].forEach(code => { if (code && integrer(cl, code) !== "invalide") n++; }); });
       });
       menage(); sauver(); onglet = "*"; dire(`Sauvegarde fusionnée : ${pluriel(Object.keys(o.classes).length, "classe")}. Pour chaque élève, le code le plus récent est gardé.`); dessiner();
-    } catch (e) { dire(`Ce fichier n'est pas une sauvegarde de l'espace professeur de ${SITE === "mue" ? "Mue" : "Synapse"}.`); }
+    } catch (e) { dire(`Ce fichier n'est pas une sauvegarde de l'espace professeur de ${NOM_SITE}.`); }
   };
   l.readAsText(fichier);
 }
@@ -205,7 +206,7 @@ function confirmer(b, texte, action) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const sombre = matchMedia("(prefers-color-scheme: dark)").matches; document.documentElement.dataset.theme = sombre ? "sombre" : "clair";
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register((window.SITE_RACINE || "") + "sw.js").catch(() => {});
   charger();
   $("#ajouter").onclick = recevoir;
   $("#codes").addEventListener("paste", () => setTimeout(recevoir, 0));

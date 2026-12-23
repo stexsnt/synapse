@@ -1,5 +1,5 @@
 /* ============================================================
-   SYNAPSE 2027 — VERSION PILOTE, construite sur le projet de programme
+   SYNAPSE 2027, construit sur le projet de programme
    d'intelligence artificielle et informatique (qui succède à SNT), publié par le Conseil supérieur des programmes le 11 décembre 2026.
    Cinq questions qui suivent le parcours des données. Les cinq questions sont rédigées.
 
@@ -15,12 +15,13 @@
 
 const SYNAPSE_CONF = {
   cle: "synapse.2027",
+  prefixe: "SYN2",
   sw: "../sw.js",
   partie: "Question",
   niveaux: [[0, "Données brutes"], [150, "Premier neurone"], [450, "Réseau en formation"], [900, "Modèle entraîné"], [1500, "Modèle testé"], [2200, "Esprit critique"]],
   carte: "Carte des cinq questions du projet de programme",
   accroche: "Comprendre l'IA pour ne pas la subir.",
-  presentation: "Le projet d'enseignement d'intelligence artificielle et informatique, qui doit succéder à SNT à la rentrée 2027, suit le parcours des données en cinq questions : comment le monde devient données, comment une machine les traite, comment un système d'IA est construit à partir de données, comment une IA générative produit du texte, et ce que coûtent le stockage et le calcul.",
+  presentation: "Dix-neuf chapitres suivent le parcours des données : leur codage, leur traitement, l'IA construite à partir d'elles, leur stockage. Des leçons courtes, des manipulations, du Python, et un problème par chapitre, avec un résultat inattendu. Le site suit le projet de programme qui doit succéder à SNT à la rentrée 2027.",
   liens: "<a class=\"btn secondaire\" href=\"presentation.html\">Voir le diaporama de présentation</a>"
 };
 

@@ -639,3 +639,10 @@ dialog.projection form { margin-top: 1.2rem; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .retour-qcm { scroll-margin: 6rem; }
 .donnees.etroit th, .donnees.etroit td { padding-left: .55rem; padding-right: .55rem; }
+
+/* Espace professeur 2027 : tableau de préparation */
+.preparer th[scope="row"] { min-width: 15rem; text-align: left; }
+.prof table.preparer { max-width: none; }
+.preparer td { vertical-align: top; }
+.preparer td:nth-child(2), .preparer td:nth-child(4) { white-space: nowrap; }
+.preparer .sous { display: block; font-weight: 400; font-size: .85rem; color: var(--encre2); }
