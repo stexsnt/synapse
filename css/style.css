@@ -471,7 +471,7 @@ blockquote.recit { margin: 0 0 1.2rem; padding: .9rem 1.1rem; border-left: 5px s
 .classe tbody th .btn.lien { padding: 0; font-weight: 700; }
 
 /* Lexique et fiches de révision */
-nav.principal a[data-nb]:not([data-nb=""])::after { content: attr(data-nb); display: inline-block; min-width: 1.35em; margin-left: .35em; padding: 0 .3em; border-radius: 999px; background: var(--soleil); color: #fff; font-size: .78rem; line-height: 1.35em; text-align: center; vertical-align: .08em; }
+nav.principal a[data-nb]:not([data-nb=""])::after { content: attr(data-nb); display: inline-block; min-width: 1.35em; margin-left: .35em; padding: 0 .3em; border-radius: 999px; background: var(--soleil); color: #14172E; font-size: .78rem; line-height: 1.35em; text-align: center; vertical-align: .08em; }
 [data-theme="sombre"] nav.principal a[data-nb]::after { color: #1E2140; }
 .revision { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; margin: 1rem 0 1.6rem; padding: 1rem 1.2rem; background: var(--carte); border: 2px solid var(--trait); border-left: 6px solid var(--ecaille); border-radius: 14px; }
 .revision p { margin: 0; max-width: 46ch; }
@@ -560,7 +560,7 @@ dialog.projection form { margin-top: 1.2rem; }
 .neurone2d .neu-ligne { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; align-items: center; gap: .5rem; }
 .neurone2d .neu-ligne label { margin: 0; font-weight: 400; font-size: .93rem; }
 @media (max-width: 760px) { .neurone2d .neu-ligne { grid-template-columns: 1fr 2.6rem; } .neurone2d .neu-ligne label { grid-column: 1 / -1; } }
-.logo-pilote { font-size: .7em; padding: .05em .4em; border-radius: 6px; background: var(--soleil); color: #fff; vertical-align: .15em; }
+.logo-pilote { font-size: .7em; padding: .05em .4em; border-radius: 6px; background: var(--soleil); color: #14172E; vertical-align: .15em; }
 .arbre-txt, .arbre-txt ul { list-style: none; margin: 0; padding-left: 1.4rem; }
 .arbre-txt { padding: .8rem 1rem; margin: .8rem 0; border-radius: 14px; background: var(--carte); border: 2px solid var(--trait); }
 .arbre-txt > li { padding-left: 0; }
@@ -570,7 +570,8 @@ dialog.projection form { margin-top: 1.2rem; }
 .arbre-txt .test { font-weight: 700; }
 .arbre-txt .br { font-size: .85rem; color: var(--encre2); }
 .arbre-txt .feuille { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-weight: 700; font-size: .92rem; }
-.arbre-txt .feuille.pos { background: var(--soleil); color: #fff; } .arbre-txt .feuille.neg { background: var(--p1); color: #fff; }
+.arbre-txt .feuille.pos { background: var(--soleil); color: #14172E; } .arbre-txt .feuille.neg { background: var(--p1); color: #fff; }
+[data-theme="sombre"] .arbre-txt .feuille.neg { color: #14172E; }
 @media (max-width: 440px) { .logo-pilote { display: none; } }
 .bigramme .knn-ligne { margin-bottom: .6rem; }
 .big-suivants li { display: inline-flex; gap: .35rem; align-items: baseline; }
@@ -600,7 +601,7 @@ dialog.projection form { margin-top: 1.2rem; }
 .reco-t thead th small { display: block; font-weight: 400; opacity: .8; font-size: .75rem; }
 .reco-t tbody th { text-align: left; }
 .reco-t .moi { background: var(--ecaille-pale); }
-.reco-t .proche th, .reco-t .proche td:last-child { color: var(--soleil); font-weight: 800; }
+.reco-t .proche th, .reco-t .proche td:last-child { color: var(--corail); font-weight: 800; }
 .reco-t .coeur { min-width: 2.2rem; min-height: 2.2rem; border: 2px solid var(--encre2); border-radius: 999px; background: var(--carte); color: var(--soleil); font-size: 1.15rem; cursor: pointer; line-height: 1; }
 .reco-t .coeur[aria-pressed="true"] { background: var(--soleil); border-color: var(--soleil); color: #fff; }
 .reco-t .aime { color: var(--encre2); font-size: 1.1rem; } .reco-t .aime.commun { color: var(--soleil); }
@@ -650,3 +651,16 @@ dialog.projection form { margin-top: 1.2rem; }
 .preparer td { vertical-align: top; }
 .preparer td:nth-child(2), .preparer td:nth-child(4) { white-space: nowrap; }
 .preparer .sous { display: block; font-weight: 400; font-size: .85rem; color: var(--encre2); }
+
+/* ===================== Point d'arrêt d'un chapitre en deux séances ===================== */
+.pas .coupe a { width: 12px; border: 0; border-radius: 4px; background: linear-gradient(var(--encre2), var(--encre2)) center / 3px 100% no-repeat; }
+.point-arret h2 { margin: 1.6rem 0 .4rem; font-size: 1.25rem; }
+.acquis { margin: .4rem 0; padding: 0; list-style: none; max-width: 60ch; }
+.acquis li { position: relative; padding: .25rem 0 .25rem 1.9rem; }
+.acquis li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--ecaille); }
+.rappel-q { display: grid; gap: .6rem; max-width: 44rem; margin: 1rem 0 1.4rem; }
+.rappel-q details { background: var(--carte); border: 2px solid var(--trait); border-radius: 12px; }
+.rappel-q details[open] { border-color: var(--ecaille); }
+.rappel-q summary { cursor: pointer; padding: .8rem 1rem; font-weight: 700; }
+.rappel-q details p { margin: 0; padding: 0 1rem .9rem; }
+@media (max-width: 760px) { .pas .coupe { flex-basis: 100%; height: 22px; margin: 4px 0 3px; } .pas .coupe a { width: auto; height: 22px; background: none; } .pas .coupe a::after { content: "Séance 2"; font-size: .85rem; font-weight: 700; color: var(--encre2); } }

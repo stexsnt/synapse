@@ -29,6 +29,52 @@ const SUR_MUE = {
   "c5.3": ["i6/0", "Calculer la durée d'une attaque, casser le chiffre de César, repérer un faux expéditeur."]
 };
 
+/* Durée estimée d'une étape, en minutes, selon son type : espace professeur et découpage en séances (mêmes valeurs que gen27.js). */
+const MINUTES = { lecon: 2, qcm: 1.5, predire: 3, ordre: 3, tri: 3, quiz: 5, atelier: 6, neurone: 6, code: 8, probleme: 20 };
+
+/* Point d'arrêt des chapitres qui ne tiennent pas dans une séance d'une heure.
+   apres : titre de la dernière étape de la première séance (l'étape est retrouvée par son titre : le changer aussi ici) ;
+   acquis : ce que l'élève sait faire à ce stade ; suite : ce qui l'attend ;
+   rappel : questions posées à la reprise, un autre jour, avec leur réponse. */
+const PAUSES = {
+  "c1.1": { apres: "Coder une petite image",
+    acquis: ["compter en bits et en octets", "expliquer comment un texte est codé, et pourquoi ce codage est exact", "calculer la taille d'une image sans compression"],
+    suite: "coder un son, compresser un fichier, puis aider le club radio à publier son podcast.",
+    rappel: [["Combien de valeurs différentes peut-on coder avec 5 bits ?", "2 × 2 × 2 × 2 × 2 = 32."], ["Quelle est la taille, sans compression, d'une image en couleurs de 100 × 100 pixels ?", "100 × 100 × 3 = 30 000 octets, soit 30 ko : trois octets par pixel, pour le rouge, le vert et le bleu."], ["Le codage d'un texte est exact. Celui d'une photo l'est-il aussi ?", "Non, il est approché : le capteur découpe la scène en un nombre limité de pixels et arrondit chaque intensité."]] },
+  "c2.1": { apres: "Le temps total",
+    acquis: ["distinguer un algorithme, ses entrées et ses sorties", "suivre les variables d'un programme, ligne après ligne", "choisir entre une boucle for et une boucle while"],
+    suite: "écrire une deuxième fonction, compter les opérations d'un algorithme, puis comprendre pourquoi un programme qui marchait avec une classe s'essouffle avec tout un lycée.",
+    rappel: [["Quelle différence y a-t-il entre un algorithme et un programme ?", "L'algorithme est la suite d'instructions ; le programme est cet algorithme écrit dans un langage qu'une machine exécute, comme Python."], ["Que vaut n après ces trois lignes : n = 3, puis n = n + 2, puis n = n * 2 ?", "10 : n vaut 3, puis 5, puis 10."], ["Quand utilise-t-on while plutôt que for ?", "Quand on ne connaît pas à l'avance le nombre de tours : la boucle continue tant qu'une condition est vraie."]] },
+  "c2.2": { apres: "Changer la règle, changer le fil",
+    acquis: ["décrire deux règles de recommandation", "programmer la règle « utilisateurs aux goûts proches »", "expliquer ce que change la règle choisie par la plateforme"],
+    suite: "programmer un fil plus varié, puis découvrir comment un classement par popularité peut fabriquer une vedette.",
+    rappel: [["Quelles sont les deux règles de recommandation étudiées ?", "Proposer ce qu'ont aimé des utilisateurs aux goûts proches, ou proposer des contenus qui ressemblent à ceux qu'on a déjà aimés."], ["Qu'est-ce qu'une bulle de filtre ?", "Une situation où l'on voit surtout des contenus qui confirment ses goûts et ses opinions."], ["Pourquoi une plateforme financée par la publicité préfère-t-elle les vidéos regardées longtemps ?", "Plus on reste, plus elle montre de publicités : c'est ainsi qu'elle gagne de l'argent."]] },
+  "c3.1": { apres: "Compter les erreurs d'une règle",
+    acquis: ["distinguer une règle écrite par un humain et un modèle aux paramètres ajustés", "lire un jeu de données étiquetées", "compter les erreurs d'une règle avec un programme"],
+    suite: "deux élèves étiquettent les mêmes messages, et leurs deux filtres ne font aucune erreur. Pourtant, ils ne sont pas d'accord.",
+    rappel: [["Dans un modèle à paramètres ajustés, qui choisit les valeurs des seuils ?", "Un programme d'entraînement, à partir d'exemples étiquetés. L'humain, lui, choisit la forme de la règle."], ["Qu'est-ce que l'étiquette d'un message, et qui la donne ?", "Sa catégorie, indésirable ou légitime. Ce sont des personnes qui la donnent, en lisant le message."], ["Pourquoi met-on huit messages de côté ?", "Pour vérifier le filtre sur des messages qui n'ont pas servi à régler ses paramètres."]] },
+  "c3.2": { apres: "Sur de nouveaux messages",
+    acquis: ["classer un message en suivant un arbre", "choisir un test en comptant ses erreurs", "distinguer données d'entraînement et données de test"],
+    suite: "écrire l'arbre en Python, le comparer à une règle écrite à la main, puis se méfier d'un filtre qui semble parfait.",
+    rappel: [["Comment choisit-on le premier test d'un arbre ?", "On essaie tous les tests possibles et on garde celui qui fait le moins d'erreurs sur les données d'entraînement."], ["Une branche reçoit 5 messages indésirables et 2 légitimes. Quelle étiquette lui donne-t-on, et combien d'erreurs fait-elle ?", "Indésirable, l'étiquette la plus fréquente. Les 2 messages légitimes sont mal classés : 2 erreurs."], ["Un arbre ne fait aucune erreur sur ses données d'entraînement. Est-ce un bon modèle ?", "On ne peut pas le dire : il a été construit pour elles. Il faut l'essayer sur des données de test."]] },
+  "c3.3": { apres: "Un neurone pour trier les messages",
+    acquis: ["calculer la sortie d'un neurone", "dire ce que change un poids positif, négatif ou nul", "régler les poids et le seuil d'un neurone pour trier des messages"],
+    suite: "programmer un neurone, compter les paramètres d'un réseau, puis commander la lampe d'un couloir, ce qu'un seul neurone ne sait pas faire.",
+    rappel: [["Un neurone a pour poids 2 et −1, et pour seuil 1. Quelle est sa sortie pour les entrées 1 et 2 ?", "2 × 1 + (−1) × 2 = 0. La somme ne dépasse pas 1 : la sortie vaut 0."], ["Que signifie un poids négatif ?", "Plus cette entrée est grande, plus la somme diminue : elle joue contre la sortie 1."], ["Quels sont les paramètres d'un neurone ?", "Ses poids et son seuil."]] },
+  "c3.4": { apres: "Quel filtre pour quel client ?",
+    acquis: ["lire un tableau croisé des erreurs", "distinguer faux positif et faux négatif", "choisir un filtre selon l'erreur la plus gênante"],
+    suite: "compter les deux erreurs en Python, puis découvrir qu'un modèle peut se tromper bien plus pour un groupe que pour un autre.",
+    rappel: [["Pour un filtre de messagerie, qu'est-ce qu'un faux positif ?", "Un message légitime classé indésirable, donc bloqué à tort."], ["Quand on augmente le seuil du filtre, que deviennent les deux sortes d'erreurs ?", "Il bloque moins de messages : les faux positifs ne peuvent que diminuer ou rester stables, les faux négatifs qu'augmenter ou rester stables."], ["Deux filtres classent bien 90 messages sur 100. Se valent-ils ?", "Pas forcément : l'un peut bloquer des messages importants, l'autre laisser passer des indésirables. Tout dépend de l'erreur qui coûte le plus."]] },
+  "c4.1": { apres: "Les mots qui suivent « la »",
+    acquis: ["expliquer comment un modèle de langue choisit le jeton suivant", "construire à la main un modèle bigramme", "dire pourquoi changer de corpus change les textes produits"],
+    suite: "plausible ou vrai ? Un modèle entraîné uniquement sur des phrases vraies va écrire des phrases fausses.",
+    rappel: [["Qu'est-ce qu'un jeton ?", "Un morceau de texte : un mot court, un bout de mot ou un signe de ponctuation."], ["Dans un corpus, « la » est suivi trois fois de « mer » et une fois de « plage ». Avec quelle probabilité le modèle bigramme écrit-il « mer » après « la » ?", "3 chances sur 4."], ["Pourquoi la même question peut-elle recevoir deux réponses différentes ?", "Parce que le jeton suivant est tiré en partie au hasard parmi les plus probables."]] },
+  "c4.3": { apres: "Préparer le débat",
+    acquis: ["reconnaître quand l'IA soutient ta réflexion et quand elle la remplace", "écrire une demande sans information personnelle inutile", "donner des arguments sur les agents « compagnons »"],
+    suite: "une expérience menée avec de vrais élèves : ceux qui utilisaient l'IA à l'entraînement ont-ils mieux réussi le contrôle ? Puis, déclarer son usage de l'IA.",
+    rappel: [["Pourquoi est-il plus difficile de repérer une erreur de l'IA sur un sujet qu'on ne connaît pas ?", "La réponse est presque toujours crédible : il faut déjà savoir pour voir ce qui est faux."], ["Que retires-tu d'une demande avant de l'envoyer ?", "Les informations personnelles inutiles, sur toi et sur les autres : on remplace les noms par des rôles, comme « une amie »."], ["Donne un exemple où l'IA soutient ta réflexion sans la remplacer.", "Par exemple, elle t'explique une notion autrement, puis tu refais l'exercice seul ; ou elle te pose des questions pour réviser."]] }
+};
+
 const SYNAPSE_CONF = {
   cle: "synapse.2027",
   prefixe: "SYN2",

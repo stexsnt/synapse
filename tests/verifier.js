@@ -5,7 +5,16 @@ const fs = require("fs"), path = require("path");
 //         node verifier.js ../2027    (version pilote : son contenu, avec le moteur du site principal)
 const CONTENU = process.argv[2] ? path.resolve(process.argv[2], "js") : path.join(__dirname, "..", "js");
 const src = (f, dossier = path.join(__dirname, "..", "js")) => fs.readFileSync(path.join(dossier, f), "utf8");
-const { PARCOURS, DEFIS, PY_HARNESS, memesSorties } = new Function(src("contenu.js", CONTENU) + src("moteur.js") + "; return {PARCOURS, DEFIS, PY_HARNESS, memesSorties};")();
+const { PARCOURS, DEFIS, PY_HARNESS, memesSorties, PAUSES, MINUTES } = new Function(src("contenu.js", CONTENU) + src("moteur.js") + "; return {PARCOURS, DEFIS, PY_HARNESS, memesSorties, PAUSES: typeof PAUSES !== 'undefined' ? PAUSES : null, MINUTES: typeof MINUTES !== 'undefined' ? MINUTES : null};")();
+
+// Points d'arrêt (version 2027) : tout chapitre d'une heure ou plus en a un, l'étape existe et chaque séance tient en 45 minutes.
+if (PAUSES) for (const c of PARCOURS.flatMap(p => p.chapitres)) {
+  const d = l => l.reduce((a, e) => a + MINUTES[e.t], 0), p = PAUSES[c.id];
+  if (!p) { if (d(c.etapes) >= 58) { console.log("ECHEC point d'arrêt manquant :", c.id, d(c.etapes)); process.exitCode = 1; } continue; }
+  const i = c.etapes.findIndex(e => (e.titre || e.q) === p.apres);
+  if (i < 0) { console.log("ECHEC point d'arrêt introuvable :", c.id, p.apres); process.exitCode = 1; }
+  else if (d(c.etapes.slice(0, i + 1)) > 45 || d(c.etapes.slice(i + 1)) > 45) { console.log("ECHEC séance trop longue :", c.id, d(c.etapes.slice(0, i + 1)), d(c.etapes.slice(i + 1))); process.exitCode = 1; }
+}
 
 // Les numéros d'étape doivent être uniques dans un chapitre (voir « numero » dans bilan.js).
 for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) {

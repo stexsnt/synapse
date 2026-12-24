@@ -345,23 +345,50 @@ function vueAccueil() {
     <header><p class="partie-num">${h(CONF.partie)} ${k + 1}</p><h2 id="t-${p.id}">${h(p.titre)}</h2><p>${h(p.sous)}.</p></header>
     <ol class="chapitres">${p.chapitres.map(c => {
       const a = avancement(c), s = etoilesChap(c);
-      const txt = `<span class="num" aria-hidden="true">${c.num}</span><span class="txt"><strong>${h(c.titre)}</strong><span>${dispo(c) ? h(c.resume) : "Bientôt disponible"}</span>${dispo(c) ? `<span class="etat">${a.f > 0 ? `${a.f} / ${a.n} étapes ${etoilesHtml(s.n ? Math.max(1, Math.round(3 * s.n / s.max)) : 0)}` : `${a.n} étapes`}</span>` : ""}</span>`;
+      const txt = `<span class="num" aria-hidden="true">${c.num}</span><span class="txt"><strong>${h(c.titre)}</strong><span>${dispo(c) ? h(c.resume) : "Bientôt disponible"}</span>${dispo(c) ? `<span class="etat">${a.f > 0 ? `${a.f} / ${a.n} étapes ${etoilesHtml(s.n ? Math.max(1, Math.round(3 * s.n / s.max)) : 0)}` : `${a.n} étapes`}${pauseDe(c) ? ", en deux séances" : ""}</span>` : ""}</span>`;
       return dispo(c) ? `<li class="${a.fini ? "fait" : ""}"><a href="#/c/${c.id}/${premierAFaire(c)}">${txt}</a></li>` : `<li class="avenir"><div>${txt}</div></li>`;
     }).join("")}</ol>
   </section>`).join("")}`;
 }
 function dessinerSerpents() { /* sans objet sur ce site : la carte est un SVG fixe */ }
 
+/* Point d'arrêt d'un chapitre long (PAUSES, dans contenu.js de la version 2027) : rang de la dernière étape de la première séance. */
+function pauseDe(c) {
+  const p = typeof PAUSES !== "undefined" && PAUSES[c.id]; if (!p) return null;
+  const i = c.etapes.findIndex(e => (e.titre || e.q) === p.apres); return i < 0 ? null : Object.assign({ i }, p);
+}
+let repriseVue = "";                      // chapitre dont le rappel a déjà été montré pendant cette visite
+function vuePause(c) {
+  const p = pauseDe(c), n = c.etapes.length, reste = c.etapes.slice(0, p.i + 1).filter((e, k) => !S.faits[idEtape(c, k)]).length;
+  const f = S.faits[idEtape(c, p.i)], autreJour = f && f.j < aujourdhui() && !S.faits[idEtape(c, p.i + 1)], liste = l => `<ul class="acquis">${l.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
+  repriseVue = c.id;
+  const questions = `<div class="rappel-q">${p.rappel.map(([q, r]) => `<details><summary>${h(q)}</summary><p>${h(r)}</p></details>`).join("")}</div>`;
+  app().innerHTML = `<div class="fil"><a href="#/" class="retour">Parcours</a><span class="fil-titre">Chapitre ${c.num} : <strong>${h(c.titre)}</strong></span></div>
+  <article class="etape point-arret">
+    ${autreJour ? `<h1>Avant de reprendre</h1><p class="prose">Réponds de mémoire à ces trois questions, puis touche-les pour vérifier. Deux minutes suffisent.</p>${questions}
+      <p class="prose"><strong>Au programme :</strong> ${h(p.suite)}</p>`
+    : `<h1>${reste ? "Fin de la première séance" : "Tu peux t'arrêter ici"}</h1>
+      <p class="prose">${reste ? `Ce chapitre se fait en deux séances. Il te reste ${reste} étape${reste > 1 ? "s" : ""} avant ce point d'arrêt.` : "Ce chapitre se fait en deux séances. La première est terminée."}</p>
+      <h2>${reste ? "À la fin de cette séance, tu sauras…" : "Tu sais maintenant…"}</h2>${liste(p.acquis)}
+      <h2>La prochaine fois</h2><p class="prose">${h(p.suite.charAt(0).toUpperCase() + p.suite.slice(1))}</p>
+      <p class="muet">Sur un ordinateur du lycée, pense à sauvegarder ta progression depuis ton <a href="#/profil">profil</a>.</p>`}
+    <div class="actions fin">${reste && !autreJour ? `<a class="btn" href="#/c/${c.id}/${premierAFaire(c)}">Terminer la première séance</a>` : `<a class="btn${autreJour ? "" : " secondaire"}" href="#/c/${c.id}/${p.i + 1}">${autreJour ? "Reprendre le chapitre" : "Continuer quand même"}</a>`}<a class="btn secondaire" href="#/">Retour au parcours</a></div>
+  </article>
+  <nav class="etape-nav" aria-label="Navigation entre les étapes"><a href="#/c/${c.id}/${p.i}">Étape précédente</a><a href="#/c/${c.id}/${p.i + 1}">Séance 2, étape ${p.i + 2} sur ${n}</a></nav>`;
+}
 function vueChapitre(c, brut) {
   const parc = PARCOURS.find(p => p.chapitres.includes(c));
   if (!parc || !dispo(c)) { location.hash = "#/"; return; }
   if (brut === "fin") return vueFin(c, parc);
+  const pz = pauseDe(c); if (brut === "pause" && pz) return vuePause(c);
   const i = Math.max(0, Math.min(c.etapes.length - 1, parseInt(brut, 10) || 0)), e = c.etapes[i];
+  /* Reprise un autre jour, au début de la seconde séance : trois questions de rappel d'abord. */
+  if (pz && i === pz.i + 1 && repriseVue !== c.id && !S.faits[idEtape(c, i)] && S.faits[idEtape(c, pz.i)] && S.faits[idEtape(c, pz.i)].j < aujourdhui()) { location.replace(`#/c/${c.id}/pause`); return; }
   app().innerHTML = `
   <div class="fil">
     <a href="#/" class="retour">Parcours</a>
     <span class="fil-titre">Chapitre ${c.num} : <strong>${h(c.titre)}</strong></span>
-    <ol class="pas" aria-label="Étapes du chapitre">${c.etapes.map((x, k) => `<li><a href="#/c/${c.id}/${k}" class="${S.faits[idEtape(c, k)] ? "fait" : ""} ${x.t === "lecon" ? "lecon" : ""}" ${k === i ? 'aria-current="step"' : ""} title="${NOMS_ETAPES[x.t]}${x.titre ? " : " + h(x.titre) : ""}"><span class="sr">Étape ${k + 1}, ${NOMS_ETAPES[x.t]}</span></a></li>`).join("")}</ol>
+    <ol class="pas" aria-label="Étapes du chapitre">${c.etapes.map((x, k) => `<li><a href="#/c/${c.id}/${k}" class="${S.faits[idEtape(c, k)] ? "fait" : ""} ${x.t === "lecon" ? "lecon" : ""}" ${k === i ? 'aria-current="step"' : ""} title="${NOMS_ETAPES[x.t]}${x.titre ? " : " + h(x.titre) : ""}"><span class="sr">Étape ${k + 1}, ${NOMS_ETAPES[x.t]}</span></a></li>${pz && k === pz.i ? `<li class="coupe"><a href="#/c/${c.id}/pause" title="Point d'arrêt : fin de la première séance"><span class="sr">Point d'arrêt, fin de la première séance</span></a></li>` : ""}`).join("")}</ol>
   </div>
   <article class="etape etape-${e.t}${e.synthese ? " synthese" : ""}"></article>
   <nav class="etape-nav" aria-label="Navigation entre les étapes">
@@ -371,7 +398,7 @@ function vueChapitre(c, brut) {
   ({ lecon: etapeLecon, qcm: etapeQcm, predire: etapePredire, ordre: etapeOrdre, code: etapeCode, tri: etapeTri, quiz: etapeQuiz, atelier: etapeAtelier, neurone: etapeNeurone, probleme: etapeProbleme })[e.t]($(".etape"), c, i, e);
 }
 
-const suivant = (c, i) => `#/c/${c.id}/${i + 1 < c.etapes.length ? i + 1 : "fin"}`;
+const suivant = (c, i) => { const p = pauseDe(c); return `#/c/${c.id}/${p && p.i === i && !S.faits[idEtape(c, i + 1)] ? "pause" : i + 1 < c.etapes.length ? i + 1 : "fin"}`; };
 function bandeauSucces(z, c, i, etoiles, expl) {
   const { gain, double, etat, total } = reussir(c, i, etoiles);
   const b = document.createElement("div"); b.className = "succes"; b.setAttribute("role", "status");
@@ -1281,6 +1308,7 @@ function route() {
   else if (m[0] === "fiches") vueFiches(m[1] === "libre");
   else vueAccueil();
   window.scrollTo(0, 0);
+  $$("#app table").forEach(x => { if (x.scrollWidth > x.clientWidth + 1) x.tabIndex = 0; });   // un tableau qui défile doit être accessible au clavier
   const t = $("#app h1"); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
 }
 
