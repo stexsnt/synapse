@@ -20,11 +20,12 @@ https://stexsnt.github.io/synapse/2027/. Depuis le 23 décembre 2026, le portail
   `SYNAPSE_CONF`), ceux de l'ancienne version par `SYN1` : chaque espace ne lit que les siens et garde ses classes à part.
   `2027/js/preparer.js` y construit le tableau « Préparer une séance » à partir du contenu.
 - `2027/documents/guide-prise-en-main.pdf` : guide de prise en main, sans aucun corrigé, produit par `gen27.js` comme le guide complet.
-- 19 chapitres, 230 étapes, un problème par chapitre (étape `probleme` : tableaux vérifiés, puis texte à rédiger).
+- 20 chapitres, 241 étapes, un problème par chapitre (étape `probleme` : tableaux vérifiés, puis texte à rédiger).
 - Question 3 rédigée (chapitres 3.1 à 3.4) : règles écrites et paramètres ajustés, arbre de décision,
   neurone (somme pondérée et seuil), tableau d'erreurs et biais.
-- Question 4 rédigée (chapitres 4.1 à 4.3) : génération jeton par jeton et modèle bigramme, fournisseur,
-  déployeur et instructions cachées, fiabilité et crédibilité, usage réfléchi et déclaration d'usage.
+- Question 4 rédigée (chapitres 4.1 à 4.4) : génération jeton par jeton et modèle bigramme, fournisseur,
+  déployeur et instructions cachées, fiabilité et crédibilité, usage réfléchi et déclaration d'usage, images générées et hypertrucages.
+  Le chapitre 4.4 est un prolongement : le projet de programme cite la notion d'hypertrucage, sans capacité attendue. Ses règles de droit datent de décembre 2026.
 - Question 1 rédigée (chapitres 1.1 à 1.4) : bits, octets, codage exact ou approché d'un texte, d'une image et d'un son,
   compression ; fichiers, formats et métadonnées ; tables, filtres et tris ; traces numériques, cookies, RGPD et droits.
   Pas de Python dans cette question : la programmation commence à la question 2.

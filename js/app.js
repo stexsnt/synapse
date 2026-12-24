@@ -546,7 +546,7 @@ function etapeProbleme(z, c, i, e) {
     const p = e.parties[n], d = document.createElement("section"); d.className = "partie-pb"; hote.appendChild(d);
     d.innerHTML = `<h2>${n + 1}. ${h(p.titre)}</h2><div class="prose">${p.texte}</div>`;
     if (p.redaction) return rediger(d, p.redaction);
-    d.insertAdjacentHTML("beforeend", `<table class="donnees saisie-pb"><thead><tr><th></th>${p.colonnes.map(x => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${p.lignes.map((l, a) => `<tr><th>${h(l.nom)}</th>${l.v.map((x, b) => `<td><input type="text" inputmode="decimal" autocomplete="off" size="${Math.max(3, ...p.lignes.map(y => String(y.v[b]).length))}" data-a="${a}" data-b="${b}" aria-label="${h(l.nom)}, ${h(p.colonnes[b])}"></td>`).join("")}</tr>`).join("")}</tbody></table>
+    d.insertAdjacentHTML("beforeend", `<table class="donnees saisie-pb"><thead><tr><td></td>${p.colonnes.map(x => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${p.lignes.map((l, a) => `<tr><th>${h(l.nom)}</th>${l.v.map((x, b) => `<td><input type="text" inputmode="decimal" autocomplete="off" size="${Math.max(3, ...p.lignes.map(y => String(y.v[b]).length))}" data-a="${a}" data-b="${b}" aria-label="${h(l.nom)}, ${h(p.colonnes[b])}"></td>`).join("")}</tr>`).join("")}</tbody></table>
       <div class="actions"><button class="btn" data-r="ok">Vérifier</button>${p.indices && p.indices.length ? `<button class="btn lien" data-r="aide">Un indice</button>` : ""}<button class="btn lien" data-r="voir" hidden>Voir les réponses</button></div><div class="indices" aria-live="polite"></div><div class="retour-qcm" aria-live="polite"></div>`);
     const ch = $$("input", d), ret = $(".retour-qcm", d); let essais = 0, ni = 0, fini = false;
     const fermer = () => {
@@ -589,7 +589,7 @@ function etapeProbleme(z, c, i, e) {
 function etapeQuiz(z, c, i, e) {
   let n = 0, erreurs = 0, jumelle = null; const N = e.questions.length;
   z.innerHTML = `<h1>${h(e.titre)}</h1>${e.intro ? `<p class="prose question">${h(e.intro)}</p>` : ""}${e.doc || ""}${e.code ? blocCode(e.code) : ""}${e.widget ? `<div class="widget"></div>` : ""}<div class="quiz-q"></div>`;
-  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme, codage: widgetCodage, numerisation: widgetNumerisation, table: widgetTable, reco: widgetReco, mdp: widgetMdp })[e.widget]($(".widget", z), e) : null;
+  const widget = e.widget ? ({ knn: widgetKnn, pixels: widgetPixels, perceptron: widgetPerceptron, generateur: widgetGenerateur, arbre: widgetArbre, seuil: widgetSeuil, bigramme: widgetBigramme, codage: widgetCodage, numerisation: widgetNumerisation, table: widgetTable, reco: widgetReco, mdp: widgetMdp, debruitage: widgetDebruitage, enquete: widgetEnquete })[e.widget]($(".widget", z), e) : null;
   const zq = $(".quiz-q", z);
   const poser = () => {
     const q = jumelle || e.questions[n]; let rate = false, fait = false, essais = 0;
@@ -1086,6 +1086,70 @@ function widgetMdp(z, e) {
       <p class="mdp-note">À ${sci(V)} essais par seconde : c'est possible avec une carte graphique, si un site mal protégé s'est fait voler ses mots de passe. Un site bien protégé ralentit énormément ces essais. ${COURANTS.includes(t.toLowerCase()) ? `<strong>Attention :</strong> ce mot de passe figure dans toutes les listes de mots de passe courants : il est trouvé instantanément, sans tout essayer.` : "Ce calcul suppose des caractères choisis au hasard : un mot du dictionnaire, un prénom ou une date sont trouvés bien plus vite."}</p>`;
   };
   $("#mdp-t", z).addEventListener("input", maj); maj();
+  return { reveler() {} };
+}
+
+/* Modèle de débruitage minuscule : le haut et le bas de l'image sont traités séparément. À chaque étape, chaque moitié
+   est comparée aux images d'entraînement ; leur moyenne, pondérée par la vraisemblance, donne l'image estimée, et l'on retire une part du bruit. */
+function widgetDebruitage(z, e) {
+  const o = e.debruitage, L = 16, S0 = 14, S1 = .06;
+  const rvb = c => [1, 3, 5].map(k => parseInt(o.couleurs[c].slice(k, k + 2), 16) / 255);
+  const M = [o.hauts, o.bas].map(l => l.map(x => x.im.flatMap(r => [...r].flatMap(rvb))));
+  const moy = M.map(l => l[0].map((_, k) => l.reduce((a, v) => a + v[k], 0) / l.length));
+  const sigma = k => k >= o.etapes ? 0 : S0 * Math.pow(S1 / S0, Math.pow(k / (o.etapes - 1), .65));
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  let k = 0, d = 0, X = [], P = [], histo = [], nb = 0;
+  z.innerHTML = `<div class="gen debruit">
+    <p class="gen-titre">Les trois images d'entraînement</p><div class="deb-vignettes">${o.entrainement.map(([a, b]) => `<figure><canvas width="${L}" height="${L}" role="img" aria-label="Image d'entraînement : ${h(o.hauts[a].nom)} et ${h(o.bas[b].nom)}"></canvas><figcaption>${h(o.hauts[a].nom)}, ${h(o.bas[b].nom)}</figcaption></figure>`).join("")}</div>
+    <div class="knn-ligne" role="group" aria-label="Demande"><span>Demande :</span>${o.demandes.map((x, j) => `<button data-d="${j}" aria-pressed="${j === 0}">${h(x.nom)}</button>`).join("")}</div>
+    <div class="deb-corps"><canvas class="deb-image" width="${L}" height="${L}" role="img"></canvas>
+      <div><p class="gen-titre deb-etape" aria-live="polite"></p><p class="muet deb-aide">À quoi ressemble cette image, d'après le modèle ?</p><div class="deb-parts"></div></div></div>
+    <div class="actions"><button class="btn petit" id="deb-un">Étape suivante</button><button class="btn petit secondaire" id="deb-tout">Aller jusqu'au bout</button><button class="btn lien" id="deb-raz">Nouveau bruit</button></div>
+    <p class="gen-titre">Images produites</p><ol class="gen-histo" aria-label="Images produites" reversed></ol></div>`;
+  const peindre = (c, moities) => { const g = c.getContext("2d"), im = g.createImageData(L, L); let p = 0; moities.forEach(m => { for (let i = 0; i < m.length; i += 3) { for (let j = 0; j < 3; j++) im.data[p++] = 255 * Math.max(0, Math.min(1, m[i + j])); im.data[p++] = 255; } }); g.putImageData(im, 0, 0); };
+  $$(".deb-vignettes canvas", z).forEach((c, j) => peindre(c, [M[0][o.entrainement[j][0]], M[1][o.entrainement[j][1]]]));
+  const poids = (x, l, s, impose) => { if (impose >= 0) return l.map((_, j) => j === impose ? 1 : 0); const q = l.map(m => -m.reduce((a, v, i) => a + (x[i] - v) ** 2, 0) / (2 * s * s)), mx = Math.max(...q), w = q.map(v => Math.exp(v - mx)), t = w.reduce((a, v) => a + v, 0); return w.map(v => v / t); };
+  const estimer = () => { const x = o.demandes[d], s = sigma(Math.min(k, o.etapes - 1)); P = [poids(X[0], M[0], s, x.haut), poids(X[1], M[1], s, x.bas)]; };
+  const noms = () => [o.hauts, o.bas].map((l, a) => P[a].indexOf(Math.max(...P[a])));
+  const maj = () => {
+    const s = sigma(k), f = Math.sqrt(1 + (s / .3) ** 2), fini = k >= o.etapes, [a, b] = noms(), c = $(".deb-image", z);
+    peindre(c, X.map(m => m.map(v => .5 + (v - .5) / f)));
+    c.setAttribute("aria-label", fini ? `Image produite : ${o.hauts[a].nom} et ${o.bas[b].nom}` : k ? "Image encore bruitée" : "Image de bruit : pixels au hasard");
+    $(".deb-etape", z).textContent = k ? fini ? "Image terminée" : `Étape ${k} sur ${o.etapes}` : "Départ : du bruit seul";
+    $(".deb-parts", z).innerHTML = [["En haut", o.hauts], ["En bas", o.bas]].map(([t, l], m) => `<p class="deb-t">${t}</p><ul>${l.map((x, j) => { const v = Math.round(100 * P[m][j]); return `<li><span>${h(x.nom)}</span><span class="deb-barre"><i style="width:${v}%"></i></span><span class="deb-v">${v} %</span></li>`; }).join("")}</ul>`).join("");
+    $("#deb-un", z).disabled = $("#deb-tout", z).disabled = fini;
+    $(".gen-histo", z).start = nb; $(".gen-histo", z).innerHTML = histo.map(x => `<li>${h(x)}</li>`).join("");
+  };
+  const avancer = () => {
+    if (k >= o.etapes) return false;
+    const s = sigma(k), s2 = sigma(k + 1); estimer();
+    X = X.map((x, m) => { const D = x.map((_, i) => M[m].reduce((a, v, j) => a + P[m][j] * v[i], 0)); return x.map((v, i) => D[i] + s2 / s * (v - D[i])); });
+    k++; estimer();
+    if (k === o.etapes) { const [a, b] = noms(), vu = o.entrainement.some(t => t[0] === a && t[1] === b); nb++; histo.unshift(`${o.hauts[a].nom}, ${o.bas[b].nom} (${vu ? "image d'entraînement" : "absente de l'entraînement"})`); histo = histo.slice(0, 8); }
+    return k < o.etapes;
+  };
+  const raz = () => { k = 0; X = moy.map(m => m.map(v => v + S0 * gauss())); estimer(); maj(); };
+  $("#deb-un", z).onclick = () => { avancer(); maj(); };
+  $("#deb-tout", z).onclick = () => { while (avancer()); maj(); };
+  $("#deb-raz", z).onclick = raz;
+  $$("[data-d]", z).forEach(b => b.onclick = () => { d = +b.dataset.d; $$("[data-d]", z).forEach(x => x.setAttribute("aria-pressed", x === b)); raz(); });
+  raz();
+  return { reveler() {} };
+}
+
+/* Enquête : des publications, et des outils de vérification dont les résultats s'accumulent. */
+function widgetEnquete(z, e) {
+  const o = e.enquete, vus = o.dossiers.map(() => new Set()); let n = 0;
+  z.innerHTML = `<div class="gen enquete"><div class="knn-ligne" role="group" aria-label="Publication">${o.dossiers.map((x, k) => `<button data-n="${k}" aria-pressed="${k === 0}">${k + 1}. ${h(x.nom)}</button>`).join("")}</div>
+    <div class="enq-pub"></div><div class="knn-ligne" role="group" aria-label="Outils">${o.outils.map((x, k) => `<button data-o="${k}">${h(x)}</button>`).join("")}</div><dl class="enq-res" aria-live="polite"></dl></div>`;
+  const maj = () => {
+    const x = o.dossiers[n];
+    $(".enq-pub", z).innerHTML = `<p class="enq-aut">${h(x.auteur)}</p><p class="enq-txt">${h(x.texte)}</p><svg viewBox="0 0 320 180" role="img" aria-label="${h(x.alt)}">${x.image}</svg>`;
+    $(".enq-res", z).innerHTML = o.outils.map((t, k) => vus[n].has(k) ? `<dt>${h(t)}</dt><dd>${h(x.trouve[k])}</dd>` : "").join("") || `<dd class="muet">Choisis un outil.</dd>`;
+    $$("[data-n]", z).forEach((b, k) => b.setAttribute("aria-pressed", k === n)); $$("[data-o]", z).forEach((b, k) => b.setAttribute("aria-pressed", vus[n].has(k)));
+  };
+  z.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; if (b.dataset.n) n = +b.dataset.n; if (b.dataset.o) vus[n].add(+b.dataset.o); maj(); });
+  maj();
   return { reveler() {} };
 }
 

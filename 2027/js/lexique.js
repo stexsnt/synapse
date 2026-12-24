@@ -48,7 +48,12 @@ LEXIQUE.push(
   { t: "Fiabilité", c: "4.2", d: "Qualité d'un système mesurée en comptant ses erreurs sur des cas dont on connaît la réponse." },
   { t: "Crédibilité", c: "4.2", d: "Impression de justesse que donne une réponse à celui qui la lit : ton assuré, style soigné. Elle ne garantit pas la fiabilité." },
   { t: "Déclaration d'usage", c: "4.3", d: "Indication, dans un travail, de ce qu'on a fait avec une IA : outil, date, demandes, ce qu'on a gardé, modifié et vérifié." },
-  { t: "Agent d'IA", c: "4.3", d: "Système d'IA qui ne se contente pas de répondre, mais agit dans son environnement : recherche, formulaires, messages, réservations." }
+  { t: "Agent d'IA", c: "4.3", d: "Système d'IA qui ne se contente pas de répondre, mais agit dans son environnement : recherche, formulaires, messages, réservations." },
+  { t: "Bruit (image)", c: "4.4", d: "Pixels tirés au hasard. Un modèle de diffusion part d'une image faite uniquement de bruit." },
+  { t: "Modèle de diffusion", c: "4.4", d: "Générateur d'images dont les paramètres sont ajustés pour retrouver du bruit ajouté à des images. Pour produire une image, il part de bruit seul et en retire une partie à chaque étape." },
+  { t: "Étiquette d'origine", c: "4.4", d: "Informations jointes à un fichier, qui disent comment il a été créé et modifié. Elle peut se perdre, par exemple lors d'une capture d'écran : son absence ne prouve rien." },
+  { t: "Filigrane (watermark)", c: "4.4", d: "Marque, souvent invisible, inscrite dans l'image, le son ou la vidéo elle-même, et qu'un programme peut lire pour savoir que le contenu a été généré." },
+  { t: "Détecteur d'IA", c: "4.4", d: "Programme qui estime si un contenu a été généré. Il se trompe parfois : son alerte n'est pas une preuve, surtout quand les contenus générés sont rares." }
 );
 LEXIQUE.push(
   { t: "Codage", c: "1.1", d: "Transformation d'une information (texte, image, son) en données : des nombres, écrits en binaire." },

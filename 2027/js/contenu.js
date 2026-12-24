@@ -72,7 +72,11 @@ const PAUSES = {
   "c4.3": { apres: "Préparer le débat",
     acquis: ["reconnaître quand l'IA soutient ta réflexion et quand elle la remplace", "écrire une demande sans information personnelle inutile", "donner des arguments sur les agents « compagnons »"],
     suite: "une expérience menée avec de vrais élèves : ceux qui utilisaient l'IA à l'entraînement ont-ils mieux réussi le contrôle ? Puis, déclarer son usage de l'IA.",
-    rappel: [["Pourquoi est-il plus difficile de repérer une erreur de l'IA sur un sujet qu'on ne connaît pas ?", "La réponse est presque toujours crédible : il faut déjà savoir pour voir ce qui est faux."], ["Que retires-tu d'une demande avant de l'envoyer ?", "Les informations personnelles inutiles, sur toi et sur les autres : on remplace les noms par des rôles, comme « une amie »."], ["Donne un exemple où l'IA soutient ta réflexion sans la remplacer.", "Par exemple, elle t'explique une notion autrement, puis tu refais l'exercice seul ; ou elle te pose des questions pour réviser."]] }
+    rappel: [["Pourquoi est-il plus difficile de repérer une erreur de l'IA sur un sujet qu'on ne connaît pas ?", "La réponse est presque toujours crédible : il faut déjà savoir pour voir ce qui est faux."], ["Que retires-tu d'une demande avant de l'envoyer ?", "Les informations personnelles inutiles, sur toi et sur les autres : on remplace les noms par des rôles, comme « une amie »."], ["Donne un exemple où l'IA soutient ta réflexion sans la remplacer.", "Par exemple, elle t'explique une notion autrement, puis tu refais l'exercice seul ; ou elle te pose des questions pour réviser."]] },
+  "c4.4": { apres: "Trois publications à vérifier",
+    acquis: ["expliquer comment une image est générée à partir du bruit", "dire ce qu'est un hypertrucage et ce que la loi interdit", "vérifier une publication en cherchant autour de l'image"],
+    suite: "un jury de concours photo veut éliminer toutes les images qu'un détecteur signale comme générées. Est-ce une bonne idée ?",
+    rappel: [["D'où part un modèle de diffusion pour fabriquer une image ?", "D'une image de bruit, faite de pixels tirés au hasard. Il en retire une partie à chaque étape."], ["Tu reconnais parfaitement la voix d'une personne dans un message. Est-ce une preuve qu'elle a parlé ?", "Non, une voix peut être imitée. On vérifie par un autre moyen, par exemple en la rappelant."], ["Quelles questions te poses-tu devant une image surprenante ?", "Qui publie ? D'où vient l'image ? Qui d'autre en parle ?"]] }
 };
 
 const SYNAPSE_CONF = {
@@ -83,7 +87,7 @@ const SYNAPSE_CONF = {
   niveaux: [[0, "Données brutes"], [150, "Premier neurone"], [450, "Réseau en formation"], [900, "Modèle entraîné"], [1500, "Modèle testé"], [2200, "Esprit critique"]],
   carte: "Carte des cinq questions du projet de programme",
   accroche: "Comprendre l'IA pour ne pas la subir.",
-  presentation: "Dix-neuf chapitres suivent le parcours des données : leur codage, leur traitement, l'IA construite à partir d'elles, leur stockage. Des leçons courtes, des manipulations, du Python, et un problème par chapitre, avec un résultat inattendu. Le site suit le projet de programme qui doit succéder à SNT à la rentrée 2027.",
+  presentation: "Vingt chapitres suivent le parcours des données : leur codage, leur traitement, l'IA construite à partir d'elles, leur stockage. Des leçons courtes, des manipulations, du Python, et un problème par chapitre, avec un résultat inattendu. Le site suit le projet de programme qui doit succéder à SNT à la rentrée 2027.",
   liens: "<a class=\"btn secondaire\" href=\"presentation.html\">Voir le diaporama de présentation</a>"
 };
 
@@ -143,6 +147,39 @@ const RECO = {
   contenus: [["Skate : premières figures", "sport"], ["Finale de basket", "sport"], ["Crêpes en 5 minutes", "cuisine"], ["Gâteau au chocolat", "cuisine"], ["Partie d'échecs commentée", "jeux"], ["Énigmes de logique", "jeux"], ["Le système solaire", "sciences"], ["Volcans en éruption", "sciences"]],
   utilisateurs: [["Ana", [0, 1, 4]], ["Bilal", [0, 6, 7, 1]], ["Chloé", [2, 3, 6]], ["Dylan", [4, 5]], ["Emma", [2, 3]]],
   depart: [0, 6]
+};
+/* Chapitre 4.4 : modèle minuscule de débruitage. Trois images d'entraînement de 16 × 16 pixels, chacune formée d'un haut et d'un bas (une lettre par pixel). */
+const DEBRUITAGE = {
+  couleurs: { c: "#8FD0F5", j: "#FFC928", n: "#1B2550", b: "#FFF3C4", g: "#A9B4C2", w: "#FFFFFF", v: "#5FA84A", r: "#C8452F", m: "#F3E2C0", o: "#6B4226", e: "#1F6FB2", s: "#E7C07A", f: "#2F7A3B" },
+  hauts: [
+    { nom: "soleil", im: ["cccccccccccccccc", "ccccccccccjjjccc", "cccccccccjjjjjcc", "cccccccccjjjjjcc", "cccccccccjjjjjcc", "ccccccccccjjjccc", "cccccccccccccccc", "cccccccccccccccc"] },
+    { nom: "nuit", im: ["nnnnnnnnnnnnnnnn", "nnbbnnnnnnnnbnnn", "nnnbbnnnnnnnnnnn", "nnnbbbnnnnnnnnnn", "nnnbbbnnnbnnnnnn", "nnnbbnnnnnnnnnbn", "nnbbnnnnnnnnnnnn", "nnnnnnnbnnnnnnnn"] },
+    { nom: "neige", im: ["ggwggggggggwgggg", "ggggggwggggggggw", "wggggggggwgggggg", "ggggwggggggggwgg", "ggwggggwgggggggg", "gggggggggggwgggw", "gwgggwgggggggggg", "gggggggggwgggwgg"] }],
+  bas: [
+    { nom: "cactus", im: ["ssssssssffssssss", "ssssssssffsfssss", "sssssfssffsfssss", "sssssfssffffssss", "sssssfffffssssss", "ssssssssffssssss", "ssssssssffssssss", "ssssssssssssssss"] },
+    { nom: "bateau", im: ["eeeeeeeweeeeeeee", "eeeeeeewweeeeeee", "eeeeeeewwweeeeee", "eeeeeeewwwweeeee", "eeeeeeeoeeeeeeee", "eeerrrrrrrrrreee", "eeeerrrrrrrreeee", "eeeeeeeeeeeeeeee"] },
+    { nom: "maison", im: ["vvvvvvrrrrvvvvvv", "vvvvvrrrrrrvvvvv", "vvvvrrrrrrrrvvvv", "vvvvmmmmmmmmvvvv", "vvvvmemmmmemvvvv", "vvvvmmmoommmvvvv", "vvvvmmmoommmvvvv", "vvvvvvvvvvvvvvvv"] }],
+  entrainement: [[0, 0], [1, 1], [2, 2]],
+  etapes: 12,
+  demandes: [{ nom: "aucune", haut: -1, bas: -1 }, { nom: "« une maison »", haut: -1, bas: 2 }, { nom: "« la nuit »", haut: 1, bas: -1 }]
+};
+
+/* Chapitre 4.4 : trois publications inventées, à vérifier avec quatre outils. */
+const ENQUETE = {
+  outils: ["Regarder l'image de près", "Chercher d'où elle vient", "Lire son étiquette d'origine", "Chercher d'autres sources"],
+  dossiers: [
+    { nom: "Le mouton", auteur: "Compte inconnu, il y a 2 heures", texte: "Un mouton se promène dans la cour du lycée !!!",
+      alt: "Dessin : un mouton dans une cour, devant un bâtiment",
+      image: `<rect width="320" height="180" fill="#BFE3F7"/><rect x="20" y="22" width="280" height="92" fill="#E9D5B5"/><g fill="#5B7C99">${[40, 88, 136, 184, 232].map(x => `<rect x="${x}" y="36" width="30" height="24"/><rect x="${x}" y="74" width="30" height="24"/>`).join("")}</g><rect y="114" width="320" height="66" fill="#B9BDC6"/><g fill="#3A3A44"><rect x="140" y="140" width="5" height="22"/><rect x="152" y="140" width="5" height="22"/><rect x="176" y="140" width="5" height="22"/><rect x="188" y="140" width="5" height="22"/><ellipse cx="205" cy="118" rx="13" ry="9"/><ellipse cx="196" cy="110" rx="6" ry="3"/></g><g fill="#FFFDF5" stroke="#8C8778" stroke-width="1.5"><circle cx="146" cy="126" r="15"/><circle cx="162" cy="118" r="16"/><circle cx="180" cy="122" r="16"/><circle cx="154" cy="136" r="14"/><circle cx="174" cy="136" r="15"/></g><ellipse cx="164" cy="128" rx="24" ry="15" fill="#FFFDF5"/><circle cx="209" cy="116" r="1.8" fill="#fff"/>`,
+      trouve: ["Les pattes sont un peu floues et l'ombre semble bizarre. Un appareil photo de téléphone peut produire les mêmes défauts.", "Aucune copie plus ancienne. L'image est apparue il y a 2 heures.", "Aucune étiquette.", "La vie scolaire a envoyé un message aux familles : un mouton s'est échappé du pré voisin. Deux professeurs l'ont vu. Le journal local en parle."] },
+    { nom: "Le pont", auteur: "Alerte Info Région, ce matin", texte: "URGENT : le pont de la rocade s'est effondré cette nuit. Partagez !",
+      alt: "Dessin : un pont dont le tablier est rompu au-dessus d'une rivière",
+      image: `<rect width="320" height="180" fill="#D5DCE4"/><rect y="120" width="320" height="60" fill="#4F86A8"/><path d="M0 92L60 92L60 180L0 180Z M320 92L260 92L260 180L320 180Z" fill="#7F9A63"/><g fill="#8A8D94"><rect x="0" y="78" width="118" height="14"/><rect x="214" y="78" width="106" height="14"/><rect x="92" y="92" width="16" height="70"/><rect x="222" y="92" width="16" height="70"/><path d="M118 78L172 138L160 148L112 92Z"/></g><g stroke="#4B4E55" stroke-width="2" fill="none"><path d="M0 68H116M20 68V78M50 68V78M80 68V78M110 68V78M216 68H320M226 68V78M256 68V78M286 68V78"/></g>`,
+      trouve: ["Rien d'anormal : l'image est nette, les ombres sont cohérentes.", "La même photo illustre un article de 2019. Il parle d'un pont situé dans un autre pays.", "Aucune étiquette : la photo date d'avant leur généralisation.", "La mairie annonce que la rocade est ouverte et que le pont n'a rien."] },
+    { nom: "Le maire", auteur: "Vidéo reçue dans un groupe", texte: "Écoutez le maire : « La piscine sera démolie en janvier. »",
+      alt: "Dessin : une personne parle derrière un pupitre, dans une vidéo",
+      image: `<rect width="320" height="180" fill="#2E3A59"/><g><rect x="30" y="26" width="16" height="70" fill="#2B4FA2"/><rect x="46" y="26" width="16" height="70" fill="#F4F4F4"/><rect x="62" y="26" width="16" height="70" fill="#D0413B"/><rect x="26" y="22" width="4" height="140" fill="#C9A94F"/></g><path d="M112 180C112 118 136 104 160 104C184 104 208 118 208 180Z" fill="#59657F"/><path d="M150 104L160 128L170 104Z" fill="#fff"/><circle cx="160" cy="74" r="27" fill="#D9A47C"/><path d="M133 70C132 42 188 42 187 70C178 58 146 58 133 70Z" fill="#4A3426"/><circle cx="151" cy="74" r="2.6" fill="#222"/><circle cx="169" cy="74" r="2.6" fill="#222"/><path d="M151 87Q160 93 169 87" stroke="#7A3B2E" stroke-width="2.5" fill="none"/><rect x="104" y="140" width="112" height="40" fill="#8B5E3C"/><rect x="98" y="134" width="124" height="9" fill="#A87449"/><circle cx="288" cy="152" r="16" fill="#fff"/><path d="M283 144L296 152L283 160Z" fill="#2E3A59"/>`,
+      trouve: ["Rien d'anormal : la voix est la sienne, les lèvres suivent les mots.", "Une vidéo plus ancienne montre la même salle et les mêmes gestes. Le maire y présente ses vœux et ne parle pas de la piscine.", "Aucune étiquette. Le fichier est un enregistrement d'écran : si elle existait, elle a été perdue.", "La mairie dément. Le compte rendu du dernier conseil municipal prévoit au contraire des travaux de rénovation."] }]
 };
 const PARCOURS = [
 {
@@ -1894,7 +1931,7 @@ print("Faux négatifs :", faux_negatifs(RESULTATS))`,
   ]
 },
 {
-  id: "p4", titre: "Comment une IA générative produit-elle du texte, et peut-on lui faire confiance ?", sous: "Jetons et modèle bigramme ; fournisseur, déployeur et instructions cachées ; usage réfléchi",
+  id: "p4", titre: "Comment une IA générative produit-elle du texte, et peut-on lui faire confiance ?", sous: "Jetons et modèle bigramme ; fournisseur, déployeur et instructions cachées ; usage réfléchi ; images générées et hypertrucages",
   chapitres: [
   {
     id: "c4.1", num: "4.1", titre: "Écrire jeton par jeton", resume: "Jetons, probabilités, modèle bigramme, plausible ou vrai",
@@ -2308,6 +2345,158 @@ print(suivants.count("forêt"), "sur", len(suivants))`,
 <p><strong>Attachement.</strong> Certains agents sont conçus pour retenir l'utilisateur. Un agent n'est pas une personne ; un tuteur IA aide s'il fait réfléchir.</p>
 <p><strong>Déclaration d'usage.</strong> Dans le cadre fixé par l'Éducation nationale et le professeur, un usage permis se déclare : outil, date, demandes, ce qui a été gardé, modifié, vérifié.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>distinguer un usage qui soutient ma réflexion d'un usage qui la remplace</li><li>repérer et retirer les informations personnelles d'une demande</li><li>reconnaître une conception qui cherche à me retenir</li><li>rédiger une déclaration d'usage</li></ul>` },
+    ]
+  },
+  {
+    id: "c4.4", num: "4.4", titre: "Images générées et hypertrucages", resume: "Fabriquer une image à partir du bruit ; imiter une personne ; loi ; vérifier avant de partager",
+    etapes: [
+      { t: "quiz", titre: "La voix de la proviseure",
+        doc: `<p>Dimanche soir, un message vocal arrive dans le groupe de la classe. C'est la voix de la proviseure :</p>
+<blockquote class="recit">Bonsoir à tous. En raison d'une panne de chauffage, les cours de demain sont annulés. Faites passer le message.</blockquote>
+<p class="muet">Situation inventée.</p>`,
+        questions: [
+          { q: "Que fais-tu en premier ?", choix: ["Je transfère le message, pour rendre service aux autres.", "Je regarde s'il est aussi annoncé sur l'ENT du lycée.", "Je le réécoute plusieurs fois, pour bien reconnaître la voix."], bon: 1,
+            retours: ["Et si le message est faux ? Combien d'élèves l'auront reçu de ta part ?", "", "Supposons que la voix soit parfaitement reconnaissable. Qu'est-ce que cela prouverait ?"], expl: "On cherche la même information à un endroit que la proviseure contrôle : l'ENT, le site du lycée, la vie scolaire." },
+          { q: "C'est bien sa voix, sans aucun doute possible. Que peut-on en conclure ?", choix: ["Qu'elle a prononcé ces phrases, puisqu'une voix est unique.", "Presque rien : une voix peut être imitée à partir d'enregistrements.", "Que le message est faux, car une vraie voix grésille au téléphone."], bon: 1,
+            retours: ["Une voix est unique, mais que produit un modèle réglé sur des enregistrements de cette voix ?", "", "Un vrai message peut être très net. La qualité du son ne permet de conclure dans aucun sens."], expl: "Des outils imitent une voix à partir d'un enregistrement parfois très court." },
+          { q: "Des chercheurs ont rassemblé 56 études, soit plus de 86 000 participants. Face à des contenus trompeurs de bonne qualité, quelle est la part de bonnes réponses ?", choix: ["Environ 95 %.", "Environ 75 %.", "Environ 55 %."], bon: 2,
+            retours: ["C'est ce que beaucoup pensent d'eux-mêmes. Les résultats sont bien plus bas.", "C'est encore trop optimiste. Combien obtiendrait-on en répondant à pile ou face ?", ""], expl: "À peine mieux que pile ou face, qui donne 50 %. (Diel et ses collègues, 2024 ; textes, images, voix et vidéos réunis.)" },
+        ] },
+      { t: "lecon", titre: "Partir du bruit",
+        texte: `<p>Au chapitre 4.1, le modèle écrivait un mot après l'autre. Pour les images, beaucoup de générateurs procèdent autrement. Ils partent d'une image de <strong>bruit</strong>, faite de pixels tirés au hasard, et la corrigent un peu à chaque étape. Ce sont des <strong>modèles de diffusion</strong>.</p>
+<p><strong>L'entraînement.</strong> On prend de très nombreuses images avec leur description. On ajoute du bruit à chacune, puis on ajuste les paramètres pour que le modèle retrouve le bruit ajouté. Comme on connaît ce bruit, on peut mesurer l'erreur.</p>
+<p><strong>La génération.</strong> On donne au modèle du bruit seul. Il estime ce qui ressemble à du bruit, en retire une partie, et recommence, souvent des dizaines de fois. La demande écrite oriente chaque correction.</p>
+<p>D'autres modèles découpent l'image en morceaux et les produisent l'un après l'autre, comme les jetons d'un texte.</p>
+<p>Dans les deux cas, on obtient une image <strong>plausible</strong> : elle ressemble aux images d'entraînement. Elle ne montre rien qui se soit passé devant un appareil photo.</p>` },
+      { t: "quiz", titre: "Du brouillard à l'image", widget: "debruitage", debruitage: DEBRUITAGE,
+        intro: "Ce modèle minuscule a été construit avec trois images de 16 × 16 pixels. Il traite séparément le haut et le bas. À chaque étape, il estime à quoi ressemble le brouillard, puis en retire une partie. Fabrique plusieurs images, puis réponds.",
+        questions: [
+          { q: "Sans demande, combien d'images différentes ce modèle peut-il produire ?", nombre: 9,
+            retours: { 3: "3, ce sont les images d'entraînement. Le haut et le bas viennent-ils toujours de la même ?", 6: "Tu as additionné les hauts et les bas. Pour chaque haut, combien de bas sont possibles ?" }, sinon: "Combien de hauts différents ? Pour chacun, combien de bas ?",
+            expl: "3 hauts et 3 bas, donc 3 × 3 = 9 images." },
+          { q: "Combien de ces images ne figuraient pas dans l'entraînement ?", nombre: 6,
+            retours: { 3: "3, c'est le nombre d'images d'entraînement. On cherche les autres.", 9: "9, c'est le nombre total d'images possibles. Certaines ont servi à l'entraînement.", 0: "Fabrique quelques images de plus et regarde la liste des images produites." }, sinon: "Retire du total les images qui ont servi à l'entraînement.",
+            expl: "9 − 3 = 6. Le modèle ne se contente pas de recopier : il recombine." },
+          { q: "Avec la demande « une maison », combien d'images différentes sont possibles ?", nombre: 3,
+            retours: { 1: "La demande fixe le bas. Le haut est-il fixé, lui aussi ?", 9: "9, c'est sans demande. Qu'est-ce que la demande impose ici ?" }, sinon: "Choisis cette demande et fabrique plusieurs images. Qu'est-ce qui change encore ?",
+            expl: "Le bas est imposé, il reste 3 hauts possibles. Une demande restreint les possibilités, sans tout fixer." },
+          { q: "Deux élèves lancent le modèle sans demande et obtiennent deux images différentes. Pourquoi ?", choix: ["Leur image de départ, tirée au hasard, n'est pas la même.", "Les paramètres du modèle changent à chaque utilisation.", "Le modèle évite de produire deux fois la même image."], bon: 0,
+            retours: ["", "Les paramètres sont ajustés pendant l'entraînement, puis ne bougent plus. Qu'est-ce qui change quand tu cliques sur « Nouveau bruit » ?", "Regarde ta liste : la même image peut-elle revenir ?"], expl: "Le bruit de départ joue ici le rôle du tirage au sort dans un texte." },
+          { q: "Le modèle peut produire de la neige tombant sur un cactus, en plein désert. Que faut-il en retenir ?", choix: ["Que cette scène existait dans ses images d'entraînement.", "Qu'il assemble des éléments vus, sans vérifier que la scène a existé.", "Que son entraînement a échoué et qu'il faut le recommencer."], bon: 1,
+            retours: ["Compare avec les trois images d'entraînement : où était la neige ? Où était le cactus ?", "", "Il fait ce pour quoi il est réglé : produire une image qui ressemble aux autres. Lui a-t-on demandé qu'elle soit vraie ?"], expl: "C'est l'équivalent en image de « Paris est en Italie ». Un vrai modèle traite l'image entière et évite mieux ces mélanges, mais il ne vérifie pas davantage les faits." },
+        ] },
+      { t: "code", titre: "Ajouter du bruit", d: 1,
+        caches: ["bruiter([10, 20, 30], [110, 220, 130], 0.5)", "bruiter([200], [100], 0.25)", "bruiter([], [], 0.5)", "bruiter(LIGNE, BRUIT, 0.75)"],
+        enonce: `<p>Pour entraîner un modèle de diffusion, un programme ajoute du bruit à des images. Voici une ligne de six pixels en niveaux de gris et six valeurs tirées au hasard.</p><p>Complète <code>bruiter(image, bruit, p)</code>, où <code>p</code> est la part de bruit, entre 0 et 1. Chaque nouveau pixel vaut :</p><p class="formule">(1 − p) × pixel de l'image + p × valeur du bruit</p><p>Avec p = 0, l'image est intacte. Avec p = 1, il ne reste que le bruit.</p>`,
+        depart: `LIGNE = [255, 255, 40, 40, 255, 255]
+BRUIT = [15, 201, 90, 240, 61, 131]
+
+def bruiter(image, bruit, p):
+    resultat = []
+    for i in range(len(image)):
+        pixel = image[i]   # à corriger : il manque le bruit
+        resultat.append(round(pixel))
+    return resultat
+
+print(bruiter(LIGNE, BRUIT, 0))
+print(bruiter(LIGNE, BRUIT, 0.5))
+print(bruiter(LIGNE, BRUIT, 1))`,
+        solution: `LIGNE = [255, 255, 40, 40, 255, 255]
+BRUIT = [15, 201, 90, 240, 61, 131]
+
+def bruiter(image, bruit, p):
+    resultat = []
+    for i in range(len(image)):
+        pixel = (1 - p) * image[i] + p * bruit[i]
+        resultat.append(round(pixel))
+    return resultat
+
+print(bruiter(LIGNE, BRUIT, 0))
+print(bruiter(LIGNE, BRUIT, 0.5))
+print(bruiter(LIGNE, BRUIT, 1))`,
+        tests: [{ appels: [["bruiter(LIGNE, BRUIT, 0)", "[255, 255, 40, 40, 255, 255]"], ["bruiter(LIGNE, BRUIT, 0.5)", "[135, 228, 65, 140, 158, 193]"], ["bruiter(LIGNE, BRUIT, 1)", "[15, 201, 90, 240, 61, 131]"]] }],
+        indices: ["Quel pixel de l'image et quelle valeur du bruit utilise-t-on au tour i ?", "Dans la formule, par quoi multiplie-t-on le pixel ? Et le bruit ? Comment écrit-on une multiplication en Python ?"] },
+      { t: "lecon", titre: "Imiter une personne",
+        texte: `<p>Un <strong>hypertrucage</strong> (<em>deepfake</em>) est une image, une voix ou une vidéo générée ou modifiée qui imite une personne réelle. Le même procédé sert à doubler un film ou à redonner une voix à quelqu'un qui l'a perdue. Ce qui compte, c'est l'accord de la personne et l'honnêteté envers le public.</p>
+<p><strong>Ce que dit la loi française.</strong> Diffuser un contenu généré qui montre une personne ou reproduit sa voix, sans son accord, est un délit si le trucage n'est ni évident ni clairement signalé. La peine peut aller jusqu'à un an de prison et 15 000 € d'amende, et jusqu'à deux ans et 45 000 € si la diffusion se fait en ligne. Un hypertrucage à caractère sexuel diffusé sans accord est puni plus lourdement, même s'il est présenté comme un faux.</p>
+<p><strong>Ce que dit le règlement européen sur l'IA.</strong> Depuis août 2026, une organisation qui diffuse un hypertrucage doit le signaler. Les outils doivent aussi laisser dans leurs images, sons et vidéos une marque lisible par une machine.</p>
+<aside class="savoir"><p><strong>Si cela t'arrive, ou arrive à quelqu'un.</strong> La victime n'y est pour rien. Ne partage pas le contenu, garde des preuves (captures, liens) et parles-en à un adulte de confiance. Le <strong>3018</strong>, numéro national pour les jeunes victimes de violences numériques, est gratuit et peut aider à faire retirer le contenu.</p></aside>
+<p class="muet">Règles en vigueur en décembre 2026.</p>` },
+      { t: "tri", titre: "Publier ou non ?", q: "Chaque élève veut publier un contenu généré. Peut-il le faire tel quel ?",
+        categories: ["Acceptable", "À ne pas publier"],
+        items: [
+          { txt: "Un château fort dessiné par une IA pour un exposé, avec la mention « image générée ».", cat: 0, expl: "Personne n'est imité et le lecteur est prévenu.", retour: "Quelqu'un est-il imité ? Le lecteur est-il trompé ?" },
+          { txt: "La voix imitée d'un camarade qui insulte un professeur, « pour rire », sans le prévenir.", cat: 1, expl: "Sans son accord, et rien ne dit que c'est un trucage. L'intention de rire ne change pas l'effet.", retour: "A-t-il donné son accord ? Que penseront ceux qui l'écoutent sans connaître la blague ?" },
+          { txt: "Le message d'accueil de la proviseure traduit en espagnol avec sa propre voix, à sa demande, avec la mention « voix générée ».", cat: 0, expl: "La personne est d'accord et le public est informé.", retour: "Vérifie deux points : l'accord de la personne et l'information du public." },
+          { txt: "L'image générée d'une camarade dans une situation humiliante, avec la mention « fait par une IA ».", cat: 1, expl: "La mention ne répare pas l'humiliation. Cela peut relever du harcèlement.", retour: "Le public est prévenu. Est-ce que cela suffit à la personne représentée ?" },
+          { txt: "La photo générée d'un accident devant le lycée, sans mention, « pour voir qui y croit ».", cat: 1, expl: "Des familles peuvent s'affoler, des secours se déplacer pour rien.", retour: "Mets-toi à la place d'un parent qui reçoit cette image. Que fait-il ?" },
+          { txt: "Une affiche du club théâtre où un robot imaginaire salue le public, avec la mention « image générée ».", cat: 0, expl: "Un personnage inventé, et une mention claire.", retour: "Qui est représenté sur cette affiche ?" },
+        ] },
+      { t: "lecon", titre: "Vérifier sans se fier à ses yeux",
+        texte: `<p>On conseillait autrefois de chercher les défauts : une main à six doigts, un texte illisible. Ces indices existent encore, mais ils disparaissent à mesure que les modèles progressent. Et une vraie photo floue ou compressée a aussi des défauts. L'image seule suffit rarement : il faut enquêter <strong>autour</strong> d'elle.</p>
+<ol><li><strong>S'arrêter.</strong> Un contenu qui choque ou qui presse de partager mérite une pause.</li><li><strong>Qui publie ?</strong> Un compte connu, qui engage sa réputation, ou un inconnu ?</li><li><strong>D'où vient l'image ?</strong> Une recherche par image retrouve parfois une version plus ancienne, avec une autre histoire.</li><li><strong>Qui d'autre en parle ?</strong> Un événement important laisse plusieurs traces indépendantes.</li></ol>
+<p>Au téléphone, si un proche demande de l'argent en urgence, on raccroche et on le rappelle au numéro que l'on connaît.</p>
+<p><strong>Et les outils automatiques ?</strong> Une <strong>étiquette d'origine</strong> ou un <strong>filigrane</strong> (<em>watermark</em>) peut indiquer qu'une image a été générée. Mais une étiquette se perd facilement, par exemple lors d'une capture d'écran : son absence ne prouve rien. Les <strong>détecteurs</strong>, eux, donnent une probabilité et se trompent.</p>
+<p>Dernier piège, dans l'autre sens : on peut aussi nier une vidéo authentique en disant « c'est une IA ». Douter de tout trompe autant que tout croire.</p>` },
+      { t: "quiz", titre: "Trois publications à vérifier", widget: "enquete", enquete: ENQUETE,
+        intro: "Ces trois publications sont inventées. Pour chacune, utilise les quatre outils et note ce que tu trouves, puis réponds.",
+        questions: [
+          { q: "Que vaut la publication sur le mouton ?", choix: ["L'événement a bien eu lieu.", "C'est une vraie photo, utilisée pour raconter autre chose.", "C'est une image générée."], bon: 0,
+            retours: ["", "Existe-t-il une version plus ancienne de cette photo ?", "Tu t'appuies sans doute sur les pattes floues. Que disent les autres sources ?"], expl: "La scène est surprenante et l'image a des défauts, mais plusieurs sources indépendantes confirment." },
+          { q: "Et la publication sur le pont ?", choix: ["L'événement a bien eu lieu.", "C'est une vraie photo, utilisée pour raconter autre chose.", "C'est une image générée."], bon: 1,
+            retours: ["Que dit la mairie ? Et de quand date la photo ?", "", "La photo illustrait déjà un article en 2019. Que montrait-elle alors ?"], expl: "Pas besoin d'IA pour tromper : une photo authentique, sortie de son contexte, suffit." },
+          { q: "Pour la vidéo du maire, quels éléments sont décisifs ?", choix: ["Les lèvres suivent les mots et la voix est la sienne.", "La vidéo d'origine et le démenti de la mairie.", "L'absence d'étiquette d'origine sur le fichier."], bon: 1,
+            retours: ["Ces deux points iraient plutôt dans le sens d'une vidéo authentique. Un bon hypertrucage les réussit aussi.", "", "Les deux autres publications n'ont pas d'étiquette non plus. L'une d'elles dit pourtant vrai."], expl: "C'est un hypertrucage. On le découvre grâce à ce qui entoure la vidéo, pas grâce à un défaut." },
+          { q: "Pour combien de ces publications l'outil « Regarder l'image de près » permettait-il, à lui seul, de conclure correctement ?", nombre: 0,
+            retours: { 1: "Laquelle ? Relis ce que donne cet outil pour chacune, sans regarder les autres.", 2: "Relis ce que donne cet outil pour chacune, sans regarder les autres.", 3: "Relis ce que donne cet outil pour chacune, sans regarder les autres." }, sinon: "Relis les trois résultats de cet outil. Lequel suffit pour conclure ?",
+            expl: "Aucune. Il aurait même fait soupçonner la seule publication qui disait vrai." },
+        ] },
+      { t: "probleme", titre: "Le détecteur du concours photo",
+        texte: `<p>Le journal du lycée organise un concours de photos avec les lycées de la région. Le règlement interdit les images générées. Une entreprise propose son détecteur et annonce :</p><blockquote class="recit">Il signale 90 % des images générées. Il ne se trompe que sur 10 % des photos authentiques.</blockquote><p>Le jury reçoit <strong>1 000 images</strong>. Il estime que <strong>5 %</strong> d'entre elles sont générées. Peut-il éliminer automatiquement les images signalées ?</p><p class="muet">Entreprise et taux inventés.</p>`,
+        parties: [
+          { titre: "Répartir les 1 000 images", texte: `<p>Combien d'images de chaque sorte le détecteur signale-t-il ? Combien laisse-t-il passer ?</p>`,
+            colonnes: ["Signalées", "Non signalées"], lignes: [{ nom: "Générées", v: [45, 5] }, { nom: "Authentiques", v: [95, 855] }],
+            retour: (v, nom, a) => v[0] === a[1] && v[1] === a[0] ? "tu as échangé les deux colonnes." : nom === "Générées" ? (v[0] === 900 || v[0] === 90 ? "90 % des images générées, et non des 1 000 images. Combien y en a-t-il ?" : "commence par calculer le nombre d'images générées : 5 % de 1 000.") : (v[0] === 100 ? "10 % des photos authentiques, et non des 1 000 images. Combien y en a-t-il ?" : "commence par calculer le nombre de photos authentiques, puis prends-en 10 %."),
+            indices: ["Combien y a-t-il d'images générées parmi les 1 000 ? Et de photos authentiques ?", "Sur chaque ligne, le total doit retomber sur ces deux nombres."],
+            bilan: `Le détecteur a bien les qualités annoncées : il signale 45 images générées sur 50, et se trompe sur 95 photos authentiques sur 950.` },
+          { titre: "Regarder les images signalées", texte: `<p>Le jury n'a sous les yeux que les images signalées. Combien sont-elles ? Combien sont en fait authentiques ? Quel pourcentage cela représente-t-il ? <span class="muet">(Arrondis à l'unité.)</span></p>`,
+            colonnes: ["Réponse"], tol: [0.5], lignes: [{ nom: "Images signalées", v: [140] }, { nom: "Dont authentiques", v: [95] }, { nom: "Pourcentage", v: [68] }],
+            retour: (v, nom, a) => nom === "Images signalées" ? "additionne les deux nombres de la colonne « Signalées »." : nom === "Dont authentiques" ? "ce nombre est déjà dans ton tableau." : v[0] === 10 ? "10 %, c'est la part des photos authentiques qui sont signalées. On cherche la part des images signalées qui sont authentiques." : v[0] === 32 ? "32 %, c'est la part des images générées parmi les images signalées. On demande les authentiques." : "divise le nombre de photos authentiques signalées par le nombre total d'images signalées, puis multiplie par 100.",
+            indices: ["Le pourcentage se calcule par rapport aux images signalées, pas par rapport aux 1 000."],
+            bilan: `Surprise : plus de <strong>deux images signalées sur trois</strong> sont authentiques. Le détecteur accuse surtout des innocents.` },
+          { titre: "Le même détecteur, un autre concours", texte: `<p>Un autre concours reçoit aussi 1 000 images, mais <strong>la moitié</strong> sont générées. Le détecteur est exactement le même. Refais le calcul.</p>`,
+            colonnes: ["Réponse"], tol: [0.5], lignes: [{ nom: "Images signalées", v: [500] }, { nom: "Dont authentiques", v: [50] }, { nom: "Pourcentage", v: [10] }],
+            retour: (v, nom, a) => nom === "Images signalées" ? (v[0] === 450 ? "tu as compté les images générées signalées. Des photos authentiques le sont aussi." : "cette fois, il y a 500 images générées et 500 photos authentiques. Combien sont signalées dans chaque groupe ?") : nom === "Dont authentiques" ? "10 % des 500 photos authentiques." : "divise le nombre de photos authentiques signalées par le nombre total d'images signalées, puis multiplie par 100.",
+            indices: ["Refais d'abord le tableau de la première partie avec 500 images de chaque sorte."],
+            bilan: `De 68 % à 10 % d'accusations injustes, avec le même détecteur. Ce qui a changé, c'est la proportion d'images générées. Quand elles sont <strong>rares</strong>, les fausses alertes dominent.` },
+          { titre: "Conseiller le jury", texte: `<p>Le jury du premier concours veut éliminer automatiquement toutes les images signalées. Rédige ton conseil, en cinq à dix lignes. Que risque-t-il ? Que peut-il faire du détecteur ? Quelle règle proposes-tu pour être juste avec les participants ?</p>`,
+            redaction: { min: 150,
+              criteres: ["Je dis clairement si l'élimination automatique est une bonne idée.", "Je cite au moins deux nombres calculés.", "J'explique pourquoi la proportion d'images générées compte.", "Je propose un usage raisonnable du détecteur.", "Je prévois un moyen pour un participant de se défendre."],
+              modele: `<p>Je déconseille l'élimination automatique. Sur 140 images signalées, 95 sont authentiques : 68 % des participants éliminés le seraient à tort. Et 5 images générées passeraient quand même.</p><p>L'annonce de l'entreprise n'est pas mensongère. Mais les images générées sont rares ici : 10 % d'erreurs sur 950 photos authentiques donnent plus d'alertes que 90 % de 50 images générées. Dans un concours où la moitié des images seraient générées, 10 % seulement des images signalées seraient authentiques.</p><p><strong>Ma proposition</strong> : une alerte n'est pas une preuve. Le jury peut l'utiliser pour choisir les images à examiner. Il demande alors au participant le fichier d'origine, d'autres photos prises au même moment, ou une explication. C'est une personne qui décide, après l'avoir écouté.</p><details><summary>Pour aller plus loin (facultatif)</summary><p>L'entreprise propose un réglage plus prudent : il signale 60 % des images générées et 2 % des photos authentiques. Que donne-t-il au premier concours ?</p><p><em>Réponse : 30 images générées et 19 photos authentiques signalées, soit 49 en tout. Il reste environ 39 % d'accusations injustes, et 20 images générées passent au lieu de 5. C'est le choix d'un seuil, comme au chapitre 3.4 : on échange une erreur contre l'autre.</em></p></details>` } }
+        ],
+        expl: "Un détecteur « fiable à 90 % » peut se tromper dans la plupart de ses accusations, si ce qu'il cherche est rare. Le même raisonnement vaut pour les détecteurs de textes écrits par une IA." },
+      { t: "quiz", titre: "QCM d'auto-évaluation",
+        questions: [
+          { q: "Pour produire une image, un modèle de diffusion…", choix: ["cherche sur Internet une photo qui correspond à la demande.", "part d'une image de bruit et la corrige étape par étape.", "colle des morceaux découpés dans des photos existantes."], bon: 1,
+            retours: ["Le modèle fonctionne même sans connexion à un moteur de recherche. D'où part-il ?", "", "Il ne garde pas une réserve de photos à découper : il a des paramètres. Que voyais-tu à la première étape ?"], expl: "La demande écrite oriente chaque correction." },
+          { q: "Pendant l'entraînement, on mesure l'erreur du modèle en comparant…", choix: ["le bruit qu'il a estimé et le bruit réellement ajouté.", "son image et la réalité photographiée par des humains.", "le temps qu'il met et le temps mis par un autre modèle."], bon: 0,
+            retours: ["", "Personne ne vérifie que la scène a existé. Que connaît-on exactement, puisqu'on l'a fabriqué ?", "La vitesse ne dit pas si l'image est bien corrigée."], expl: "On connaît la bonne réponse, puisque c'est nous qui avons ajouté le bruit." },
+          { q: "Une vidéo n'a aucune étiquette d'origine. On peut en conclure…", choix: ["qu'elle est authentique, sinon elle serait étiquetée.", "qu'elle est truquée, sinon elle serait étiquetée.", "rien : l'étiquette a pu être perdue ou n'avoir jamais existé."], bon: 2,
+            retours: ["Que devient l'étiquette si quelqu'un filme son écran ?", "La plupart des vraies vidéos n'en ont pas.", ""], expl: "La présence d'une étiquette renseigne ; son absence, non." },
+          { q: "Diffuser en ligne la voix imitée d'une personne, sans son accord et sans le signaler, c'est…", choix: ["autorisé si l'on ne gagne pas d'argent avec.", "autorisé si l'on voulait seulement faire rire.", "un délit puni par la loi."], bon: 2,
+            retours: ["La loi protège la personne imitée. L'argent gagné change-t-il ce qu'elle subit ?", "Celui qui écoute sait-il que c'est une blague ? Et la personne imitée ?", ""], expl: "Il faut l'accord de la personne, ou que le trucage soit évident ou clairement signalé. Et un contenu signalé peut rester interdit, s'il humilie par exemple." },
+          { q: "Quel est le meilleur réflexe devant une image qui te choque ?", choix: ["Zoomer pour chercher un défaut dans les mains.", "Chercher qui d'autre en parle et d'où vient l'image.", "La partager en demandant si elle est vraie."], bon: 1,
+            retours: ["Une image générée peut être sans défaut, et une vraie photo en avoir. Où chercher d'autres indices ?", "", "Tu contribues déjà à la diffuser. Que faire avant ?"], expl: "On enquête autour de l'image, avant de la partager." },
+          { q: "Un détecteur signale 20 images : 5 sont générées, 15 authentiques. Quelle part de ses alertes est fausse ?", nombre: 75, unite: "%", expl: "15 ÷ 20 = 0,75. Trois alertes sur quatre accusent à tort.",
+            retours: { 25: "25 %, c'est la part des alertes justes.", 15: "15, c'est un nombre d'images. Sur combien d'alertes ?", 0.75: "Le calcul est bon : il reste à l'écrire en pourcentage.", 33: "Tu as comparé 5 à 15. Compare plutôt au nombre total d'alertes." }, sinon: "Divise le nombre d'images signalées à tort par le nombre total d'images signalées, puis multiplie par 100.",
+            jumelle: { q: "Un détecteur signale 50 textes : 40 sont écrits par une IA, 10 par des élèves. Quelle part de ses alertes est fausse ?", nombre: 20, unite: "%", retours: { 80: "80 %, c'est la part des alertes justes.", 25: "Tu as comparé 10 à 40. Compare au nombre total d'alertes.", 10: "10, c'est un nombre de textes. Sur combien d'alertes ?", 0.2: "Le calcul est bon : il reste à l'écrire en pourcentage." }, sinon: "Divise le nombre de textes d'élèves signalés par le nombre total d'alertes.", expl: "10 ÷ 50 = 0,2. Dix élèves seraient accusés à tort." } },
+        ] },
+      { t: "lecon", synthese: true, titre: "Fiche synthèse",
+        texte: `<p><strong>Modèle de diffusion.</strong> Pendant l'entraînement, on ajoute du bruit à des images et on ajuste les paramètres pour que le modèle retrouve ce bruit. Pour générer, il part de <strong>bruit</strong> seul et le retire étape par étape. La demande écrite l'oriente. L'image obtenue est <strong>plausible</strong> ; elle ne montre pas un événement réel.</p>
+<p><strong>Hypertrucage.</strong> Image, voix ou vidéo qui imite une personne réelle. Sans son accord, et si le trucage n'est ni évident ni clairement signalé, le diffuser est un délit. En cas de problème : ne pas partager, garder des preuves, en parler à un adulte, appeler le <strong>3018</strong>.</p>
+<p><strong>Vérifier.</strong> S'arrêter ; qui publie ? d'où vient l'image ? qui d'autre en parle ? Une vraie photo sortie de son contexte trompe aussi. Reconnaître une voix ou un visage ne prouve plus rien.</p>
+<p><strong>Étiquettes et détecteurs.</strong> L'absence d'<strong>étiquette</strong> ou de <strong>filigrane</strong> ne prouve rien. Quand les images générées sont rares, la plupart des alertes d'un <strong>détecteur</strong> peuvent être fausses : une alerte n'est pas une preuve.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer comment une image est générée à partir du bruit</li><li>dire ce qu'est un hypertrucage et ce que la loi interdit</li><li>vérifier une publication avec quatre questions</li><li>calculer la part de fausses alertes d'un détecteur</li><li>dire vers qui me tourner si je suis visé</li></ul>` },
     ]
   },
   ]
