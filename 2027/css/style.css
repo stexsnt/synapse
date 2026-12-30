@@ -777,7 +777,7 @@ table.donnees { font-size: 1rem; background: none; } .donnees th, .donnees td { 
 
 /* Exercice en deux côtés : énoncé, réponse */
 .deux { padding: 0; } .deux > * { max-width: none; } .deux + .etape-nav { margin-top: 0; }
-.enonce { padding: 0 var(--marge) 1.4rem; } .enonce .etape-type { padding: clamp(1.2rem, 3vw, 2.4rem) 0 .5rem; } .enonce > :last-child { margin-bottom: 0; }
+.deux > .enonce { padding: 0 var(--marge) 1.4rem; } .deux > .enonce .etape-type { padding: clamp(1.2rem, 3vw, 2.4rem) 0 .5rem; } .deux > .enonce > :last-child { margin-bottom: 0; }
 .cote-rep { background: var(--pf); padding: clamp(1.3rem, 3.4vw, 3rem) var(--marge) clamp(1.6rem, 3.4vw, 3rem); } .cote-rep > * { max-width: 44rem; } .cote-rep > :first-child, .cote-rep .quiz-n { margin-top: 0; }
 .cote-rep .tri { border-bottom-color: var(--encre2); } .cote-rep .tri li { border-top-color: var(--encre2); } .cote-rep .tri li:first-child { border-top: 0; padding-top: 0; } .cote-rep .tri li.juste, .cote-rep .tri li.faux { padding: 1rem; }
 .cote-rep .tri-choix button:not([aria-pressed="true"]), .cote-rep input, .cote-rep textarea { background: var(--fond); }
@@ -785,10 +785,11 @@ table.donnees { font-size: 1rem; background: none; } .donnees th, .donnees td { 
 .cote-rep .choix button:disabled:not(.bon):not(.faux) { opacity: .7; }
 .court .choix { grid-template-columns: 1fr 1fr; } .court .choix button { min-height: 6.4rem; text-align: center; font: 700 2rem/1.1 var(--titre); }
 @media (min-width: 1000px) {
-  .deux { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 27rem; } .enonce { padding-right: clamp(1.5rem, 3vw, 3rem); padding-bottom: 3rem; }
-  .enonce h1 { font-size: clamp(2rem, 1rem + 2vw, 3rem); }
+  .deux { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 27rem; } .deux > .enonce { padding-right: clamp(1.5rem, 3vw, 3rem); padding-bottom: 3rem; }
+  .deux > .enonce h1 { font-size: clamp(2rem, 1rem + 2vw, 3rem); }
 }
 
+.pied .btn, .pied button { color: var(--sur-nuit); }
 /* Leçons sur grand écran : l'encadré « le savais-tu » passe dans la marge */
 @media (min-width: 1160px) {
   .etape-lecon:not(.synthese) .prose { max-width: 64rem; display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 18rem); column-gap: 5rem; align-items: start; }
