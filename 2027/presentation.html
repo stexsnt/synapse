@@ -25,13 +25,13 @@
 }
 .q1 { --pc: var(--p1); --pf: var(--f1); } .q2 { --pc: var(--p2); --pf: var(--f2); } .q3 { --pc: var(--p3); --pf: var(--f3); } .q4 { --pc: var(--p4); --pf: var(--f4); } .q5 { --pc: var(--p5); --pf: var(--f5); }
 
-/* ---------- La scène : un canevas 1920 × 1080 mis à l'échelle de la fenêtre ---------- */
+/* ---------- La scène : une toile d'au moins 1920 × 1080, à la forme exacte de la fenêtre, mise à l'échelle ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--encre); }
 body { display: flex; flex-direction: column; overflow: hidden; color: var(--encre); font-family: var(--texte); }
 #scene { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--fond); }
 #deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
-#deck > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; padding: 100px 130px;
+#deck > section { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; padding: 100px 130px;
   display: flex; flex-direction: column; justify-content: center; background: var(--fond);
   opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
 #deck > section.on { opacity: 1; visibility: visible; transition: opacity .3s ease; }
@@ -66,7 +66,7 @@ strong { font-weight: 700; }
 
 /* Une question : son morceau de l'image en bandeau */
 #deck > section.q { grid-template-rows: 250px auto auto 1fr; }
-.coupe > .bandeau { grid-column: 1 / -1; grid-row: 1; margin: 0 !important; width: 1920px; height: 250px; display: block; }
+.coupe > .bandeau { grid-column: 1 / -1; grid-row: 1; margin: 0 !important; width: 100%; height: 250px; display: block; }
 .q > .question-num { grid-row: 2; padding-top: 62px; }
 .q > .deux > :first-child { grid-row: 3 / span 2; margin-top: 14px !important; }
 .q > .deux > :last-child { grid-row: 2 / -1; }
@@ -126,23 +126,23 @@ strong { font-weight: 700; }
 .bits span { letter-spacing: 2px; }
 
 /* Couverture et fin : l'image entière */
-#deck > .image { padding: 0; display: grid; grid-template-columns: 1200px minmax(0, 1fr); grid-template-rows: 1fr 620px; align-items: end; }
+#deck > .image { padding: 0; display: grid; grid-template-columns: 63% minmax(0, 1fr); grid-template-rows: 1fr 620px; align-items: end; }
 .image > h1, .image > .mot { padding: 0 60px 60px 130px; } .image > .lede, .image > .cote { padding: 0 90px 66px 0; }
-.image > .lede { font-size: 34px; max-width: none; } .image > h1 { font-size: 87px; letter-spacing: -3px; line-height: 1; padding-right: 0; text-wrap: wrap; }
+.image > .lede { font-size: 34px; max-width: none; } .image > h1 { max-width: 1190px; font-size: 87px; letter-spacing: -3px; line-height: 1; padding-right: 0; text-wrap: wrap; }
 .oiseau { grid-column: 1 / -1; align-self: stretch; overflow: hidden; background: var(--encre); }
-.oiseau canvas { display: block; width: 1920px; height: 896px; margin-top: -150px; }
+.oiseau canvas { display: block; width: 100%; height: auto; aspect-ratio: 2400 / 1120; margin-top: -7.8%; }
 .mot { display: grid; gap: 26px; } .cote { white-space: normal; } .cote { margin-left: -90px; } .cote a { white-space: nowrap; font-size: 24px; } .cote { display: flex; align-items: flex-end; gap: 44px; }
 .qr { width: 300px; height: 300px; background: #fff; flex: none; } .coupe .qr { width: 360px; height: 360px; padding: 26px; }
 .qr svg { width: 100%; height: 100%; display: block; }
 
 /* ---------- Notes et navigation ---------- */
-#notes { background: #E9F1F8; color: var(--encre); border-top: 1px solid var(--trait); padding: .8em clamp(18px, 6vw, 112px);
-  font: 400 clamp(14px, 1.25vw, 18px)/1.5 var(--texte); max-height: 26vh; overflow-y: auto; }
+#notes { background: #E9F1F8; color: var(--encre); border-top: 1px solid var(--trait); padding: .8em max(18px, 6vw);
+  font: 400 max(14px, min(1.1vw, 2vh))/1.5 var(--texte); max-height: 26vh; overflow-y: auto; }
 #notes[hidden] { display: none; }
 #notes b { font-family: var(--titre); color: var(--encre); }
-nav { display: flex; align-items: center; gap: .9em; padding: .6em clamp(18px, 6vw, 112px); background: var(--encre); 
-  font: 400 15px var(--texte); color: #C6D6E4; }
-nav button { font: inherit; font-weight: 700; color: #FFFFFF; background: transparent; border: 1px solid #5C7690; border-radius: 4px; min-height: 36px; padding: .25em .9em; cursor: pointer; }
+nav { display: flex; align-items: center; gap: .9em; padding: .6em max(18px, 6vw); background: var(--encre); 
+  font: 400 max(15px, min(.95vw, 1.7vh)) var(--texte); color: #C6D6E4; }
+nav button { font: inherit; font-weight: 700; color: #FFFFFF; background: transparent; border: 1px solid #5C7690; border-radius: 4px; min-height: 2.4em; padding: .25em .9em; cursor: pointer; }
 nav button:hover { border-color: #FFFFFF; }
 nav button[aria-pressed="true"] { background: #FFFFFF; color: var(--encre); border-color: #FFFFFF; }
 nav .count { font-family: var(--mono); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
@@ -457,7 +457,7 @@ nav button { white-space: nowrap; }
   }
   function peindre(section) {
     var c = section.querySelector("canvas"), moi = ++tour; if (!c) return;
-    c.width = 1920; c.height = c.classList.contains("bandeau") ? (deck.classList.contains("mobile") ? Math.round(1920 * 110 / Math.max(320, c.clientWidth)) : 250) : 896;
+    c.width = 1920; c.height = Math.round(1920 * (c.clientHeight || 250) / (c.clientWidth || 1920));
     Dessin.charger().then(function () {
       var t0 = null, q = +c.dataset.q - 1;
       function tracer(t) {
@@ -498,10 +498,12 @@ nav button { white-space: nowrap; }
   var notes = document.getElementById("notes"), notesBtn = document.getElementById("notesBtn");
   prog.max = slides.length;
   function fit() {
-    // Le canevas 1920 × 1080 mis à l'échelle tient toujours sans défilement : on le garde tant que
+    // La toile garde au moins 1920 × 1080, et s'allonge du côté où il reste de la place : la diapositive
+    // remplit donc toujours la fenêtre, sans bande sur les côtés. On garde ce mode tant que
     // la fenêtre est assez large ; le mode lecture (une colonne) est réservé aux téléphones.
     var k = Math.min(scene.clientWidth / 1920, scene.clientHeight / 1080), mobile = scene.clientWidth < 640 || k < 0.3;
     deck.classList.toggle("mobile", mobile);
+    deck.style.width = mobile ? "" : scene.clientWidth / k + "px"; deck.style.height = mobile ? "" : scene.clientHeight / k + "px";
     deck.style.transform = mobile ? "none" : "scale(" + k + ") translate(-50%, -50%)";
   }
   function show(i, depuisAdresse) {
