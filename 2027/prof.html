@@ -6,7 +6,7 @@
 <title>Synapse 2027, espace professeur</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23F25F5C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/style.css">
 <script>window.SITE_RACINE = "../";</script>
 </head>
 <body class="prof">
@@ -15,12 +15,34 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9L25 9M7 9L16 25M25 9L16 25" stroke="var(--encre)" stroke-width="2.5"/><circle cx="7" cy="9" r="5" fill="var(--p1)"/><circle cx="25" cy="9" r="5" fill="var(--p2)"/><circle cx="16" cy="25" r="5" fill="var(--soleil)"/></svg>
     synapse <span class="logo-pilote">2027</span>
   </a>
-  <a href="index.html" style="margin-left:auto">Retour au site élève</a>
+  <a class="vers-eleve" href="index.html">Retour au site élève</a>
 </header>
 <main>
-  <h1>Espace professeur</h1>
-  <p class="prose documents-prof"><a href="documents/guide-prise-en-main.pdf" target="_blank" rel="noopener">Guide de prise en main (PDF)</a> : présentation du site, lien avec le projet de programme, mise en œuvre en classe et suivi des élèves. À distribuer aux élèves : le <a href="documents/livret-eleve.pdf" target="_blank" rel="noopener">livret de l'élève (PDF)</a>. À projeter : le <a href="presentation.html">diaporama de présentation</a>. Le guide complet, avec les corrigés, se demande à <a href="mailto:jean-marc.kraeber@ac-poitiers.fr">jean-marc.kraeber@ac-poitiers.fr</a>.</p>
-  <h2>Suivre une classe</h2>
+  <section class="tete-prof">
+    <div class="tete-prof-texte">
+      <h1>Espace professeur</h1>
+      <p>Préparez vos séances, puis suivez vos classes. Tout reste dans ce navigateur.</p>
+      <nav aria-label="Dans cette page"><a href="#preparer-titre">Préparer une séance</a><a href="#suivre-titre">Suivre une classe</a><a href="#sauver-titre">Sauvegarder</a></nav>
+    </div>
+    <div class="chap-image"><canvas id="image-prof" aria-hidden="true"></canvas></div>
+  </section>
+  <section class="bloc-prof">
+    <h2>À distribuer, à projeter</h2>
+    <ul class="papiers">
+      <li><a href="documents/livret-eleve.pdf" target="_blank" rel="noopener">Livret de l'élève</a><span>PDF. Mode d'emploi, carnet de route et activités sur papier.</span></li>
+      <li><a href="presentation.html">Diaporama de présentation</a><span>À projeter à la première séance.</span></li>
+      <li><a href="documents/guide-prise-en-main.pdf" target="_blank" rel="noopener">Guide de prise en main</a><span>PDF. Lien avec le projet de programme, mise en œuvre et suivi.</span></li>
+      <li><a href="mailto:jean-marc.kraeber@ac-poitiers.fr">Guide complet, avec les corrigés</a><span>Sur demande, par courriel.</span></li>
+    </ul>
+  </section>
+  <section class="bloc-prof">
+    <h2 id="preparer-titre">Préparer une séance</h2>
+    <p class="prose">Chaque chapitre est une bande, à l'échelle du temps : une case par étape. Touchez une case pour ouvrir l'étape, à projeter ou à essayer. Le trait orange marque le point d'arrêt des chapitres en deux séances ; à la reprise un autre jour, le site pose trois questions de rappel.</p>
+    <ul class="legende-prof"><li class="lecon">Leçon</li><li class="exo">Exercice ou manipulation</li><li class="code">Python</li><li class="probleme">Problème</li></ul>
+    <div id="preparer"></div>
+  </section>
+  <section class="bloc-prof">
+  <h2 id="suivre-titre">Suivre une classe</h2>
   <ol class="prose">
     <li>Chaque élève ouvre sa page Profil, indique son prénom et sa classe, puis clique sur « Code pour mon professeur ».</li>
     <li>Il vous envoie ce code par l'ENT, par message ou dans un document partagé.</li>
@@ -42,17 +64,16 @@
     <button class="btn secondaire" id="creer">Créer</button>
   </div>
   <div id="resultats"></div>
-  <h2>Sauvegarde des classes</h2>
-  <p class="prose">Les classes sont conservées dans ce navigateur. Pour les retrouver sur un autre poste, enregistrez un fichier de sauvegarde ici, puis restaurez-le là-bas : les deux jeux de données sont fusionnés.</p>
+  </section>
+  <section class="bloc-prof">
+  <h2 id="sauver-titre">Sauvegarder les classes</h2>
+  <p class="prose">Les classes sont conservées dans ce navigateur. Pour les retrouver sur un autre poste, enregistrez un fichier de sauvegarde ici, puis restaurez-le là-bas&nbsp;: les deux jeux de données sont fusionnés.</p>
   <div class="actions">
     <button class="btn secondaire" id="exp">Enregistrer un fichier de sauvegarde</button>
     <label class="btn secondaire" for="imp">Restaurer une sauvegarde</label><input type="file" id="imp" accept="application/json,.json" class="sr">
     <button class="btn lien danger" id="vider">Tout effacer</button>
   </div>
-  <h2>Préparer une séance</h2>
-  <p class="prose">Les durées sont des estimations pour un élève qui lit les leçons, problème compris. Chaque lien ouvre l'étape à projeter ou à essayer. Les réponses du problème n'apparaissent qu'après celles de l'élève.</p>
-  <p class="prose">Pour des séances d'une heure, soit 40 à 45 minutes de travail sur le site, neuf chapitres se coupent en deux. Le site marque le point d'arrêt et, à la reprise un autre jour, pose trois questions de rappel : elles peuvent aussi se projeter en début d'heure.</p>
-  <div id="preparer"></div>
+  </section>
 </main>
 <footer class="pied">
   <span>Tout est calculé dans ce navigateur. Les codes y restent enregistrés jusqu'à ce que vous les effaciez ; rien n'est envoyé sur Internet.</span>
@@ -72,6 +93,7 @@
 <script src="../js/prof.js"></script>
 <script src="../js/qrcode.min.js"></script>
 <script src="../js/prof-plus.js"></script>
+<script src="js/image.js"></script>
 <script src="js/preparer.js"></script>
 </body>
 </html>

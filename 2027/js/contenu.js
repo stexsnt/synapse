@@ -87,7 +87,7 @@ const SYNAPSE_CONF = {
   niveaux: [[0, "Données brutes"], [150, "Premier neurone"], [450, "Réseau en formation"], [900, "Modèle entraîné"], [1500, "Modèle testé"], [2200, "Esprit critique"]],
   carte: "Carte des cinq questions du projet de programme",
   accroche: "Comprendre l'IA pour ne pas la subir.",
-  presentation: "Vingt chapitres suivent le parcours des données : leur codage, leur traitement, l'IA construite à partir d'elles, leur stockage. Des leçons courtes, des manipulations, du Python, et un problème par chapitre, avec un résultat inattendu. Le site suit le projet de programme qui doit succéder à SNT à la rentrée 2027.",
+  presentation: "Vingt chapitres suivent les données, de leur codage à leur stockage, en passant par l'IA qu'on construit avec elles. Des leçons courtes, des manipulations, du Python et, dans chaque chapitre, un problème au résultat inattendu.",
   liens: "<a class=\"btn secondaire\" href=\"presentation.html\">Voir le diaporama de présentation</a>"
 };
 

@@ -76,6 +76,7 @@ function reussir(c, i, etoiles) {
   if (apres.i > avant.i) toast(`Niveau atteint : ${apres.nom}`, "niveau");
   verifierBadges();
   sauver(); majEntete();
+  if (etat === "nouveau" && typeof chapitreAvance === "function") chapitreAvance(c);   // version 2027 : l'image du chapitre se précise
   return { gain, double, etat, total: S.faits[id].e };
 }
 function verifierBadges() {
@@ -330,6 +331,7 @@ function reseau() {
 }
 
 function vueAccueil() {
+  if (typeof VUES !== "undefined") return VUES.accueil();        // version 2027 : voir 2027/js/vues.js
   const suite = prochainChapitre(), commence = Object.keys(S.faits).length > 0;
   const lien = suite ? `#/c/${suite.id}/${premierAFaire(suite)}` : "#/profil";
   app().innerHTML = `
@@ -358,12 +360,13 @@ function pauseDe(c) {
   const i = c.etapes.findIndex(e => (e.titre || e.q) === p.apres); return i < 0 ? null : Object.assign({ i }, p);
 }
 let repriseVue = "";                      // chapitre dont le rappel a déjà été montré pendant cette visite
+const filChapitre = c => typeof VUES !== "undefined" ? VUES.chapitre(c, -1) : `<div class="fil"><a href="#/" class="retour">Parcours</a><span class="fil-titre">Chapitre ${c.num} : <strong>${h(c.titre)}</strong></span></div>`;
 function vuePause(c) {
   const p = pauseDe(c), n = c.etapes.length, reste = c.etapes.slice(0, p.i + 1).filter((e, k) => !S.faits[idEtape(c, k)]).length;
   const f = S.faits[idEtape(c, p.i)], autreJour = f && f.j < aujourdhui() && !S.faits[idEtape(c, p.i + 1)], liste = l => `<ul class="acquis">${l.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
   repriseVue = c.id;
   const questions = `<div class="rappel-q">${p.rappel.map(([q, r]) => `<details><summary>${h(q)}</summary><p>${h(r)}</p></details>`).join("")}</div>`;
-  app().innerHTML = `<div class="fil"><a href="#/" class="retour">Parcours</a><span class="fil-titre">Chapitre ${c.num} : <strong>${h(c.titre)}</strong></span></div>
+  app().innerHTML = `${filChapitre(c)}
   <article class="etape point-arret">
     ${autreJour ? `<h1>Avant de reprendre</h1><p class="prose">Réponds de mémoire à ces trois questions, puis touche-les pour vérifier. Deux minutes suffisent.</p>${questions}
       <p class="prose"><strong>Au programme :</strong> ${h(p.suite)}</p>`
@@ -385,17 +388,18 @@ function vueChapitre(c, brut) {
   /* Reprise un autre jour, au début de la seconde séance : trois questions de rappel d'abord. */
   if (pz && i === pz.i + 1 && repriseVue !== c.id && !S.faits[idEtape(c, i)] && S.faits[idEtape(c, pz.i)] && S.faits[idEtape(c, pz.i)].j < aujourdhui()) { location.replace(`#/c/${c.id}/pause`); return; }
   app().innerHTML = `
-  <div class="fil">
+  ${typeof VUES !== "undefined" ? VUES.chapitre(c, i) : `  <div class="fil">
     <a href="#/" class="retour">Parcours</a>
     <span class="fil-titre">Chapitre ${c.num} : <strong>${h(c.titre)}</strong></span>
     <ol class="pas" aria-label="Étapes du chapitre">${c.etapes.map((x, k) => `<li><a href="#/c/${c.id}/${k}" class="${S.faits[idEtape(c, k)] ? "fait" : ""} ${x.t === "lecon" ? "lecon" : ""}" ${k === i ? 'aria-current="step"' : ""} title="${NOMS_ETAPES[x.t]}${x.titre ? " : " + h(x.titre) : ""}"><span class="sr">Étape ${k + 1}, ${NOMS_ETAPES[x.t]}</span></a></li>${pz && k === pz.i ? `<li class="coupe"><a href="#/c/${c.id}/pause" title="Point d'arrêt : fin de la première séance"><span class="sr">Point d'arrêt, fin de la première séance</span></a></li>` : ""}`).join("")}</ol>
-  </div>
+  </div>`}
   <article class="etape etape-${e.t}${e.synthese ? " synthese" : ""}"></article>
   <nav class="etape-nav" aria-label="Navigation entre les étapes">
     ${i > 0 ? `<a href="#/c/${c.id}/${i - 1}">Étape précédente</a>` : "<span></span>"}
     <a href="#/c/${c.id}/${i + 1 < c.etapes.length ? i + 1 : "fin"}">${i + 1 < c.etapes.length ? "Passer à la suite" : "Bilan du chapitre"}</a>
   </nav>`;
   ({ lecon: etapeLecon, qcm: etapeQcm, predire: etapePredire, ordre: etapeOrdre, code: etapeCode, tri: etapeTri, quiz: etapeQuiz, atelier: etapeAtelier, neurone: etapeNeurone, probleme: etapeProbleme })[e.t]($(".etape"), c, i, e);
+  if (typeof VUES !== "undefined") VUES.poser(e);
 }
 
 const suivant = (c, i) => { const p = pauseDe(c); return `#/c/${c.id}/${p && p.i === i && !S.faits[idEtape(c, i + 1)] ? "pause" : i + 1 < c.etapes.length ? i + 1 : "fin"}`; };
@@ -405,7 +409,7 @@ function bandeauSucces(z, c, i, etoiles, expl) {
   const suite = { ameliore: `<span class="gain">Étoiles améliorées</span>`, inchange: `<span class="muet">Déjà validé auparavant</span>`,
     attendre: `<p>Tes étoiles ne changent pas aujourd'hui : refaire tout de suite, c'est recopier. Reviens un autre jour et réussis sans aide pour en gagner.</p>` }[etat];
   b.innerHTML = `<div><strong>Réussi ${etoilesHtml(total)}</strong>${gain ? `<span class="gain">+${gain} XP${double ? " (défi du jour, points doublés)" : ""}</span>` : suite}${expl ? `<p>${h(expl)}</p>` : ""}</div><a class="btn" href="${suivant(c, i)}">${c.id === "defis" ? "Retour aux défis" : "Continuer"}</a>`;
-  z.appendChild(b); $("a", b).focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  ($(".cote-rep", z) || z).appendChild(b); $("a", b).focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 function etapeLecon(z, c, i, e) {
@@ -1196,7 +1200,7 @@ function surMue(c) {
 function vueFin(c, parc) {
   const a = avancement(c), s = etoilesChap(c);
   const tous = PARCOURS.flatMap(p => p.chapitres).filter(dispo), suite = tous[tous.indexOf(c) + 1];
-  app().innerHTML = `<div class="fil"><a href="#/" class="retour">Parcours</a><span class="fil-titre">Chapitre ${c.num} : <strong>${h(c.titre)}</strong></span></div>
+  app().innerHTML = `${filChapitre(c)}
   <article class="etape bilan">
     ${a.fini ? `<h1>Chapitre terminé : un neurone de plus s'allume.</h1><p class="bilan-etoiles">${s.n} / ${s.max} <span class="etoiles">★</span></p><p class="prose">${s.n === s.max ? "Toutes les étoiles : rien à redire." : "Pour gagner les étoiles manquantes, refais les étapes concernées un autre jour, de mémoire et du premier coup."}</p>`
       : `<h1>Il reste ${a.n - a.f} étape${a.n - a.f > 1 ? "s" : ""} dans ce chapitre.</h1>`}
@@ -1390,7 +1394,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const insecables = n => {
     if (n.nodeType === 3) {
       if (!n.parentElement || n.parentElement.closest("code, pre, textarea, script, style, svg")) return;
-      const t = n.data.replace(/ (?=[?!:;»%])/g, "\u00a0").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0");
+      const t = n.data.replace(/ (?=[?!:;»%])/g, "\u00a0").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\p{L})'(?=\p{L})/gu, typeof VUES !== "undefined" ? "$1\u2019" : "$&");
       if (t !== n.data) n.data = t;
     } else if (n.nodeType === 1) n.childNodes.forEach(insecables);
   };
